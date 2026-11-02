@@ -1,16 +1,16 @@
 # Graph Report - nusa-pangan-intelligence  (2026-11-02)
 
 ## Corpus Check
-- 25 files · ~20,351 words
+- 28 files · ~21,730 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 221 nodes · 300 edges · 19 communities
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
+- 253 nodes · 364 edges · 20 communities
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 4 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `510a1be7`
+- Built from commit: `83c34986`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,20 +28,21 @@
 - TECH STACK & DATABASE SCHEMA: NUSA-PANGAN
 - FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif
 - test_medallion_pipeline.py
-- spatio_temporal_forecaster.py
+- HybridSpatioTemporalForecaster
 - SpatioTemporalGraphResidualLayer
+- .detect_anomalies
 
 ## God Nodes (most connected - your core abstractions)
-1. `HybridSpatioTemporalForecaster` - 12 edges
+1. `HybridSpatioTemporalForecaster` - 17 edges
 2. `Task List` - 12 edges
 3. `generate_synthetic_multimodal_data()` - 8 edges
 4. `run_medallion_pipeline()` - 8 edges
 5. `NUSA-PANGAN Platform` - 8 edges
 6. `process_bronze_layer()` - 7 edges
 7. `process_gold_layer()` - 7 edges
-8. `expanding_window_split_with_purge()` - 7 edges
-9. `3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity` - 7 edges
-10. `Task Checklist: NUSA-PANGAN Project` - 7 edges
+8. `IndonesianShapExplainer` - 7 edges
+9. `load_training_features()` - 7 edges
+10. `expanding_window_split_with_purge()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `TreeSHAP Indonesian XAI Engine` --translates_labels_with--> `Indonesian Policy Formatter Utility`  [EXTRACTED]
@@ -50,19 +51,19 @@
   specs/UI_UX_DESIGN_SPEC.md → backend/utils/indonesian_formatter.py
 - `test_synthetic_data_generation()` --calls--> `generate_synthetic_multimodal_data()`  [EXTRACTED]
   backend/tests/test_medallion_pipeline.py → backend/data_engine/medallion_pipeline.py
-- `test_expanding_window_split_with_purge()` --calls--> `expanding_window_split_with_purge()`  [EXTRACTED]
-  backend/tests/test_forecaster.py → backend/ml_engine/spatio_temporal_forecaster.py
-- `test_format_rupiah()` --calls--> `format_rupiah()`  [EXTRACTED]
-  backend/tests/test_indonesian_formatter.py → backend/utils/indonesian_formatter.py
+- `test_apt_anomaly_detection()` --uses--> `CorridorAnomalyResult`  [INFERRED]
+  backend/tests/test_apt_and_shap.py → backend/ml_engine/apt_anomaly_detector.py
+- `test_apt_anomaly_detection()` --uses--> `RegionRiskClassification`  [INFERRED]
+  backend/tests/test_apt_and_shap.py → backend/ml_engine/apt_anomaly_detector.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (19 total, 0 thin omitted)
+## Communities (20 total, 0 thin omitted)
 
 ### Community 0 - "test_indonesian_formatter.py"
-Cohesion: 0.14
-Nodes (23): test_format_percent(), test_format_rupiah(), test_format_tanggal_indonesia(), test_format_tonnage(), test_translate_feature_name(), test_translate_risk_status(), _format_number_id(), format_percent() (+15 more)
+Cohesion: 0.10
+Nodes (27): NUSA-PANGAN Asymmetric Price Transmission (APT) Anomaly Detector: Mendeteksi…, Any, DataFrame, Menghasilkan rincian penjelasan SHAP dalam Bahasa Indonesia untuk satu baris…, test_format_percent(), test_format_rupiah(), test_format_tanggal_indonesia(), test_format_tonnage() (+19 more)
 
 ### Community 1 - "NUSA-PANGAN Platform"
 Cohesion: 0.18
@@ -112,32 +113,36 @@ Nodes (4): 1. End-to-End System & Medallion Pipeline Architecture, 2. Alur Infer
 Cohesion: 0.15
 Nodes (23): _compute_spatial_lag(), generate_synthetic_multimodal_data(), ingest_external_csv(), process_bronze_layer(), process_gold_layer(), process_silver_layer(), Any, DataFrame (+15 more)
 
-### Community 16 - "spatio_temporal_forecaster.py"
-Cohesion: 0.10
-Nodes (29): calculate_pinball_loss(), calculate_rmse(), calculate_wmape(), expanding_window_split_with_purge(), HybridSpatioTemporalForecaster, load_training_features(), DataFrame, NUSA-PANGAN Hybrid Spatio-Temporal Forecasting Engine: LightGBM Quantile… (+21 more)
+### Community 16 - "HybridSpatioTemporalForecaster"
+Cohesion: 0.07
+Nodes (38): FeatureImpactDetail, IndonesianShapExplainer, NUSA-PANGAN Indonesian SHAP Explainability Engine: Menghitung kontribusi eksak…, Penerjemah Explainable AI (XAI) untuk Dewan Juri dan Analis Kebijakan:…, calculate_pinball_loss(), calculate_rmse(), calculate_wmape(), expanding_window_split_with_purge() (+30 more)
 
 ### Community 17 - "SpatioTemporalGraphResidualLayer"
 Cohesion: 0.29
 Nodes (4): Lapisan Propagasi Residual Graf Spasio-Temporal (ST-GCN Residual Propagation).…, Bangun matriks keterhubungan terbobot dan ternormalisasi D^{-1/2} A D^{-1/2}., Rambatkan residual melalui matriks graf., SpatioTemporalGraphResidualLayer
 
+### Community 19 - ".detect_anomalies"
+Cohesion: 0.19
+Nodes (9): APTAnomalyDetector, CorridorAnomalyResult, Any, DataFrame, date, Detektor Asimetri Transmisi Harga Spasial antardaerah: Menghitung selisih…, Menjalankan deteksi anomali transmisi pada seluruh koridor logistik perdagangan…, RegionRiskClassification (+1 more)
+
 ## Knowledge Gaps
 - **66 isolated node(s):** `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)`, `PROMPT FASE 1: Pembangunan Medallion Data Pipeline, Graf Logistik 38 Provinsi, & DuckDB`, `PROMPT FASE 2: Mesin AI Spasio-Temporal, Detektor Anomali Disparitas, SHAP Bahasa Indonesia, & Solver Optimasi Operasi Pasar` (+61 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 126 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 138 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **Why does `HybridSpatioTemporalForecaster` connect `HybridSpatioTemporalForecaster` to `SpatioTemporalGraphResidualLayer`?**
+  _High betweenness centrality (0.078) - this node is a cross-community bridge._
 - **Why does `Indonesian Policy Formatter Utility` connect `NUSA-PANGAN Platform` to `test_indonesian_formatter.py`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
-- **Why does `HybridSpatioTemporalForecaster` connect `spatio_temporal_forecaster.py` to `SpatioTemporalGraphResidualLayer`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `HybridSpatioTemporalForecaster` (e.g. with `IndonesianShapExplainer` and `trained_forecaster()`) actually correct?**
+  _`HybridSpatioTemporalForecaster` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)` to the rest of the system?**
   _66 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `test_indonesian_formatter.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1028225806451613 - nodes in this community are weakly interconnected._
 - **Should `Task List` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Should `PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Should `spatio_temporal_forecaster.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.0960960960960961 - nodes in this community are weakly interconnected._

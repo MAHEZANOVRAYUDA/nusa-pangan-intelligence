@@ -12,8 +12,8 @@
 ## Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
 - [x] Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)
 - [x] Task 5: APT Anomaly Detector & Indonesian SHAP Explainability Engine
-- [ ] Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)
-- [ ] Checkpoint: AI & Optimization Core Verification (eval metrics recorded, LP solves < 20ms)
+- [x] Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)
+- [x] Checkpoint: AI & Optimization Core Verification (eval metrics recorded, LP solves < 20ms)
 
 ## Phase 3: High-Performance FastAPI Backend
 - [ ] Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints

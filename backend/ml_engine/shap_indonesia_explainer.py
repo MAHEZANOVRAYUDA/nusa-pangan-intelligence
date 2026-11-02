@@ -124,3 +124,4 @@ class IndonesianShapExplainer:
             "base_price_p50": round(self.base_value, 2),
             "top_drivers": top_drivers,
         }
+

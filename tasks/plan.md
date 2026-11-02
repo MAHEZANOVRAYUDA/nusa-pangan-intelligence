@@ -46,12 +46,12 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
   - Buat `backend/ml_engine/apt_anomaly_detector.py` (Error Correction Model + Isolation Forest).
   - Buat `backend/ml_engine/shap_indonesia_explainer.py` (TreeSHAP dengan output atribusi Rp/Kg dalam narasi Bahasa Indonesia).
   - Buat unit test `backend/tests/test_apt_and_shap.py`.
-- [ ] **Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)**
+- [x] **Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)**
   - Buat `backend/ml_engine/prescriptive_lp_solver.py` (Minimum-Cost Network Flow dengan HiGHS solver, simulasi what-if anggaran subsidi, shock panen, penutupan koridor).
   - Buat unit test `backend/tests/test_lp_solver.py`.
 
 ### Checkpoint: AI & Optimization Core
-- [ ] Model terlatih, inferensi kuantil aktif, deteksi APT berjalan, dan solver LP menghasilkan rute pengiriman optimal < 20 ms.
+- [x] Model terlatih, inferensi kuantil aktif, deteksi APT berjalan, dan solver LP menghasilkan rute pengiriman optimal < 20 ms.
 
 ### Phase 3: High-Performance FastAPI Backend
 - [ ] **Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints**

@@ -240,3 +240,4 @@ class APTAnomalyDetector:
             )
 
         return corridor_results, region_risks
+

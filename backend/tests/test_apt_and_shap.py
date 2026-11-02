@@ -95,3 +95,4 @@ def test_shap_indonesia_explainer(trained_forecaster, sample_gold_df):
     assert "direction" in top_driver
     assert top_driver["direction"] in {"UP", "DOWN"}
     assert "Rp" in top_driver["formatted_impact"]
+

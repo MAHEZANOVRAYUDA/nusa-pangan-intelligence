@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "tasks/plan.md": {
-    "mtime": 1793608607.1873715,
-    "seen": 1793608614.0737932,
-    "ast_hash": "bb7760d0ed7615076e2912e594d33358",
+    "mtime": 1793608835.5383885,
+    "seen": 1793608842.1414986,
+    "ast_hash": "de2e9f6a7d40e336a3e93d131f170846",
     "semantic_hash": ""
   },
   "tasks/todo.md": {
-    "mtime": 1793608596.3013887,
-    "seen": 1793608614.0737944,
-    "ast_hash": "21c24e09b99a3bf9aee8adca03b5e2e6",
+    "mtime": 1793608827.5923815,
+    "seen": 1793608842.1414998,
+    "ast_hash": "b260c4fb17216a09e5a78b2a15eb8a48",
     "semantic_hash": ""
   },
   "backend/data_engine/medallion_pipeline.py": {
@@ -156,21 +156,33 @@
     "semantic_hash": ""
   },
   "backend/ml_engine/apt_anomaly_detector.py": {
-    "mtime": 1793608531.4716036,
-    "seen": 1793608614.0737681,
-    "ast_hash": "6c87d36815f9533e82e865beeb18befe",
+    "mtime": 1793608628.7242527,
+    "seen": 1793608842.1414688,
+    "ast_hash": "7f80cfc7f713afb9be57383aaae2b4bb",
     "semantic_hash": ""
   },
   "backend/ml_engine/shap_indonesia_explainer.py": {
-    "mtime": 1793608569.7327583,
-    "seen": 1793608614.0737693,
-    "ast_hash": "1b39d53de725d76c17bdc5f6936000fa",
+    "mtime": 1793608628.7798035,
+    "seen": 1793608842.141472,
+    "ast_hash": "256dfdefc7ae818c8f4f97b44e15f213",
     "semantic_hash": ""
   },
   "backend/tests/test_apt_and_shap.py": {
-    "mtime": 1793608495.5677247,
-    "seen": 1793608614.0737724,
-    "ast_hash": "ce35e8d8c19353a510bb8c4bee4c29b0",
+    "mtime": 1793608628.822574,
+    "seen": 1793608842.1414757,
+    "ast_hash": "28ae1ce043a8386374795a29ca586ec9",
+    "semantic_hash": ""
+  },
+  "backend/ml_engine/prescriptive_lp_solver.py": {
+    "mtime": 1793608796.1172624,
+    "seen": 1793608842.1414707,
+    "ast_hash": "573da1e393b1ce8bfb04a4ce07c024ae",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_lp_solver.py": {
+    "mtime": 1793608731.7437723,
+    "seen": 1793608842.1414795,
+    "ast_hash": "c1807b35a3a26e78621de572457b2475",
     "semantic_hash": ""
   }
 }
