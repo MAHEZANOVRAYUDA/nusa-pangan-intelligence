@@ -16,14 +16,14 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 ## Task List
 
 ### Phase 0: Workspace Foundation & Inisialisasi Standar
-- [ ] **Task 1: Project Setup, Dependencies, & Indonesian Formatting Utilities**
+- [x] **Task 1: Project Setup, Dependencies, & Indonesian Formatting Utilities**
   - Setup folder struktur (`backend/`, `frontend/`, `data/bronze/`, `data/silver/`, `data/gold/`, `specs/`).
   - Salin `.antigravityrules` ke akar proyek.
   - Setup `backend/requirements.txt` dan skrip utilitas `backend/utils/indonesian_formatter.py`.
   - Buat unit test `backend/tests/test_indonesian_formatter.py`.
 
 ### Checkpoint: Foundation
-- [ ] Folder siap, utilitas pemformat teruji 100% lolos unit test.
+- [x] Folder siap, utilitas pemformat teruji 100% lolos unit test.
 
 ### Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
 - [ ] **Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan**

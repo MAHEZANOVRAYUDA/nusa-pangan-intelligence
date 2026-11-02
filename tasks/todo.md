@@ -1,8 +1,8 @@
 # Task Checklist: NUSA-PANGAN Project
 
 ## Phase 0: Workspace Foundation & Inisialisasi Standar
-- [ ] Task 1: Project Setup, Dependencies, & Indonesian Formatting Utilities
-- [ ] Checkpoint: Foundation Verification (utils tests passing, structure ready)
+- [x] Task 1: Project Setup, Dependencies, & Indonesian Formatting Utilities
+- [x] Checkpoint: Foundation Verification (utils tests passing, structure ready)
 
 ## Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
 - [ ] Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan

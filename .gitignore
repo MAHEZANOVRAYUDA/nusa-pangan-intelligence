@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+
+# Data & DB
+data/bronze/*
+data/silver/*
+data/gold/*
+*.duckdb
+*.duckdb.wal
+
+# Node / Frontend
+node_modules/
+.next/
+dist/
+out/
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
