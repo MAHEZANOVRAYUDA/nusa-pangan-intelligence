@@ -35,3 +35,4 @@ Seluruh teks yang tampil di layar pengguna (UI/UX), label grafik, *tooltip* peta
 - **TANPA HALAMAN PROMOSI/HERO BANNER:** Langsung buka layar utama **Pusat Kendali Spasio-Temporal (`100vw x 100vh`)** dengan peta interaktif 38 Provinsi di tengah layar.
 - **PALET WARNA TAKTIS KONTRAS TINGGI:** Gunakan latar belakang Obsidian (`#090D16`), permukaan panel Slate (`#111827`), serta warna status semantik: Hijau Zamrud (`#10B981` untuk Surplus/Aman), Kuning Amber (`#F59E0B` untuk Waspada), Merah Kirmizi (`#EF4444` untuk Defisit Kritis/Anomali Distribusi), dan Biru Sian (`#06B6D4` untuk Rute Intervensi Preskriptif).
 - **FORMAT ANGKA INDONESIA & FONT MONOSPACE:** Semua angka harga dan anggaran wajib diformat dengan pemisah ribuan titik ala Indonesia (contoh: `Rp 64.500/Kg`, `Rp 3,50 Miliar`, `1.250 Ton`) menggunakan kelas `font-mono tabular-nums`.
+

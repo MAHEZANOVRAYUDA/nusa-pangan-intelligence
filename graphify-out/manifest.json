@@ -1,0 +1,50 @@
+{
+  "backend/__init__.py": {
+    "mtime": 1793607366.3109996,
+    "seen": 1793607627.8721833,
+    "ast_hash": "096eff7f7f28d2d6902449bee74b0006",
+    "semantic_hash": "096eff7f7f28d2d6902449bee74b0006"
+  },
+  "backend/tests/test_indonesian_formatter.py": {
+    "mtime": 1793607362.074971,
+    "seen": 1793607627.8721874,
+    "ast_hash": "08f8ff0e1ee64f7015283d7c09ff7238",
+    "semantic_hash": "08f8ff0e1ee64f7015283d7c09ff7238"
+  },
+  "backend/utils/__init__.py": {
+    "mtime": 1793607362.2045794,
+    "seen": 1793607627.8721895,
+    "ast_hash": "96689b69206637a520191cc69c30f6db",
+    "semantic_hash": "96689b69206637a520191cc69c30f6db"
+  },
+  "backend/utils/indonesian_formatter.py": {
+    "mtime": 1793607366.8894153,
+    "seen": 1793607627.8721905,
+    "ast_hash": "9c6a3ddd7c247fdc15327f155623ff79",
+    "semantic_hash": "9c6a3ddd7c247fdc15327f155623ff79"
+  },
+  "specs/ARCHITECTURE.md": {
+    "mtime": 1793606010.7410846,
+    "seen": 1793607627.8721914,
+    "ast_hash": "91bfa9e3b66877fde7e466aef2e37289",
+    "semantic_hash": "91bfa9e3b66877fde7e466aef2e37289"
+  },
+  "specs/PRD.md": {
+    "mtime": 1793606002.8152966,
+    "seen": 1793607627.8721926,
+    "ast_hash": "c87f30e93dfad4c04e8d9336d078e158",
+    "semantic_hash": "c87f30e93dfad4c04e8d9336d078e158"
+  },
+  "specs/TECH_STACK_AND_DATABASE.md": {
+    "mtime": 1793606024.14784,
+    "seen": 1793607627.8721936,
+    "ast_hash": "abc21091a6a3bcc31f52b7fccc5f2a6a",
+    "semantic_hash": "abc21091a6a3bcc31f52b7fccc5f2a6a"
+  },
+  "specs/UI_UX_DESIGN_SPEC.md": {
+    "mtime": 1793606030.8669777,
+    "seen": 1793607627.8721943,
+    "ast_hash": "48ff1eac0f107ff1b29e56053b3f9df1",
+    "semantic_hash": "48ff1eac0f107ff1b29e56053b3f9df1"
+  }
+}

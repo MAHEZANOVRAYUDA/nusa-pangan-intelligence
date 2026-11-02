@@ -143,3 +143,4 @@ def translate_feature_name(feature_key: str) -> str:
 def translate_risk_status(status_key: str) -> str:
     """Terjemahkan status risiko teknis menjadi label kebijakan Bahasa Indonesia."""
     return RISK_STATUS_MAPPING.get(status_key, status_key)
+

@@ -47,3 +47,4 @@ def test_translate_risk_status():
     assert translate_risk_status("SURPLUS_STABLE") == "Surplus & Harga Stabil"
     assert translate_risk_status("CRITICAL_DEFICIT") == "Defisit & Rawan Inflasi Tinggi"
     assert translate_risk_status("ASYMMETRIC_ANOMALY") == "Anomali Transmisi & Distorsi Distribusi"
+
