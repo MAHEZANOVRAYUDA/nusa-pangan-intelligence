@@ -1,7 +1,7 @@
 {
   "0": "indonesian_formatter.py",
   "1": "NUSA-PANGAN Platform",
-  "2": "test_38_provinces.py",
+  "2": "indonesia_38_provinces.py",
   "3": "Task List",
   "4": "PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)",
   "5": "3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity",
@@ -19,8 +19,14 @@
   "17": "router.py",
   "18": "ml_engine/__init__.py",
   "19": "test_apt_and_shap.py",
-  "20": "test_lp_solver.py",
+  "20": "api.ts",
   "21": "test_api.py",
-  "22": "global_exception_handler",
-  "23": "api/__init__.py"
+  "22": "package.json",
+  "23": "api/__init__.py",
+  "24": "NUSA-PANGAN Intelligence",
+  "25": "compilerOptions",
+  "26": "dependencies",
+  "27": "run_system.sh",
+  "28": "next-env.d.ts",
+  "29": "postcss.config.js"
 }

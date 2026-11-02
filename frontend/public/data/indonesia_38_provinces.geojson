@@ -1,0 +1,2513 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "11",
+      "properties": {
+        "region_id": "11",
+        "region_name": "Aceh",
+        "island_group": "Sumatera",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 5407900,
+        "agri_land_area_ha": 310500.0,
+        "centroid_lat": 4.6951,
+        "centroid_lon": 96.7494,
+        "h3_center_index": "866556067ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              98.0719,
+              4.6951
+            ],
+            [
+              97.81932,
+              5.30346
+            ],
+            [
+              97.15807,
+              5.67944
+            ],
+            [
+              96.34073,
+              5.67944
+            ],
+            [
+              95.67948,
+              5.30346
+            ],
+            [
+              95.4269,
+              4.6951
+            ],
+            [
+              95.67948,
+              4.08674
+            ],
+            [
+              96.34073,
+              3.71076
+            ],
+            [
+              97.15807,
+              3.71076
+            ],
+            [
+              97.81932,
+              4.08674
+            ],
+            [
+              98.0719,
+              4.6951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "12",
+      "properties": {
+        "region_id": "12",
+        "region_name": "Sumatera Utara",
+        "island_group": "Sumatera",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 15115200,
+        "agri_land_area_ha": 448200.0,
+        "centroid_lat": 2.1154,
+        "centroid_lon": 99.5451,
+        "h3_center_index": "86652b88fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.8676,
+              2.1154
+            ],
+            [
+              100.61502,
+              2.72376
+            ],
+            [
+              99.95377,
+              3.09974
+            ],
+            [
+              99.13643,
+              3.09974
+            ],
+            [
+              98.47518,
+              2.72376
+            ],
+            [
+              98.2226,
+              2.1154
+            ],
+            [
+              98.47518,
+              1.50704
+            ],
+            [
+              99.13643,
+              1.13106
+            ],
+            [
+              99.95377,
+              1.13106
+            ],
+            [
+              100.61502,
+              1.50704
+            ],
+            [
+              100.8676,
+              2.1154
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "13",
+      "properties": {
+        "region_id": "13",
+        "region_name": "Sumatera Barat",
+        "island_group": "Sumatera",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 5640600,
+        "agri_land_area_ha": 298400.0,
+        "centroid_lat": -0.7399,
+        "centroid_lon": 100.8,
+        "h3_center_index": "868cd381fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              102.1225,
+              -0.7399
+            ],
+            [
+              101.86992,
+              -0.13154
+            ],
+            [
+              101.20867,
+              0.24444
+            ],
+            [
+              100.39133,
+              0.24444
+            ],
+            [
+              99.73008,
+              -0.13154
+            ],
+            [
+              99.4775,
+              -0.7399
+            ],
+            [
+              99.73008,
+              -1.34826
+            ],
+            [
+              100.39133,
+              -1.72424
+            ],
+            [
+              101.20867,
+              -1.72424
+            ],
+            [
+              101.86992,
+              -1.34826
+            ],
+            [
+              102.1225,
+              -0.7399
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "14",
+      "properties": {
+        "region_id": "14",
+        "region_name": "Riau",
+        "island_group": "Sumatera",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 6614400,
+        "agri_land_area_ha": 94500.0,
+        "centroid_lat": 0.2933,
+        "centroid_lon": 101.7068,
+        "h3_center_index": "868cd278fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              103.0293,
+              0.2933
+            ],
+            [
+              102.77672,
+              0.90166
+            ],
+            [
+              102.11547,
+              1.27764
+            ],
+            [
+              101.29813,
+              1.27764
+            ],
+            [
+              100.63688,
+              0.90166
+            ],
+            [
+              100.3843,
+              0.2933
+            ],
+            [
+              100.63688,
+              -0.31506
+            ],
+            [
+              101.29813,
+              -0.69104
+            ],
+            [
+              102.11547,
+              -0.69104
+            ],
+            [
+              102.77672,
+              -0.31506
+            ],
+            [
+              103.0293,
+              0.2933
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "15",
+      "properties": {
+        "region_id": "15",
+        "region_name": "Jambi",
+        "island_group": "Sumatera",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 3677500,
+        "agri_land_area_ha": 115200.0,
+        "centroid_lat": -1.4852,
+        "centroid_lon": 102.4381,
+        "h3_center_index": "868cd44d7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              103.7606,
+              -1.4852
+            ],
+            [
+              103.50802,
+              -0.87684
+            ],
+            [
+              102.84677,
+              -0.50086
+            ],
+            [
+              102.02943,
+              -0.50086
+            ],
+            [
+              101.36818,
+              -0.87684
+            ],
+            [
+              101.1156,
+              -1.4852
+            ],
+            [
+              101.36818,
+              -2.09356
+            ],
+            [
+              102.02943,
+              -2.46954
+            ],
+            [
+              102.84677,
+              -2.46954
+            ],
+            [
+              103.50802,
+              -2.09356
+            ],
+            [
+              103.7606,
+              -1.4852
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "16",
+      "properties": {
+        "region_id": "16",
+        "region_name": "Sumatera Selatan",
+        "island_group": "Sumatera",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 8657000,
+        "agri_land_area_ha": 539000.0,
+        "centroid_lat": -3.3194,
+        "centroid_lon": 104.9147,
+        "h3_center_index": "868cab007ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.2372,
+              -3.3194
+            ],
+            [
+              105.98462,
+              -2.71104
+            ],
+            [
+              105.32337,
+              -2.33506
+            ],
+            [
+              104.50603,
+              -2.33506
+            ],
+            [
+              103.84478,
+              -2.71104
+            ],
+            [
+              103.5922,
+              -3.3194
+            ],
+            [
+              103.84478,
+              -3.92776
+            ],
+            [
+              104.50603,
+              -4.30374
+            ],
+            [
+              105.32337,
+              -4.30374
+            ],
+            [
+              105.98462,
+              -3.92776
+            ],
+            [
+              106.2372,
+              -3.3194
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "17",
+      "properties": {
+        "region_id": "17",
+        "region_name": "Bengkulu",
+        "island_group": "Sumatera",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 2060100,
+        "agri_land_area_ha": 82000.0,
+        "centroid_lat": -3.5778,
+        "centroid_lon": 102.3464,
+        "h3_center_index": "868cf066fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              103.6689,
+              -3.5778
+            ],
+            [
+              103.41632,
+              -2.96944
+            ],
+            [
+              102.75507,
+              -2.59346
+            ],
+            [
+              101.93773,
+              -2.59346
+            ],
+            [
+              101.27648,
+              -2.96944
+            ],
+            [
+              101.0239,
+              -3.5778
+            ],
+            [
+              101.27648,
+              -4.18616
+            ],
+            [
+              101.93773,
+              -4.56214
+            ],
+            [
+              102.75507,
+              -4.56214
+            ],
+            [
+              103.41632,
+              -4.18616
+            ],
+            [
+              103.6689,
+              -3.5778
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "18",
+      "properties": {
+        "region_id": "18",
+        "region_name": "Lampung",
+        "island_group": "Sumatera",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 9176600,
+        "agri_land_area_ha": 542000.0,
+        "centroid_lat": -4.5586,
+        "centroid_lon": 105.4068,
+        "h3_center_index": "868ca8b47ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.7293,
+              -4.5586
+            ],
+            [
+              106.47672,
+              -3.95024
+            ],
+            [
+              105.81547,
+              -3.57426
+            ],
+            [
+              104.99813,
+              -3.57426
+            ],
+            [
+              104.33688,
+              -3.95024
+            ],
+            [
+              104.0843,
+              -4.5586
+            ],
+            [
+              104.33688,
+              -5.16696
+            ],
+            [
+              104.99813,
+              -5.54294
+            ],
+            [
+              105.81547,
+              -5.54294
+            ],
+            [
+              106.47672,
+              -5.16696
+            ],
+            [
+              106.7293,
+              -4.5586
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "19",
+      "properties": {
+        "region_id": "19",
+        "region_name": "Kepulauan Bangka Belitung",
+        "island_group": "Sumatera",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1494600,
+        "agri_land_area_ha": 35000.0,
+        "centroid_lat": -2.7411,
+        "centroid_lon": 106.4406,
+        "h3_center_index": "868c8524fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.7631,
+              -2.7411
+            ],
+            [
+              107.51052,
+              -2.13274
+            ],
+            [
+              106.84927,
+              -1.75676
+            ],
+            [
+              106.03193,
+              -1.75676
+            ],
+            [
+              105.37068,
+              -2.13274
+            ],
+            [
+              105.1181,
+              -2.7411
+            ],
+            [
+              105.37068,
+              -3.34946
+            ],
+            [
+              106.03193,
+              -3.72544
+            ],
+            [
+              106.84927,
+              -3.72544
+            ],
+            [
+              107.51052,
+              -3.34946
+            ],
+            [
+              107.7631,
+              -2.7411
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "21",
+      "properties": {
+        "region_id": "21",
+        "region_name": "Kepulauan Riau",
+        "island_group": "Sumatera",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 2153900,
+        "agri_land_area_ha": 14000.0,
+        "centroid_lat": 3.9456,
+        "centroid_lon": 108.1429,
+        "h3_center_index": "866990b1fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              109.4654,
+              3.9456
+            ],
+            [
+              109.21282,
+              4.55396
+            ],
+            [
+              108.55157,
+              4.92994
+            ],
+            [
+              107.73423,
+              4.92994
+            ],
+            [
+              107.07298,
+              4.55396
+            ],
+            [
+              106.8204,
+              3.9456
+            ],
+            [
+              107.07298,
+              3.33724
+            ],
+            [
+              107.73423,
+              2.96126
+            ],
+            [
+              108.55157,
+              2.96126
+            ],
+            [
+              109.21282,
+              3.33724
+            ],
+            [
+              109.4654,
+              3.9456
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "31",
+      "properties": {
+        "region_id": "31",
+        "region_name": "DKI Jakarta",
+        "island_group": "Jawa-Bali",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 10672100,
+        "agri_land_area_ha": 400.0,
+        "centroid_lat": -6.2088,
+        "centroid_lon": 106.8456,
+        "h3_center_index": "868c1079fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.1331,
+              -6.2088
+            ],
+            [
+              107.07819,
+              -6.07655
+            ],
+            [
+              106.93444,
+              -5.99481
+            ],
+            [
+              106.75676,
+              -5.99481
+            ],
+            [
+              106.61301,
+              -6.07655
+            ],
+            [
+              106.5581,
+              -6.2088
+            ],
+            [
+              106.61301,
+              -6.34105
+            ],
+            [
+              106.75676,
+              -6.42279
+            ],
+            [
+              106.93444,
+              -6.42279
+            ],
+            [
+              107.07819,
+              -6.34105
+            ],
+            [
+              107.1331,
+              -6.2088
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "32",
+      "properties": {
+        "region_id": "32",
+        "region_name": "Jawa Barat",
+        "island_group": "Jawa-Bali",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 49405800,
+        "agri_land_area_ha": 925000.0,
+        "centroid_lat": -6.9175,
+        "centroid_lon": 107.6191,
+        "h3_center_index": "868c1479fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              108.7116,
+              -6.9175
+            ],
+            [
+              108.50295,
+              -6.41494
+            ],
+            [
+              107.9567,
+              -6.10435
+            ],
+            [
+              107.2815,
+              -6.10435
+            ],
+            [
+              106.73525,
+              -6.41494
+            ],
+            [
+              106.5266,
+              -6.9175
+            ],
+            [
+              106.73525,
+              -7.42006
+            ],
+            [
+              107.2815,
+              -7.73065
+            ],
+            [
+              107.9567,
+              -7.73065
+            ],
+            [
+              108.50295,
+              -7.42006
+            ],
+            [
+              108.7116,
+              -6.9175
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "33",
+      "properties": {
+        "region_id": "33",
+        "region_name": "Jawa Tengah",
+        "island_group": "Jawa-Bali",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 37227600,
+        "agri_land_area_ha": 1040000.0,
+        "centroid_lat": -7.151,
+        "centroid_lon": 110.1403,
+        "h3_center_index": "868d8c65fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              111.3478,
+              -7.151
+            ],
+            [
+              111.11719,
+              -6.59554
+            ],
+            [
+              110.51344,
+              -6.25225
+            ],
+            [
+              109.76716,
+              -6.25225
+            ],
+            [
+              109.16341,
+              -6.59554
+            ],
+            [
+              108.9328,
+              -7.151
+            ],
+            [
+              109.16341,
+              -7.70646
+            ],
+            [
+              109.76716,
+              -8.04975
+            ],
+            [
+              110.51344,
+              -8.04975
+            ],
+            [
+              111.11719,
+              -7.70646
+            ],
+            [
+              111.3478,
+              -7.151
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "34",
+      "properties": {
+        "region_id": "34",
+        "region_name": "DI Yogyakarta",
+        "island_group": "Jawa-Bali",
+        "typology": "TRANSIT_HUB",
+        "population": 3762200,
+        "agri_land_area_ha": 110000.0,
+        "centroid_lat": -7.7956,
+        "centroid_lon": 110.3695,
+        "h3_center_index": "868d8cb87ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.772,
+              -7.7956
+            ],
+            [
+              110.69513,
+              -7.61045
+            ],
+            [
+              110.49388,
+              -7.49602
+            ],
+            [
+              110.24512,
+              -7.49602
+            ],
+            [
+              110.04387,
+              -7.61045
+            ],
+            [
+              109.967,
+              -7.7956
+            ],
+            [
+              110.04387,
+              -7.98075
+            ],
+            [
+              110.24512,
+              -8.09518
+            ],
+            [
+              110.49388,
+              -8.09518
+            ],
+            [
+              110.69513,
+              -7.98075
+            ],
+            [
+              110.772,
+              -7.7956
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "35",
+      "properties": {
+        "region_id": "35",
+        "region_name": "Jawa Timur",
+        "island_group": "Jawa-Bali",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 41144000,
+        "agri_land_area_ha": 1215000.0,
+        "centroid_lat": -7.5361,
+        "centroid_lon": 112.2384,
+        "h3_center_index": "868d857a7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.7334,
+              -7.5361
+            ],
+            [
+              113.44788,
+              -6.84839
+            ],
+            [
+              112.70038,
+              -6.42336
+            ],
+            [
+              111.77642,
+              -6.42336
+            ],
+            [
+              111.02892,
+              -6.84839
+            ],
+            [
+              110.7434,
+              -7.5361
+            ],
+            [
+              111.02892,
+              -8.22381
+            ],
+            [
+              111.77642,
+              -8.64884
+            ],
+            [
+              112.70038,
+              -8.64884
+            ],
+            [
+              113.44788,
+              -8.22381
+            ],
+            [
+              113.7334,
+              -7.5361
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "36",
+      "properties": {
+        "region_id": "36",
+        "region_name": "Banten",
+        "island_group": "Jawa-Bali",
+        "typology": "TRANSIT_HUB",
+        "population": 12252000,
+        "agri_land_area_ha": 330000.0,
+        "centroid_lat": -6.4058,
+        "centroid_lon": 106.064,
+        "h3_center_index": "868c1149fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.869,
+              -6.4058
+            ],
+            [
+              106.71526,
+              -6.0355
+            ],
+            [
+              106.31276,
+              -5.80663
+            ],
+            [
+              105.81524,
+              -5.80663
+            ],
+            [
+              105.41274,
+              -6.0355
+            ],
+            [
+              105.259,
+              -6.4058
+            ],
+            [
+              105.41274,
+              -6.7761
+            ],
+            [
+              105.81524,
+              -7.00497
+            ],
+            [
+              106.31276,
+              -7.00497
+            ],
+            [
+              106.71526,
+              -6.7761
+            ],
+            [
+              106.869,
+              -6.4058
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "51",
+      "properties": {
+        "region_id": "51",
+        "region_name": "Bali",
+        "island_group": "Jawa-Bali",
+        "typology": "TRANSIT_HUB",
+        "population": 4414400,
+        "agri_land_area_ha": 112000.0,
+        "centroid_lat": -8.4095,
+        "centroid_lon": 115.1889,
+        "h3_center_index": "868db5917ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              115.8214,
+              -8.4095
+            ],
+            [
+              115.7006,
+              -8.11855
+            ],
+            [
+              115.38435,
+              -7.93873
+            ],
+            [
+              114.99345,
+              -7.93873
+            ],
+            [
+              114.6772,
+              -8.11855
+            ],
+            [
+              114.5564,
+              -8.4095
+            ],
+            [
+              114.6772,
+              -8.70045
+            ],
+            [
+              114.99345,
+              -8.88027
+            ],
+            [
+              115.38435,
+              -8.88027
+            ],
+            [
+              115.7006,
+              -8.70045
+            ],
+            [
+              115.8214,
+              -8.4095
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "52",
+      "properties": {
+        "region_id": "52",
+        "region_name": "Nusa Tenggara Barat",
+        "island_group": "Nusa Tenggara",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 5473700,
+        "agri_land_area_ha": 275000.0,
+        "centroid_lat": -8.6529,
+        "centroid_lon": 117.3616,
+        "h3_center_index": "869512567ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.6841,
+              -8.6529
+            ],
+            [
+              118.43152,
+              -8.04454
+            ],
+            [
+              117.77027,
+              -7.66856
+            ],
+            [
+              116.95293,
+              -7.66856
+            ],
+            [
+              116.29168,
+              -8.04454
+            ],
+            [
+              116.0391,
+              -8.6529
+            ],
+            [
+              116.29168,
+              -9.26126
+            ],
+            [
+              116.95293,
+              -9.63724
+            ],
+            [
+              117.77027,
+              -9.63724
+            ],
+            [
+              118.43152,
+              -9.26126
+            ],
+            [
+              118.6841,
+              -8.6529
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "53",
+      "properties": {
+        "region_id": "53",
+        "region_name": "Nusa Tenggara Timur",
+        "island_group": "Nusa Tenggara",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 5541400,
+        "agri_land_area_ha": 190000.0,
+        "centroid_lat": -8.6574,
+        "centroid_lon": 121.0794,
+        "h3_center_index": "86951b9afffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              122.4019,
+              -8.6574
+            ],
+            [
+              122.14932,
+              -8.04904
+            ],
+            [
+              121.48807,
+              -7.67306
+            ],
+            [
+              120.67073,
+              -7.67306
+            ],
+            [
+              120.00948,
+              -8.04904
+            ],
+            [
+              119.7569,
+              -8.6574
+            ],
+            [
+              120.00948,
+              -9.26576
+            ],
+            [
+              120.67073,
+              -9.64174
+            ],
+            [
+              121.48807,
+              -9.64174
+            ],
+            [
+              122.14932,
+              -9.26576
+            ],
+            [
+              122.4019,
+              -8.6574
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "61",
+      "properties": {
+        "region_id": "61",
+        "region_name": "Kalimantan Barat",
+        "island_group": "Kalimantan",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 5541300,
+        "agri_land_area_ha": 240000.0,
+        "centroid_lat": -0.2787,
+        "centroid_lon": 111.4753,
+        "h3_center_index": "8668b28b7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              112.7978,
+              -0.2787
+            ],
+            [
+              112.54522,
+              0.32966
+            ],
+            [
+              111.88397,
+              0.70564
+            ],
+            [
+              111.06663,
+              0.70564
+            ],
+            [
+              110.40538,
+              0.32966
+            ],
+            [
+              110.1528,
+              -0.2787
+            ],
+            [
+              110.40538,
+              -0.88706
+            ],
+            [
+              111.06663,
+              -1.26304
+            ],
+            [
+              111.88397,
+              -1.26304
+            ],
+            [
+              112.54522,
+              -0.88706
+            ],
+            [
+              112.7978,
+              -0.2787
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "62",
+      "properties": {
+        "region_id": "62",
+        "region_name": "Kalimantan Tengah",
+        "island_group": "Kalimantan",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 2741100,
+        "agri_land_area_ha": 185000.0,
+        "centroid_lat": -1.6815,
+        "centroid_lon": 113.3824,
+        "h3_center_index": "866890a07ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.7049,
+              -1.6815
+            ],
+            [
+              114.45232,
+              -1.07314
+            ],
+            [
+              113.79107,
+              -0.69716
+            ],
+            [
+              112.97373,
+              -0.69716
+            ],
+            [
+              112.31248,
+              -1.07314
+            ],
+            [
+              112.0599,
+              -1.6815
+            ],
+            [
+              112.31248,
+              -2.28986
+            ],
+            [
+              112.97373,
+              -2.66584
+            ],
+            [
+              113.79107,
+              -2.66584
+            ],
+            [
+              114.45232,
+              -2.28986
+            ],
+            [
+              114.7049,
+              -1.6815
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "63",
+      "properties": {
+        "region_id": "63",
+        "region_name": "Kalimantan Selatan",
+        "island_group": "Kalimantan",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 4182100,
+        "agri_land_area_ha": 290000.0,
+        "centroid_lat": -3.0926,
+        "centroid_lon": 115.2838,
+        "h3_center_index": "86689ad4fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              116.6063,
+              -3.0926
+            ],
+            [
+              116.35372,
+              -2.48424
+            ],
+            [
+              115.69247,
+              -2.10826
+            ],
+            [
+              114.87513,
+              -2.10826
+            ],
+            [
+              114.21388,
+              -2.48424
+            ],
+            [
+              113.9613,
+              -3.0926
+            ],
+            [
+              114.21388,
+              -3.70096
+            ],
+            [
+              114.87513,
+              -4.07694
+            ],
+            [
+              115.69247,
+              -4.07694
+            ],
+            [
+              116.35372,
+              -3.70096
+            ],
+            [
+              116.6063,
+              -3.0926
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "64",
+      "properties": {
+        "region_id": "64",
+        "region_name": "Kalimantan Timur",
+        "island_group": "Kalimantan",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 3891000,
+        "agri_land_area_ha": 76000.0,
+        "centroid_lat": 0.5387,
+        "centroid_lon": 116.4194,
+        "h3_center_index": "86688125fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.7419,
+              0.5387
+            ],
+            [
+              117.48932,
+              1.14706
+            ],
+            [
+              116.82807,
+              1.52304
+            ],
+            [
+              116.01073,
+              1.52304
+            ],
+            [
+              115.34948,
+              1.14706
+            ],
+            [
+              115.0969,
+              0.5387
+            ],
+            [
+              115.34948,
+              -0.06966
+            ],
+            [
+              116.01073,
+              -0.44564
+            ],
+            [
+              116.82807,
+              -0.44564
+            ],
+            [
+              117.48932,
+              -0.06966
+            ],
+            [
+              117.7419,
+              0.5387
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "65",
+      "properties": {
+        "region_id": "65",
+        "region_name": "Kalimantan Utara",
+        "island_group": "Kalimantan",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 727800,
+        "agri_land_area_ha": 22000.0,
+        "centroid_lat": 3.0731,
+        "centroid_lon": 116.0414,
+        "h3_center_index": "8668ac61fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.3639,
+              3.0731
+            ],
+            [
+              117.11132,
+              3.68146
+            ],
+            [
+              116.45007,
+              4.05744
+            ],
+            [
+              115.63273,
+              4.05744
+            ],
+            [
+              114.97148,
+              3.68146
+            ],
+            [
+              114.7189,
+              3.0731
+            ],
+            [
+              114.97148,
+              2.46474
+            ],
+            [
+              115.63273,
+              2.08876
+            ],
+            [
+              116.45007,
+              2.08876
+            ],
+            [
+              117.11132,
+              2.46474
+            ],
+            [
+              117.3639,
+              3.0731
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "71",
+      "properties": {
+        "region_id": "71",
+        "region_name": "Sulawesi Utara",
+        "island_group": "Sulawesi",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 2666800,
+        "agri_land_area_ha": 85000.0,
+        "centroid_lat": 0.6247,
+        "centroid_lon": 123.975,
+        "h3_center_index": "8668ce6a7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              125.2975,
+              0.6247
+            ],
+            [
+              125.04492,
+              1.23306
+            ],
+            [
+              124.38367,
+              1.60904
+            ],
+            [
+              123.56633,
+              1.60904
+            ],
+            [
+              122.90508,
+              1.23306
+            ],
+            [
+              122.6525,
+              0.6247
+            ],
+            [
+              122.90508,
+              0.01634
+            ],
+            [
+              123.56633,
+              -0.35964
+            ],
+            [
+              124.38367,
+              -0.35964
+            ],
+            [
+              125.04492,
+              0.01634
+            ],
+            [
+              125.2975,
+              0.6247
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "72",
+      "properties": {
+        "region_id": "72",
+        "region_name": "Sulawesi Tengah",
+        "island_group": "Sulawesi",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 3086800,
+        "agri_land_area_ha": 195000.0,
+        "centroid_lat": -1.43,
+        "centroid_lon": 121.4456,
+        "h3_center_index": "8668d322fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              122.7681,
+              -1.43
+            ],
+            [
+              122.51552,
+              -0.82164
+            ],
+            [
+              121.85427,
+              -0.44566
+            ],
+            [
+              121.03693,
+              -0.44566
+            ],
+            [
+              120.37568,
+              -0.82164
+            ],
+            [
+              120.1231,
+              -1.43
+            ],
+            [
+              120.37568,
+              -2.03836
+            ],
+            [
+              121.03693,
+              -2.41434
+            ],
+            [
+              121.85427,
+              -2.41434
+            ],
+            [
+              122.51552,
+              -2.03836
+            ],
+            [
+              122.7681,
+              -1.43
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "73",
+      "properties": {
+        "region_id": "73",
+        "region_name": "Sulawesi Selatan",
+        "island_group": "Sulawesi",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 9225800,
+        "agri_land_area_ha": 680000.0,
+        "centroid_lat": -3.6687,
+        "centroid_lon": 119.9741,
+        "h3_center_index": "86952e51fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.2966,
+              -3.6687
+            ],
+            [
+              121.04402,
+              -3.06034
+            ],
+            [
+              120.38277,
+              -2.68436
+            ],
+            [
+              119.56543,
+              -2.68436
+            ],
+            [
+              118.90418,
+              -3.06034
+            ],
+            [
+              118.6516,
+              -3.6687
+            ],
+            [
+              118.90418,
+              -4.27706
+            ],
+            [
+              119.56543,
+              -4.65304
+            ],
+            [
+              120.38277,
+              -4.65304
+            ],
+            [
+              121.04402,
+              -4.27706
+            ],
+            [
+              121.2966,
+              -3.6687
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "74",
+      "properties": {
+        "region_id": "74",
+        "region_name": "Sulawesi Tenggara",
+        "island_group": "Sulawesi",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 2701700,
+        "agri_land_area_ha": 115000.0,
+        "centroid_lat": -4.1449,
+        "centroid_lon": 122.1746,
+        "h3_center_index": "86952b077ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              123.4971,
+              -4.1449
+            ],
+            [
+              123.24452,
+              -3.53654
+            ],
+            [
+              122.58327,
+              -3.16056
+            ],
+            [
+              121.76593,
+              -3.16056
+            ],
+            [
+              121.10468,
+              -3.53654
+            ],
+            [
+              120.8521,
+              -4.1449
+            ],
+            [
+              121.10468,
+              -4.75326
+            ],
+            [
+              121.76593,
+              -5.12924
+            ],
+            [
+              122.58327,
+              -5.12924
+            ],
+            [
+              123.24452,
+              -4.75326
+            ],
+            [
+              123.4971,
+              -4.1449
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "75",
+      "properties": {
+        "region_id": "75",
+        "region_name": "Gorontalo",
+        "island_group": "Sulawesi",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1204000,
+        "agri_land_area_ha": 55000.0,
+        "centroid_lat": 0.6999,
+        "centroid_lon": 122.4467,
+        "h3_center_index": "8668c3507ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              123.7692,
+              0.6999
+            ],
+            [
+              123.51662,
+              1.30826
+            ],
+            [
+              122.85537,
+              1.68424
+            ],
+            [
+              122.03803,
+              1.68424
+            ],
+            [
+              121.37678,
+              1.30826
+            ],
+            [
+              121.1242,
+              0.6999
+            ],
+            [
+              121.37678,
+              0.09154
+            ],
+            [
+              122.03803,
+              -0.28444
+            ],
+            [
+              122.85537,
+              -0.28444
+            ],
+            [
+              123.51662,
+              0.09154
+            ],
+            [
+              123.7692,
+              0.6999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "76",
+      "properties": {
+        "region_id": "76",
+        "region_name": "Sulawesi Barat",
+        "island_group": "Sulawesi",
+        "typology": "TRANSIT_HUB",
+        "population": 1458600,
+        "agri_land_area_ha": 89000.0,
+        "centroid_lat": -2.8441,
+        "centroid_lon": 119.2321,
+        "h3_center_index": "869521517ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.5546,
+              -2.8441
+            ],
+            [
+              120.30202,
+              -2.23574
+            ],
+            [
+              119.64077,
+              -1.85976
+            ],
+            [
+              118.82343,
+              -1.85976
+            ],
+            [
+              118.16218,
+              -2.23574
+            ],
+            [
+              117.9096,
+              -2.8441
+            ],
+            [
+              118.16218,
+              -3.45246
+            ],
+            [
+              118.82343,
+              -3.82844
+            ],
+            [
+              119.64077,
+              -3.82844
+            ],
+            [
+              120.30202,
+              -3.45246
+            ],
+            [
+              120.5546,
+              -2.8441
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "81",
+      "properties": {
+        "region_id": "81",
+        "region_name": "Maluku",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1881700,
+        "agri_land_area_ha": 42000.0,
+        "centroid_lat": -3.2385,
+        "centroid_lon": 130.1453,
+        "h3_center_index": "86956b287ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              131.4678,
+              -3.2385
+            ],
+            [
+              131.21522,
+              -2.63014
+            ],
+            [
+              130.55397,
+              -2.25416
+            ],
+            [
+              129.73663,
+              -2.25416
+            ],
+            [
+              129.07538,
+              -2.63014
+            ],
+            [
+              128.8228,
+              -3.2385
+            ],
+            [
+              129.07538,
+              -3.84686
+            ],
+            [
+              129.73663,
+              -4.22284
+            ],
+            [
+              130.55397,
+              -4.22284
+            ],
+            [
+              131.21522,
+              -3.84686
+            ],
+            [
+              131.4678,
+              -3.2385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "82",
+      "properties": {
+        "region_id": "82",
+        "region_name": "Maluku Utara",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1319300,
+        "agri_land_area_ha": 38000.0,
+        "centroid_lat": 1.5709,
+        "centroid_lon": 127.8088,
+        "h3_center_index": "86739425fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              129.1313,
+              1.5709
+            ],
+            [
+              128.87872,
+              2.17926
+            ],
+            [
+              128.21747,
+              2.55524
+            ],
+            [
+              127.40013,
+              2.55524
+            ],
+            [
+              126.73888,
+              2.17926
+            ],
+            [
+              126.4863,
+              1.5709
+            ],
+            [
+              126.73888,
+              0.96254
+            ],
+            [
+              127.40013,
+              0.58656
+            ],
+            [
+              128.21747,
+              0.58656
+            ],
+            [
+              128.87872,
+              0.96254
+            ],
+            [
+              129.1313,
+              1.5709
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "91",
+      "properties": {
+        "region_id": "91",
+        "region_name": "Papua Barat",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 561400,
+        "agri_land_area_ha": 26000.0,
+        "centroid_lat": -1.3361,
+        "centroid_lon": 133.1747,
+        "h3_center_index": "8672a2c1fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              134.4972,
+              -1.3361
+            ],
+            [
+              134.24462,
+              -0.72774
+            ],
+            [
+              133.58337,
+              -0.35176
+            ],
+            [
+              132.76603,
+              -0.35176
+            ],
+            [
+              132.10478,
+              -0.72774
+            ],
+            [
+              131.8522,
+              -1.3361
+            ],
+            [
+              132.10478,
+              -1.94446
+            ],
+            [
+              132.76603,
+              -2.32044
+            ],
+            [
+              133.58337,
+              -2.32044
+            ],
+            [
+              134.24462,
+              -1.94446
+            ],
+            [
+              134.4972,
+              -1.3361
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "92",
+      "properties": {
+        "region_id": "92",
+        "region_name": "Papua",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1035000,
+        "agri_land_area_ha": 48000.0,
+        "centroid_lat": -2.5337,
+        "centroid_lon": 140.7181,
+        "h3_center_index": "8672f3447ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              142.0406,
+              -2.5337
+            ],
+            [
+              141.78802,
+              -1.92534
+            ],
+            [
+              141.12677,
+              -1.54936
+            ],
+            [
+              140.30943,
+              -1.54936
+            ],
+            [
+              139.64818,
+              -1.92534
+            ],
+            [
+              139.3956,
+              -2.5337
+            ],
+            [
+              139.64818,
+              -3.14206
+            ],
+            [
+              140.30943,
+              -3.51804
+            ],
+            [
+              141.12677,
+              -3.51804
+            ],
+            [
+              141.78802,
+              -3.14206
+            ],
+            [
+              142.0406,
+              -2.5337
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "93",
+      "properties": {
+        "region_id": "93",
+        "region_name": "Papua Selatan",
+        "island_group": "Maluku-Papua",
+        "typology": "SURPLUS_PRODUCER",
+        "population": 522200,
+        "agri_land_area_ha": 95000.0,
+        "centroid_lat": -7.5,
+        "centroid_lon": 139.5,
+        "h3_center_index": "869cdc377ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.8225,
+              -7.5
+            ],
+            [
+              140.56992,
+              -6.89164
+            ],
+            [
+              139.90867,
+              -6.51566
+            ],
+            [
+              139.09133,
+              -6.51566
+            ],
+            [
+              138.43008,
+              -6.89164
+            ],
+            [
+              138.1775,
+              -7.5
+            ],
+            [
+              138.43008,
+              -8.10836
+            ],
+            [
+              139.09133,
+              -8.48434
+            ],
+            [
+              139.90867,
+              -8.48434
+            ],
+            [
+              140.56992,
+              -8.10836
+            ],
+            [
+              140.8225,
+              -7.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "94",
+      "properties": {
+        "region_id": "94",
+        "region_name": "Papua Tengah",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1431000,
+        "agri_land_area_ha": 31000.0,
+        "centroid_lat": -3.5,
+        "centroid_lon": 136.0,
+        "h3_center_index": "8672814d7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              137.3225,
+              -3.5
+            ],
+            [
+              137.06992,
+              -2.89164
+            ],
+            [
+              136.40867,
+              -2.51566
+            ],
+            [
+              135.59133,
+              -2.51566
+            ],
+            [
+              134.93008,
+              -2.89164
+            ],
+            [
+              134.6775,
+              -3.5
+            ],
+            [
+              134.93008,
+              -4.10836
+            ],
+            [
+              135.59133,
+              -4.48434
+            ],
+            [
+              136.40867,
+              -4.48434
+            ],
+            [
+              137.06992,
+              -4.10836
+            ],
+            [
+              137.3225,
+              -3.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "95",
+      "properties": {
+        "region_id": "95",
+        "region_name": "Papua Pegunungan",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 1430500,
+        "agri_land_area_ha": 28000.0,
+        "centroid_lat": -4.2,
+        "centroid_lon": 139.0,
+        "h3_center_index": "86728bba7ffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              140.3225,
+              -4.2
+            ],
+            [
+              140.06992,
+              -3.59164
+            ],
+            [
+              139.40867,
+              -3.21566
+            ],
+            [
+              138.59133,
+              -3.21566
+            ],
+            [
+              137.93008,
+              -3.59164
+            ],
+            [
+              137.6775,
+              -4.2
+            ],
+            [
+              137.93008,
+              -4.80836
+            ],
+            [
+              138.59133,
+              -5.18434
+            ],
+            [
+              139.40867,
+              -5.18434
+            ],
+            [
+              140.06992,
+              -4.80836
+            ],
+            [
+              140.3225,
+              -4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "96",
+      "properties": {
+        "region_id": "96",
+        "region_name": "Papua Barat Daya",
+        "island_group": "Maluku-Papua",
+        "typology": "CONSUMPTION_DEFICIT",
+        "population": 617700,
+        "agri_land_area_ha": 19000.0,
+        "centroid_lat": -1.0,
+        "centroid_lon": 131.5,
+        "h3_center_index": "86739b40fffffff"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132.8225,
+              -1.0
+            ],
+            [
+              132.56992,
+              -0.39164
+            ],
+            [
+              131.90867,
+              -0.01566
+            ],
+            [
+              131.09133,
+              -0.01566
+            ],
+            [
+              130.43008,
+              -0.39164
+            ],
+            [
+              130.1775,
+              -1.0
+            ],
+            [
+              130.43008,
+              -1.60836
+            ],
+            [
+              131.09133,
+              -1.98434
+            ],
+            [
+              131.90867,
+              -1.98434
+            ],
+            [
+              132.56992,
+              -1.60836
+            ],
+            [
+              132.8225,
+              -1.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

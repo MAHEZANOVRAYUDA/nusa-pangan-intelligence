@@ -202,3 +202,4 @@ class OptimizationResponse(BaseModel):
     cv_reduction_pct: float
     dispatch_routes: List[DispatchRoute]
     executive_narrative: str
+

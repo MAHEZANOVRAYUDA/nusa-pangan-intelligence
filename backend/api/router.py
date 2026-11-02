@@ -360,3 +360,4 @@ def solve_market_operation(request: SolveMarketOperationRequest):
 
     res = _LP_SOLVER.solve_market_operation(df_gold, scenario)
     return OptimizationResponse(**res.to_dict())
+

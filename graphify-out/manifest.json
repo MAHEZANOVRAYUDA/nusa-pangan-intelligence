@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "tasks/plan.md": {
-    "mtime": 1793609597.2755458,
-    "seen": 1793609603.189231,
-    "ast_hash": "d3bbe557bb38308ba4522419126bbade",
+    "mtime": 1793610891.0780582,
+    "seen": 1793610922.7279606,
+    "ast_hash": "5e9341fb104912047691be48d1961111",
     "semantic_hash": ""
   },
   "tasks/todo.md": {
-    "mtime": 1793609589.114037,
-    "seen": 1793609603.1892319,
-    "ast_hash": "cf527e80c092e439f5c8c68fd69f3c8e",
+    "mtime": 1793610876.6108725,
+    "seen": 1793610922.7279613,
+    "ast_hash": "5245c648e4a9c546f00d82908f770643",
     "semantic_hash": ""
   },
   "backend/data_engine/medallion_pipeline.py": {
@@ -156,8 +156,8 @@
     "semantic_hash": ""
   },
   "backend/ml_engine/apt_anomaly_detector.py": {
-    "mtime": 1793609513.8400397,
-    "seen": 1793609603.1892002,
+    "mtime": 1793610103.6928153,
+    "seen": 1793610922.7279143,
     "ast_hash": "21a0df415857a101b971893578d5d0ad",
     "semantic_hash": ""
   },
@@ -186,33 +186,129 @@
     "semantic_hash": ""
   },
   "backend/api/__init__.py": {
-    "mtime": 1793609392.5439386,
-    "seen": 1793609603.1891859,
-    "ast_hash": "6449994534913f7c9da0e07d3a28db2e",
+    "mtime": 1793609618.9762678,
+    "seen": 1793610922.7279003,
+    "ast_hash": "7097d9060b7ab8c22a75ed7237f91949",
     "semantic_hash": ""
   },
   "backend/api/router.py": {
-    "mtime": 1793609449.0317183,
-    "seen": 1793609603.1891882,
-    "ast_hash": "5987ac9bcd81eeb87128b67f8812476e",
+    "mtime": 1793609619.0505922,
+    "seen": 1793610922.727903,
+    "ast_hash": "aa59c4145930d99cf31f6b4b661c3740",
     "semantic_hash": ""
   },
   "backend/api/schemas.py": {
-    "mtime": 1793609413.9261572,
-    "seen": 1793609603.1891897,
-    "ast_hash": "e229085d9ed38980493a54f506d3dfd4",
+    "mtime": 1793609619.126788,
+    "seen": 1793610922.7279043,
+    "ast_hash": "c5f2edf0dddbd2019cd58975f648e129",
     "semantic_hash": ""
   },
   "backend/main.py": {
-    "mtime": 1793609542.5631955,
-    "seen": 1793609603.189197,
+    "mtime": 1793610103.4691014,
+    "seen": 1793610922.7279117,
     "ast_hash": "951a1ea3c1056c1bb7fdbf009ec1fa5c",
     "semantic_hash": ""
   },
   "backend/tests/test_api.py": {
-    "mtime": 1793609560.3580797,
-    "seen": 1793609603.1892064,
+    "mtime": 1793610103.8496685,
+    "seen": 1793610922.7279203,
     "ast_hash": "f5c177b520d2f38772b011f58c01d66e",
+    "semantic_hash": ""
+  },
+  "frontend/next-env.d.ts": {
+    "mtime": 1793610461.3929024,
+    "seen": 1793610922.727931,
+    "ast_hash": "187b4b5b507c358a018aeeadd81abe57",
+    "semantic_hash": ""
+  },
+  "frontend/package.json": {
+    "mtime": 1793610302.8099585,
+    "seen": 1793610922.7279325,
+    "ast_hash": "cb2ff2eef0edb9a3f2105091fe4395d9",
+    "semantic_hash": ""
+  },
+  "frontend/postcss.config.js": {
+    "mtime": 1793610303.147311,
+    "seen": 1793610922.7279332,
+    "ast_hash": "d6d5b4aa626ebc16cce79e34a68611ef",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/layout.tsx": {
+    "mtime": 1793610304.199971,
+    "seen": 1793610922.7279341,
+    "ast_hash": "f59fcc1f190a71d7074772dae36a4bb6",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/page.tsx": {
+    "mtime": 1793610703.4128149,
+    "seen": 1793610922.7279353,
+    "ast_hash": "dbc4acbd40acc9579fecab7ad3564f3c",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/charts/QuantileFanChart.tsx": {
+    "mtime": 1793610582.5187938,
+    "seen": 1793610922.7279363,
+    "ast_hash": "4c1949e07c949527c2a90e50b949ced0",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/charts/ShapWaterfallChart.tsx": {
+    "mtime": 1793610651.4928856,
+    "seen": 1793610922.7279372,
+    "ast_hash": "31a33e7a53203de4b6a3193312cd501a",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/hud/LeftMacroPanel.tsx": {
+    "mtime": 1793610624.3899114,
+    "seen": 1793610922.727939,
+    "ast_hash": "d74cb5e4da046357e452401d97ea0c69",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/hud/ProvinceTable.tsx": {
+    "mtime": 1793610602.6418657,
+    "seen": 1793610922.7279396,
+    "ast_hash": "7149de2636797ac38dcd575f466aa6a3",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/hud/RightPolicyPanel.tsx": {
+    "mtime": 1793610686.070148,
+    "seen": 1793610922.7279406,
+    "ast_hash": "2777c3b3aa7ca9295213ab45b9314c8f",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/map/TacticalMap.tsx": {
+    "mtime": 1793610557.5138686,
+    "seen": 1793610922.7279413,
+    "ast_hash": "f83cf6945221f707f47d771d6963ff9d",
+    "semantic_hash": ""
+  },
+  "frontend/src/lib/api.ts": {
+    "mtime": 1793610304.3325422,
+    "seen": 1793610922.7279425,
+    "ast_hash": "0ba3c4128feb3ad5e7bf1b32023e9652",
+    "semantic_hash": ""
+  },
+  "frontend/tailwind.config.ts": {
+    "mtime": 1793610304.4391716,
+    "seen": 1793610922.7279432,
+    "ast_hash": "7d08db6cc2b994109bef07104d833c2e",
+    "semantic_hash": ""
+  },
+  "frontend/tsconfig.json": {
+    "mtime": 1793610304.5251014,
+    "seen": 1793610922.7279441,
+    "ast_hash": "2ae8c76125786327cb30fc096901bebb",
+    "semantic_hash": ""
+  },
+  "run_system.sh": {
+    "mtime": 1793610783.7818067,
+    "seen": 1793610922.7279449,
+    "ast_hash": "76865773029c981cd714655422ba8310",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1793610840.437961,
+    "seen": 1793610922.727946,
+    "ast_hash": "86d6e56bdd5156cad001d22f2ae2537e",
     "semantic_hash": ""
   }
 }

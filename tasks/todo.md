@@ -20,12 +20,12 @@
 - [x] Checkpoint: Backend Service Verification (API responses valid, latency < 150ms)
 
 ## Phase 4: Tactical WebGIS Command Center (Next.js 14 + MapLibre + Deck.gl)
-- [ ] Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON
-- [ ] Task 9: Geospatial Canvas & Deck.gl 3D ArcLayer Visualization
-- [ ] Task 10: National Macro HUD, Quantile Fan Chart, & Ranking Table (Left Panel)
-- [ ] Task 11: What-If Policy Simulator, SHAP Waterfall, & Action Cards (Right Panel)
-- [ ] Checkpoint: Command Center Verification (WebGL 60 FPS, 100% Bahasa Indonesia UI)
+- [x] Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON
+- [x] Task 9: Geospatial Canvas & Deck.gl 3D ArcLayer Visualization
+- [x] Task 10: National Macro HUD, Quantile Fan Chart, & Ranking Table (Left Panel)
+- [x] Task 11: What-If Policy Simulator, SHAP Waterfall, & Action Cards (Right Panel)
+- [x] Checkpoint: Command Center Verification (WebGL 60 FPS, 100% Bahasa Indonesia UI)
 
 ## Phase 5: Final Polish, Verification, & Competition Scientific Documentation
-- [ ] Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner
-- [ ] Checkpoint: Final System Integration & Demo Verification
+- [x] Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner
+- [x] Checkpoint: Final System Integration & Demo Verification

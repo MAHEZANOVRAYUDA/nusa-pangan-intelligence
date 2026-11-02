@@ -63,27 +63,27 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 - [x] Seluruh endpoint REST API merespons dengan format data valid dan latensi < 150 ms.
 
 ### Phase 4: Tactical WebGIS Command Center (Next.js 14 + MapLibre + Deck.gl)
-- [ ] **Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON**
+- [x] **Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON**
   - Inisialisasi frontend Next.js 14 (App Router, Tailwind CSS, TypeScript).
   - Terapkan tema Obsidian Slate (`#090D16`), font JetBrains Mono `tabular-nums`.
   - Siapkan file GeoJSON poligon 38 provinsi di `frontend/public/data/indonesia_38_provinces.geojson`.
-- [ ] **Task 9: Geospatial Canvas & Deck.gl 3D ArcLayer Visualization**
+- [x] **Task 9: Geospatial Canvas & Deck.gl 3D ArcLayer Visualization**
   - Buat komponen peta MapLibre GL JS + Deck.gl (`GeoJsonLayer` dan `ArcLayer`).
   - Render busur merah untuk Anomali Transmisi Harga dan busur hijau-sian untuk Rute Operasi Pasar Preskriptif beserta tooltip interaktif.
-- [ ] **Task 10: National Macro HUD, Quantile Fan Chart, & Ranking Table (Left Panel)**
+- [x] **Task 10: National Macro HUD, Quantile Fan Chart, & Ranking Table (Left Panel)**
   - Buat 4 kartu indikator makro (Rata-rata Nasional vs HAP, Disparitas CV %, WMAPE %, Provinsi Rawan).
   - Buat tabel peringkat padat 38 provinsi dengan interaksi klik *flyTo*.
   - Buat grafik fan chart (harga historis, median P50, rentang kuantil P10-P90).
-- [ ] **Task 11: What-If Policy Simulator, SHAP Waterfall, & Action Cards (Right Panel)**
+- [x] **Task 11: What-If Policy Simulator, SHAP Waterfall, & Action Cards (Right Panel)**
   - Buat kontrol slider anggaran Subsidi Ongkos Angkut, slider guncangan panen, dan toggle pemutusan jalur.
   - Integrasikan pemicu tombol optimasi preskriptif secara *real-time*.
   - Tampilkan tabel rute pengiriman prioritas, penghematan anggaran (Rp & %), dan grafik SHAP Waterfall dalam Bahasa Indonesia.
 
 ### Checkpoint: Interactive Command Center
-- [ ] Antarmuka WebGIS interaktif berjalan mulus 60 FPS di browser dengan visualisasi taktis 100% Bahasa Indonesia.
+- [x] Antarmuka WebGIS interaktif berjalan mulus 60 FPS di browser dengan visualisasi taktis 100% Bahasa Indonesia.
 
 ### Phase 5: Final Polish, Verification, & Competition Scientific Documentation
-- [ ] **Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner**
+- [x] **Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner**
   - Buat `README.md` berstandar karya ilmiah Satria Data / GEMASTIK.
   - Sediakan skrip eksekusi satu perintah (`run_system.bat` / `run_system.sh`).
   - Jalankan end-to-end audit dan verifikasi akhir seluruh sistem.

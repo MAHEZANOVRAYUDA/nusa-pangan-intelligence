@@ -1,23 +1,23 @@
 # Graph Report - nusa-pangan-intelligence  (2026-11-02)
 
 ## Corpus Check
-- 35 files · ~25,443 words
+- 51 files · ~33,681 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 326 nodes · 544 edges · 24 communities
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 21 edges (avg confidence: 0.95)
+- 477 nodes · 785 edges · 30 communities (22 shown, 2 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 21 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d8d29c00`
+- Built from commit: `2ceb60b9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - indonesian_formatter.py
 - NUSA-PANGAN Platform
-- test_38_provinces.py
+- indonesia_38_provinces.py
 - Task List
 - PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)
 - 3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity
@@ -31,21 +31,26 @@
 - HybridSpatioTemporalForecaster
 - router.py
 - test_apt_and_shap.py
-- test_lp_solver.py
+- api.ts
 - test_api.py
-- global_exception_handler
+- package.json
+- NUSA-PANGAN Intelligence
+- compilerOptions
+- dependencies
+- run_system.sh
+- next-env.d.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `HybridSpatioTemporalForecaster` - 19 edges
-2. `Task List` - 12 edges
-3. `get_region_explainability()` - 10 edges
-4. `get_forecaster()` - 9 edges
-5. `get_spatio_temporal_state()` - 9 edges
-6. `MarketOperationScenario` - 9 edges
-7. `PrescriptiveLPSolver` - 9 edges
-8. `IndonesianShapExplainer` - 9 edges
-9. `format_rupiah()` - 9 edges
-10. `get_gold_df()` - 8 edges
+2. `compilerOptions` - 15 edges
+3. `formatRupiah()` - 13 edges
+4. `Task List` - 12 edges
+5. `NUSA-PANGAN Intelligence` - 11 edges
+6. `get_region_explainability()` - 10 edges
+7. `ProvinceState` - 10 edges
+8. `get_forecaster()` - 9 edges
+9. `get_spatio_temporal_state()` - 9 edges
+10. `MarketOperationScenario` - 9 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `TreeSHAP Indonesian XAI Engine` --translates_labels_with--> `Indonesian Policy Formatter Utility`  [EXTRACTED]
@@ -62,19 +67,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (24 total, 0 thin omitted)
+## Communities (30 total, 2 thin omitted)
 
 ### Community 0 - "indonesian_formatter.py"
-Cohesion: 0.12
-Nodes (26): NUSA-PANGAN Master Data: 38 Provinsi Indonesia, 8 Komoditas Pangan Strategis,…, NUSA-PANGAN Asymmetric Price Transmission (APT) Anomaly Detector: Mendeteksi…, NUSA-PANGAN Prescriptive Operations Research Engine: Minimum-Cost Network Flow…, test_format_percent(), test_format_rupiah(), test_format_tanggal_indonesia(), test_format_tonnage(), test_translate_feature_name() (+18 more)
+Cohesion: 0.08
+Nodes (38): DispatchRouteResult, MarketOperationScenario, OptimizationResult, PrescriptiveLPSolver, Any, DataFrame, NUSA-PANGAN Prescriptive Operations Research Engine: Minimum-Cost Network Flow…, Menyelesaikan masalah alokasi distribusi pangan optimal berdasarkan skenario… (+30 more)
 
 ### Community 1 - "NUSA-PANGAN Platform"
 Cohesion: 0.18
 Nodes (17): Anti-Data-Leakage Expanding Window, APT Anomaly Detector (ECM + Isolation Forest), 8 Komoditas Pangan Strategis, TreeSHAP Indonesian XAI Engine, FastAPI REST Service, GEMASTIK Penambangan Data, Graf Koridor Logistik Perdagangan, Hybrid Spatio-Temporal Forecaster (+9 more)
 
-### Community 2 - "test_38_provinces.py"
-Cohesion: 0.18
-Nodes (12): _create_corridor(), get_commodity_by_id(), get_connected_corridors(), get_province_by_id(), get_provinces_by_typology(), Any, Ambil data master satu provinsi berdasarkan kode BPS/Kemendagri., Ambil data master satu komoditas strategis. (+4 more)
+### Community 2 - "indonesia_38_provinces.py"
+Cohesion: 0.19
+Nodes (13): _create_corridor(), get_commodity_by_id(), get_connected_corridors(), get_province_by_id(), get_provinces_by_typology(), Any, NUSA-PANGAN Master Data: 38 Provinsi Indonesia, 8 Komoditas Pangan Strategis,…, Ambil data master satu provinsi berdasarkan kode BPS/Kemendagri. (+5 more)
 
 ### Community 3 - "Task List"
 Cohesion: 0.12
@@ -117,47 +122,60 @@ Cohesion: 0.15
 Nodes (23): _compute_spatial_lag(), generate_synthetic_multimodal_data(), ingest_external_csv(), process_bronze_layer(), process_gold_layer(), process_silver_layer(), Any, DataFrame (+15 more)
 
 ### Community 16 - "HybridSpatioTemporalForecaster"
-Cohesion: 0.07
-Nodes (34): NUSA-PANGAN Indonesian SHAP Explainability Engine: Menghitung kontribusi eksak…, calculate_pinball_loss(), calculate_rmse(), calculate_wmape(), expanding_window_split_with_purge(), HybridSpatioTemporalForecaster, load_training_features(), DataFrame (+26 more)
+Cohesion: 0.08
+Nodes (33): calculate_pinball_loss(), calculate_rmse(), calculate_wmape(), expanding_window_split_with_purge(), HybridSpatioTemporalForecaster, load_training_features(), DataFrame, NUSA-PANGAN Hybrid Spatio-Temporal Forecasting Engine: LightGBM Quantile… (+25 more)
 
 ### Community 17 - "router.py"
-Cohesion: 0.15
-Nodes (35): get_forecaster(), get_gold_df(), get_metadata(), get_region_explainability(), get_shap_explainer(), get_spatio_temporal_state(), DataFrame, get (+27 more)
+Cohesion: 0.12
+Nodes (39): get_forecaster(), get_gold_df(), get_metadata(), get_region_explainability(), get_shap_explainer(), get_spatio_temporal_state(), DataFrame, get (+31 more)
 
 ### Community 19 - "test_apt_and_shap.py"
-Cohesion: 0.10
-Nodes (20): APTAnomalyDetector, CorridorAnomalyResult, Any, DataFrame, date, Detektor Asimetri Transmisi Harga Spasial antardaerah: Menghitung selisih…, Menjalankan deteksi anomali transmisi pada seluruh koridor logistik perdagangan…, RegionRiskClassification (+12 more)
+Cohesion: 0.09
+Nodes (22): APTAnomalyDetector, CorridorAnomalyResult, Any, DataFrame, date, NUSA-PANGAN Asymmetric Price Transmission (APT) Anomaly Detector: Mendeteksi…, Detektor Asimetri Transmisi Harga Spasial antardaerah: Menghitung selisih…, Menjalankan deteksi anomali transmisi pada seluruh koridor logistik perdagangan… (+14 more)
 
-### Community 20 - "test_lp_solver.py"
-Cohesion: 0.16
-Nodes (14): DispatchRouteResult, MarketOperationScenario, OptimizationResult, PrescriptiveLPSolver, Any, DataFrame, Menyelesaikan masalah alokasi distribusi pangan optimal berdasarkan skenario…, Mesin Riset Operasi Preskriptif: Menyelesaikan Minimum-Cost Network Flow dengan… (+6 more)
+### Community 20 - "api.ts"
+Cohesion: 0.11
+Nodes (44): NusaPanganDashboard(), initMetadata(), loadRegion(), TacticalMap, QuantileFanChart(), QuantileFanChartProps, ShapWaterfallChart(), ShapWaterfallChartProps (+36 more)
 
 ### Community 21 - "test_api.py"
 Cohesion: 0.25
 Nodes (3): client(), fixture, Integration and End-to-End API Test for NUSA-PANGAN FastAPI Backend.…
 
-### Community 22 - "global_exception_handler"
-Cohesion: 0.50
-Nodes (4): global_exception_handler(), Exception, exception_handler, Request
+### Community 22 - "package.json"
+Cohesion: 0.05
+Nodes (35): devDependencies, autoprefixer, postcss, tailwindcss, @types/node, @types/react, @types/react-dom, typescript (+27 more)
+
+### Community 24 - "NUSA-PANGAN Intelligence"
+Cohesion: 0.09
+Nodes (22): 1. Hybrid Spatio-Temporal Forecasting (LightGBM + ST-GCN Residual), 2. Deteksi Anomali Asimetri Transmisi Harga (APT) & TreeSHAP XAI, 3. Prescriptive Linear Programming Solver (HiGHS Dual Simplex), 📑 Abstrak Eksekutif, 🏛️ Arsitektur Sistem & Alur Data, Cara Cepat (Satu Klik):, Cara Manual:, 🔬 Inovasi Ilmiah & Formulasi Matematis (+14 more)
+
+### Community 25 - "compilerOptions"
+Cohesion: 0.11
+Nodes (17): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+9 more)
+
+### Community 26 - "dependencies"
+Cohesion: 0.15
+Nodes (13): dependencies, clsx, @deck.gl/core, @deck.gl/geo-layers, @deck.gl/layers, @deck.gl/mapbox, lucide-react, maplibre-gl (+5 more)
 
 ## Knowledge Gaps
-- **66 isolated node(s):** `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)`, `PROMPT FASE 1: Pembangunan Medallion Data Pipeline, Graf Logistik 38 Provinsi, & DuckDB`, `PROMPT FASE 2: Mesin AI Spasio-Temporal, Detektor Anomali Disparitas, SHAP Bahasa Indonesia, & Solver Optimasi Operasi Pasar` (+61 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 160 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **148 isolated node(s):** `name`, `version`, `private`, `dev`, `build` (+143 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `HybridSpatioTemporalForecaster` connect `HybridSpatioTemporalForecaster` to `router.py`, `test_apt_and_shap.py`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Why does `Indonesian Policy Formatter Utility` connect `NUSA-PANGAN Platform` to `indonesian_formatter.py`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `HybridSpatioTemporalForecaster` (e.g. with `IndonesianShapExplainer` and `trained_forecaster()`) actually correct?**
   _`HybridSpatioTemporalForecaster` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 5 inferred relationships involving `get_region_explainability()` (e.g. with `ForecastCurve` and `HistorySeries`) actually correct?**
-  _`get_region_explainability()` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)` to the rest of the system?**
-  _66 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `name`, `version`, `private` to the rest of the system?**
+  _148 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `indonesian_formatter.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.11612903225806452 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07955596669750231 - nodes in this community are weakly interconnected._
 - **Should `Task List` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+- **Should `PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
