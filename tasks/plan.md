@@ -29,13 +29,13 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 - [x] **Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan**
   - Buat `backend/data_engine/indonesia_38_provinces.py` (Kode BPS `11`-`96`, koordinat centroid, luas sawah, indeks H3, tipologi surplus/defisit, 8 komoditas strategis, dan koridor perdagangan darat & Tol Laut).
   - Buat unit test `backend/tests/test_38_provinces.py`.
-- [ ] **Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store**
+- [x] **Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store**
   - Buat `backend/data_engine/medallion_pipeline.py` menggunakan Polars + DuckDB.
   - Terapkan generator dinamis realistis 365 hari (musim tanam, curah hujan ekstrem, NDVI Sentinel-2, hari raya, rambatan harga, dan anomali APT) + adaptor CSV/API.
   - Eksekusi pipeline ke `backend/data/nusa_pangan.duckdb` dan buat unit test `backend/tests/test_medallion_pipeline.py`.
 
 ### Checkpoint: Data Engine
-- [ ] Database DuckDB terisi data 38 provinsi x 8 komoditas x 365 hari (Bronze -> Silver -> Gold) terverifikasi.
+- [x] Database DuckDB terisi data 38 provinsi x 8 komoditas x 365 hari (Bronze -> Silver -> Gold) terverifikasi.
 
 ### Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
 - [ ] **Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)**

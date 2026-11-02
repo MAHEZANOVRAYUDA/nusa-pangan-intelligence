@@ -1,16 +1,16 @@
 # Graph Report - nusa-pangan-intelligence  (2026-11-02)
 
 ## Corpus Check
-- 20 files · ~16,587 words
+- 22 files · ~18,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 150 nodes · 175 edges · 15 communities
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
+- 175 nodes · 223 edges · 16 communities
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d817e2dc`
+- Built from commit: `55f229db`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,35 +27,36 @@
 - FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif
 - TECH STACK & DATABASE SCHEMA: NUSA-PANGAN
 - FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif
+- test_medallion_pipeline.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `Task List` - 12 edges
-2. `NUSA-PANGAN Platform` - 8 edges
-3. `3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity` - 7 edges
-4. `Task Checklist: NUSA-PANGAN Project` - 7 edges
-5. `format_tanggal_indonesia()` - 6 edges
-6. `PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)` - 6 edges
-7. `get_province_by_id()` - 5 edges
-8. `get_commodity_by_id()` - 5 edges
-9. `get_provinces_by_typology()` - 5 edges
-10. `get_connected_corridors()` - 5 edges
+2. `generate_synthetic_multimodal_data()` - 8 edges
+3. `run_medallion_pipeline()` - 8 edges
+4. `NUSA-PANGAN Platform` - 8 edges
+5. `process_bronze_layer()` - 7 edges
+6. `process_gold_layer()` - 7 edges
+7. `3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity` - 7 edges
+8. `Task Checklist: NUSA-PANGAN Project` - 7 edges
+9. `process_silver_layer()` - 6 edges
+10. `format_tanggal_indonesia()` - 6 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `TreeSHAP Indonesian XAI Engine` --translates_labels_with--> `Indonesian Policy Formatter Utility`  [EXTRACTED]
   specs/TECH_STACK_AND_DATABASE.md → backend/utils/indonesian_formatter.py
 - `WebGIS Tactical Command Center` --formats_numbers_with--> `Indonesian Policy Formatter Utility`  [EXTRACTED]
   specs/UI_UX_DESIGN_SPEC.md → backend/utils/indonesian_formatter.py
+- `test_synthetic_data_generation()` --calls--> `generate_synthetic_multimodal_data()`  [EXTRACTED]
+  backend/tests/test_medallion_pipeline.py → backend/data_engine/medallion_pipeline.py
 - `test_format_rupiah()` --calls--> `format_rupiah()`  [EXTRACTED]
   backend/tests/test_indonesian_formatter.py → backend/utils/indonesian_formatter.py
 - `test_format_tonnage()` --calls--> `format_tonnage()`  [EXTRACTED]
-  backend/tests/test_indonesian_formatter.py → backend/utils/indonesian_formatter.py
-- `test_format_percent()` --calls--> `format_percent()`  [EXTRACTED]
   backend/tests/test_indonesian_formatter.py → backend/utils/indonesian_formatter.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 0 thin omitted)
+## Communities (16 total, 0 thin omitted)
 
 ### Community 0 - "test_indonesian_formatter.py"
 Cohesion: 0.14
@@ -67,7 +68,7 @@ Nodes (17): Anti-Data-Leakage Expanding Window, APT Anomaly Detector (ECM + Isol
 
 ### Community 2 - "test_38_provinces.py"
 Cohesion: 0.19
-Nodes (13): Any, _create_corridor(), get_commodity_by_id(), get_connected_corridors(), get_province_by_id(), get_provinces_by_typology(), NUSA-PANGAN Master Data: 38 Provinsi Indonesia, 8 Komoditas Pangan Strategis,…, Ambil data master satu provinsi berdasarkan kode BPS/Kemendagri. (+5 more)
+Nodes (13): _create_corridor(), get_commodity_by_id(), get_connected_corridors(), get_province_by_id(), get_provinces_by_typology(), Any, NUSA-PANGAN Master Data: 38 Provinsi Indonesia, 8 Komoditas Pangan Strategis,…, Ambil data master satu provinsi berdasarkan kode BPS/Kemendagri. (+5 more)
 
 ### Community 3 - "Task List"
 Cohesion: 0.12
@@ -105,15 +106,19 @@ Nodes (4): 1. Spesifikasi Tech Stack (Zero-Bloat, High-Performance, Free-Tier Re
 Cohesion: 0.40
 Nodes (4): 1. End-to-End System & Medallion Pipeline Architecture, 2. Alur Inferensi & Optimasi Preskriptif ("What-If Policy Loop"), 3. Alur Validasi Model & Deteksi Concept Drift (Continuity Pipeline), FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif
 
+### Community 15 - "test_medallion_pipeline.py"
+Cohesion: 0.15
+Nodes (23): _compute_spatial_lag(), generate_synthetic_multimodal_data(), ingest_external_csv(), process_bronze_layer(), process_gold_layer(), process_silver_layer(), Any, NUSA-PANGAN Medallion Data Pipeline: Bronze -> Silver -> Gold. Menggunakan… (+15 more)
+
 ## Knowledge Gaps
 - **66 isolated node(s):** `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)`, `PROMPT FASE 1: Pembangunan Medallion Data Pipeline, Graf Logistik 38 Provinsi, & DuckDB`, `PROMPT FASE 2: Mesin AI Spasio-Temporal, Detektor Anomali Disparitas, SHAP Bahasa Indonesia, & Solver Optimasi Operasi Pasar` (+61 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 95 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 106 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Indonesian Policy Formatter Utility` connect `NUSA-PANGAN Platform` to `test_indonesian_formatter.py`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **What connects `1. Persiapan Struktur Direktori di Workspace Anda`, `2. Isi File `.antigravityrules` (Salin ke Konfigurasi Sistem Antigravity)`, `PROMPT 0: Inisialisasi Proyek & Pemahaman Konteks (Berikan Pertama Kali)` to the rest of the system?**
   _66 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `test_indonesian_formatter.py` be split into smaller, more focused modules?**

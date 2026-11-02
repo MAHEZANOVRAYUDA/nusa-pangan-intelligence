@@ -6,8 +6,8 @@
 
 ## Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
 - [x] Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan
-- [ ] Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store
-- [ ] Checkpoint: Data Engine Verification (DuckDB tables generated & verified)
+- [x] Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store
+- [x] Checkpoint: Data Engine Verification (DuckDB tables generated & verified)
 
 ## Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
 - [ ] Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)

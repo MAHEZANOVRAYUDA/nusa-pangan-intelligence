@@ -88,3 +88,4 @@ def test_helper_queries():
     
     dki_incoming = get_connected_corridors(dest_id="31")
     assert len(dki_incoming) > 0, "DKI Jakarta must have incoming trade corridors"
+

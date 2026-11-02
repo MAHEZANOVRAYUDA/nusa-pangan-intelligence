@@ -160,6 +160,138 @@
       "source_location": "L143"
     },
     {
+      "id": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
+      "label": "_compute_spatial_lag()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "_compute_spatial_lag()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L206"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "label": "generate_synthetic_multimodal_data()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "generate_synthetic_multimodal_data()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L29"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_ingest_external_csv",
+      "label": "ingest_external_csv()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "ingest_external_csv()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L435"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "label": "process_bronze_layer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "process_bronze_layer()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L158"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "label": "process_gold_layer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "process_gold_layer()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L273"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "label": "process_silver_layer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "process_silver_layer()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L178"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "label": "run_medallion_pipeline()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "run_medallion_pipeline()",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L393"
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline_temp_output_dir",
+      "label": "temp_output_dir()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "temp_output_dir()",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L23"
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "label": "test_anti_data_leakage_integrity()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "test_anti_data_leakage_integrity()",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L107"
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "label": "test_medallion_layers_execution()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "test_medallion_layers_execution()",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L60"
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline_test_synthetic_data_generation",
+      "label": "test_synthetic_data_generation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "test_synthetic_data_generation()",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L39"
+    },
+    {
       "id": "backend_data_engine_indonesia_38_provinces_create_corridor",
       "label": "_create_corridor()",
       "_callable": true,
@@ -553,15 +685,158 @@
       "source_location": "L1"
     },
     {
-      "id": "any",
+      "id": "backend_data_engine_medallion_pipeline",
+      "label": "medallion_pipeline.py",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "medallion_pipeline.py",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_py_any",
       "label": "Any",
       "_origin": "ast",
-      "community": 2,
-      "community_name": "test_38_provinces.py",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline",
+      "label": "test_medallion_pipeline.py",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "test_medallion_pipeline.py",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "fixture",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_1",
+      "label": "NUSA-PANGAN Medallion Data Pipeline: Bronze -> Silver -> Gold. Menggunakan\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "nusa-pangan medallion data pipeline: bronze -> silver -> gold. menggunakan...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_161",
+      "label": "Lapisan Bronze: Menyimpan data multi-modal mentah ke format Apache Parquet ZSTD\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "lapisan bronze: menyimpan data multi-modal mentah ke format apache parquet zstd...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L161"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_182",
+      "label": "Lapisan Silver: Pembersihan data, interpolasi nilai kosong, penyelarasan kode\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "lapisan silver: pembersihan data, interpolasi nilai kosong, penyelarasan kode...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L182"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_207",
+      "label": "Menghitung fitur Spatial Lag (W * X): Rata-rata tertimbang harga konsumen (H-1)\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "menghitung fitur spatial lag (w * x): rata-rata tertimbang harga konsumen (h-1)...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L207"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_278",
+      "label": "Lapisan Gold: Rekayasa fitur spasio-temporal bebas data leakage (Autoregressive\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "lapisan gold: rekayasa fitur spasio-temporal bebas data leakage (autoregressive...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L278"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_32",
+      "label": "Generator simulasi multi-modal realistis 38 provinsi dan 8 komoditas pangan.\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "generator simulasi multi-modal realistis 38 provinsi dan 8 komoditas pangan....",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L32"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_398",
+      "label": "Eksekusi penuh pipeline Medallion: 1. Generator multi-modal 38 provinsi 2.\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "eksekusi penuh pipeline medallion: 1. generator multi-modal 38 provinsi 2....",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L398"
+    },
+    {
+      "id": "backend_data_engine_medallion_pipeline_rationale_436",
+      "label": "Adaptor ingestion: membaca data CSV eksternal (contoh: unduhan resmi Bapanas /\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "adaptor ingestion: membaca data csv eksternal (contoh: unduhan resmi bapanas /...",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L436"
+    },
+    {
+      "id": "backend_tests_test_medallion_pipeline_rationale_1",
+      "label": "Unit test for NUSA-PANGAN Medallion Data Pipeline (Bronze -> Silver -> Gold)\u2026",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "rationale",
+      "norm_label": "unit test for nusa-pangan medallion data pipeline (bronze -> silver -> gold)...",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L1"
     },
     {
       "id": "backend_data_engine_indonesia_38_provinces",
@@ -573,6 +848,17 @@
       "norm_label": "indonesia_38_provinces.py",
       "source_file": "backend/data_engine/indonesia_38_provinces.py",
       "source_location": "L1"
+    },
+    {
+      "id": "backend_data_engine_indonesia_38_provinces_py_any",
+      "label": "Any",
+      "_origin": "ast",
+      "community": 2,
+      "community_name": "test_38_provinces.py",
+      "file_type": "code",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "backend_tests_test_38_provinces",
@@ -1799,6 +2085,66 @@
   ],
   "links": [
     {
+      "source": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "target": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L306",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L412",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L416",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L419",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L422",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_38_provinces_test_helper_queries",
       "target": "backend_data_engine_indonesia_38_provinces_get_province_by_id",
       "relation": "calls",
@@ -1919,6 +2265,114 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L111",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_test_synthetic_data_generation",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L41",
+      "weight": 1.0
+    },
+    {
       "source": "backend_utils_indonesian_formatter_format_percent",
       "target": "backend_utils_indonesian_formatter_format_number_id",
       "relation": "calls",
@@ -1955,8 +2409,20 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_medallion_pipeline_temp_output_dir",
+      "target": "fixture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
       "source": "backend_data_engine_indonesia_38_provinces_create_corridor",
-      "target": "any",
+      "target": "backend_data_engine_indonesia_38_provinces_py_any",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -1968,7 +2434,7 @@
     },
     {
       "source": "backend_data_engine_indonesia_38_provinces_get_commodity_by_id",
-      "target": "any",
+      "target": "backend_data_engine_indonesia_38_provinces_py_any",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -1980,7 +2446,7 @@
     },
     {
       "source": "backend_data_engine_indonesia_38_provinces_get_connected_corridors",
-      "target": "any",
+      "target": "backend_data_engine_indonesia_38_provinces_py_any",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -1992,7 +2458,7 @@
     },
     {
       "source": "backend_data_engine_indonesia_38_provinces_get_province_by_id",
-      "target": "any",
+      "target": "backend_data_engine_indonesia_38_provinces_py_any",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2004,7 +2470,7 @@
     },
     {
       "source": "backend_data_engine_indonesia_38_provinces_get_provinces_by_typology",
-      "target": "any",
+      "target": "backend_data_engine_indonesia_38_provinces_py_any",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2012,6 +2478,18 @@
       "context": "generic_arg",
       "source_file": "backend/data_engine/indonesia_38_provinces.py",
       "source_location": "L315",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_py_any",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -2159,6 +2637,102 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_ingest_external_csv",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "datetime",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_indonesia_38_provinces",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_38_provinces",
       "target": "backend_data_engine_indonesia_38_provinces",
       "relation": "imports_from",
@@ -2195,6 +2769,18 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
       "source": "backend_utils_indonesian_formatter",
       "target": "datetime",
       "relation": "imports_from",
@@ -2204,6 +2790,42 @@
       "context": "import",
       "source_file": "backend/utils/indonesian_formatter.py",
       "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "target": "dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L158",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
+      "target": "dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L206",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "target": "dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
@@ -2259,6 +2881,83 @@
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/indonesia_38_provinces.py",
       "source_location": "L320",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L158",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L178",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L206",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L273",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L393",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_ingest_external_csv",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L435",
       "weight": 1.0
     },
     {
@@ -2369,6 +3068,50 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_indonesian_formatter.py",
       "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_tests_test_medallion_pipeline_temp_output_dir",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_tests_test_medallion_pipeline_test_synthetic_data_generation",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline",
+      "target": "backend_tests_test_medallion_pipeline_test_medallion_layers_execution",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -3362,6 +4105,94 @@
       "weight": 1.0
     },
     {
+      "source": "backend_data_engine_medallion_pipeline_rationale_1",
+      "target": "backend_data_engine_medallion_pipeline",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_161",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L161",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_182",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L182",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_207",
+      "target": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L207",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_278",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L278",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_32",
+      "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_398",
+      "target": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L398",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_436",
+      "target": "backend_data_engine_medallion_pipeline_ingest_external_csv",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L436",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_38_provinces_rationale_1",
       "target": "backend_tests_test_38_provinces",
       "relation": "rationale_for",
@@ -3369,6 +4200,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_38_provinces.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_medallion_pipeline_rationale_1",
+      "target": "backend_tests_test_medallion_pipeline",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_medallion_pipeline.py",
       "source_location": "L1",
       "weight": 1.0
     },
@@ -3760,5 +4602,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "d817e2dcb20689d473747d9f0d0483d15f427d2b"
+  "built_at_commit": "55f229db93ee855023acafe1beb10a6549869b24"
 }
