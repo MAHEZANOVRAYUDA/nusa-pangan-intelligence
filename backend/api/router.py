@@ -134,7 +134,11 @@ def get_spatio_temporal_state(
     if df_comm.height == 0:
         raise HTTPException(status_code=404, detail=f"Komoditas {commodity_id} tidak ditemukan.")
 
-    t_date = datetime.strptime(target_date, "%Y-%m-%d").date() if target_date else df_comm["obs_date"].max()
+    t_date = (
+        datetime.strptime(target_date, "%Y-%m-%d").date()
+        if (isinstance(target_date, str) and target_date)
+        else df_comm["obs_date"].max()
+    )
 
     # 1. Jalankan Deteksi Anomali APT & Status Risiko
     corridor_res, region_risks = _APT_DETECTOR.detect_anomalies(

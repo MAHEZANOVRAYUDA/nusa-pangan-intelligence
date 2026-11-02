@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
         get_forecaster("cabai_merah", 7)
         get_shap_explainer("cabai_merah", 7)
         # Pre-warm query spatio-temporal state
-        get_spatio_temporal_state("cabai_merah", 7)
+        get_spatio_temporal_state("cabai_merah", 7, None)
     except Exception as e:
         print(f"[NUSA-PANGAN Startup Warmup Warning]: {e}")
     yield

@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
+  reactStrictMode: false,
+  experimental: {
+    serverComponentsExternalPackages: ["maplibre-gl"],
+  },
   async rewrites() {
     return [
       {
