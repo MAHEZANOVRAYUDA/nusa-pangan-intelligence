@@ -12,6 +12,14 @@
 
 ---
 
+<p align="center">
+  <img src="docs/images/01_nusa_pangan_overview.png" alt="NUSA-PANGAN Tactical Command Center Overview" width="100%" />
+  <br/>
+  <em>Gambar 1: Dashboard Utama NUSA-PANGAN Tactical Command Center — Pemantauan Spasio-Temporal 38 Provinsi, 24 Koridor Logistik, Anomali Asimetri Transmisi Pasar (APT), Proyeksi Probabilistik ST-GCN, dan Panel Tindakan Kebijakan Preskriptif.</em>
+</p>
+
+---
+
 ## 📑 Daftar Isi
 1. [Latar Belakang & Pernyataan Masalah Nasional](#-1-latar-belakang--pernyataan-masalah-nasional)
 2. [Solusi Arsitektur NUSA-PANGAN: 4 Pilar Intelijen](#-2-solusi-arsitektur-nusa-pangan-4-pilar-intelijen)
@@ -157,6 +165,12 @@ Sehingga pengambil kebijakan non-teknis dapat langsung memahami:
 - *Disparitas Margin Petani-Pedagang*: $-\text{Rp } 382/\text{Kg}$
 - *Anomali Kekeringan / Penurunan NDVI*: $+\text{Rp } 154/\text{Kg}$
 
+<p align="center">
+  <img src="docs/images/03_causal_treeshap_dossier.png" alt="Dekomposisi Kausal TreeSHAP" width="100%" />
+  <br/>
+  <em>Gambar 2: Dossier Analisis Wilayah & Dekomposisi Kausal TreeSHAP — Menerjemahkan kontribusi fitur spasio-temporal secara transparan ke dalam satuan nominal Rupiah per kilogram (Rp/Kg) serta verifikasi vegetasi satelit Sentinel-2 dan curah hujan BMKG.</em>
+</p>
+
 ---
 
 ### D. Riset Operasi Preskriptif: Minimum-Cost Network Flow (HiGHS Simplex LP)
@@ -174,6 +188,12 @@ $$\min_{x} \sum_{(i,j) \in \mathcal{E}} \left( C_{ij} \cdot (1 - \text{Subsidi}_
 - Waktu hitung: **< 15 milidetik** di CPU standar lokal tanpa GPU.
 - Penghematan anggaran logistik: **27.5%**.
 - Penurunan disparitas harga nasional (Koefisien Variasi CV): hingga **-6.4%**.
+
+<p align="center">
+  <img src="docs/images/02_prescriptive_solver_results.png" alt="Hasil Solusi Preskriptif HiGHS LP" width="100%" />
+  <br/>
+  <em>Gambar 3: Hasil Optimasi Minimum-Cost Network Flow (HiGHS Simplex LP) — Rekomendasi rute intervensi Fasilitasi Distribusi Pangan (FDP) berprioritas tinggi, efisiensi anggaran 27.5%, dan penurunan disparitas harga nasional.</em>
+</p>
 
 ---
 
@@ -250,6 +270,12 @@ Modul `live_harvester.py` dirancang dengan arsitektur *Resilient Cache-Aside wit
 1. Menghubungi endpoint resmi Panel Harga Bapanas (`https://panelharga.badanpangan.go.id`).
 2. Jika server pemerintah mengalami kendala jaringan atau Cloudflare WAF timeout (> 4 detik), sistem secara otomatis beralih ke **Digital Twin Snapshot Terkalibrasi** berbasis model dinamika pasar AR(1) empiris. Sistem tidak akan pernah *crash* saat presentasi di depan dewan juri.
 3. Seluruh transparansi sumber data dapat diaudit dewan juri secara interaktif melalui tombol **`LIVE BAPANAS`** yang membuka **Modal Audit Silsilah Data (Data Lineage)**.
+
+<p align="center">
+  <img src="docs/images/04_data_lineage_modal.png" alt="Modal Audit Silsilah Data (Data Lineage)" width="90%" />
+  <br/>
+  <em>Gambar 4: Modal Audit Silsilah Data (Data Lineage & Provenance) — Menjamin transparansi dan validitas 100% data multi-sumber dari Panel Harga Bapanas, BMKG, dan Copernicus Sentinel-2 dengan pipeline Medallion DuckDB.</em>
+</p>
 
 ---
 
