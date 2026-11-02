@@ -2,6 +2,9 @@
 TITLE NUSA-PANGAN Intelligence Launcher
 COLOR 0B
 
+:: Pastikan working directory adalah direktori lokasi script ini
+cd /d "%~dp0"
+
 echo ===============================================================================
 echo                NUSA-PANGAN INTELLIGENCE PLATFORM LAUNCHER
 echo      Platform Intelijen Pangan Spasio-Temporal & Preskriptif Nasional
@@ -13,6 +16,7 @@ echo.
 where python >nul 2>nul
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Python tidak terdeteksi di PATH system!
+    echo Pastikan Python 3.10+ sudah terinstal dan ditambahkan ke PATH.
     pause
     exit /b 1
 )
@@ -20,32 +24,45 @@ if %ERRORLEVEL% NEQ 0 (
 where npm >nul 2>nul
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Node.js / NPM tidak terdeteksi di PATH system!
+    echo Pastikan Node.js 18+ sudah terinstal dan ditambahkan ke PATH.
     pause
     exit /b 1
 )
 
-echo [*] Menyiapkan backend FastAPI di http://localhost:8000 ...
-set PYTHONPATH=%CD%
-start "NUSA-PANGAN Backend (FastAPI)" cmd /k "title NUSA-PANGAN Backend && python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload"
+echo [*] Direktori kerja: %CD%
+echo.
 
-echo [*] Menunggu backend FastAPI siap dalam 3 detik ...
-timeout /t 3 /nobreak >nul
+:: 2. Jalankan Backend FastAPI
+echo [*] Menyiapkan backend FastAPI di http://127.0.0.1:8000 ...
+start "NUSA-PANGAN Backend (FastAPI)" cmd /k "cd /d ""%~dp0"" && title NUSA-PANGAN Backend && set PYTHONPATH=%~dp0 && python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload"
 
-echo [*] Menyiapkan frontend Next.js 14 di http://localhost:3000 ...
-start "NUSA-PANGAN Frontend (Next.js)" cmd /k "title NUSA-PANGAN Frontend && cd frontend && npm run dev"
-
-echo [*] Menunggu frontend siap ...
+:: 3. Tunggu Backend Inisialisasi
+echo [*] Menunggu backend FastAPI siap (5 detik)...
 timeout /t 5 /nobreak >nul
 
-echo [*] Membuka Tactical Command Center di browser ...
+:: 4. Jalankan Frontend Next.js
+echo [*] Menyiapkan frontend Next.js 14 di http://localhost:3000 ...
+start "NUSA-PANGAN Frontend (Next.js)" cmd /k "cd /d ""%~dp0frontend"" && title NUSA-PANGAN Frontend && npm run dev"
+
+:: 5. Tunggu Frontend Kompilasi Awal
+echo [*] Menunggu frontend siap dan terkompilasi (8 detik)...
+timeout /t 8 /nobreak >nul
+
+:: 6. Buka Browser Otomatis
+echo [*] Membuka Tactical Command Center di browser default...
 start http://localhost:3000
 
 echo.
 echo ===============================================================================
-echo [SUCCESS] Sistem NUSA-PANGAN Intelligence berhasil dijalankan!
-echo   - Backend REST API : http://localhost:8000/docs
+echo [SUCCESS] Sistem NUSA-PANGAN Intelligence aktif!
 echo   - WebGIS Dashboard : http://localhost:3000
-echo   - Tekan Ctrl+C pada jendela terminal masing-masing untuk menghentikan layanan.
+echo   - Backend REST API : http://127.0.0.1:8000/docs
+echo   - API Health Check : http://127.0.0.1:8000/health
+echo.
+echo Catatan:
+echo   - Jendela terminal Backend dan Frontend harus tetap terbuka selama penggunaan.
+echo   - Jika browser menampilkan 'refused to connect', tunggu beberapa detik lalu
+echo     tekan F5 / Refresh karena Next.js sedang menyelesaikan kompilasi awal.
 echo ===============================================================================
 echo.
 pause

@@ -300,3 +300,4 @@ Sistem mengadopsi 100% nomenklatur resmi institusi pemerintah Republik Indonesia
 ## 📄 Lisensi & Tim Pengembang
 Dikembangkan untuk partisipasi kejuaraan sains data dan komputasi nasional (GEMASTIK & Satria Data 2026).
 Hak Cipta © 2026 **Tim NUSA-PANGAN Intelligence**. Dirilis di bawah lisensi [MIT](LICENSE).
+
