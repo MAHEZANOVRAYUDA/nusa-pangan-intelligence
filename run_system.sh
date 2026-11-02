@@ -38,3 +38,4 @@ echo "  - Command Center: http://localhost:3000"
 trap "kill $BACKEND_PID $FRONTEND_PID; exit 0" SIGINT SIGTERM
 
 wait
+

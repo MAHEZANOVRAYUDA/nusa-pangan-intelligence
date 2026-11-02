@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Commodity,
   NationalSummary,
@@ -8,6 +8,7 @@ import {
   RegionDetailResponse,
   formatRupiah,
   formatPercent,
+  triggerRealtimeSync,
 } from "@/lib/api";
 import QuantileFanChart from "@/components/charts/QuantileFanChart";
 import ProvinceTable from "@/components/hud/ProvinceTable";
@@ -19,6 +20,7 @@ import {
   AlertTriangle,
   Compass,
   Cpu,
+  RefreshCw,
 } from "lucide-react";
 
 interface LeftMacroPanelProps {
@@ -32,6 +34,7 @@ interface LeftMacroPanelProps {
   selectedRegionId: string | null;
   onSelectRegion: (id: string) => void;
   regionDetail: RegionDetailResponse | null;
+  onRefreshData?: () => void;
 }
 
 export default function LeftMacroPanel({
@@ -45,7 +48,27 @@ export default function LeftMacroPanel({
   selectedRegionId,
   onSelectRegion,
   regionDetail,
+  onRefreshData,
 }: LeftMacroPanelProps) {
+  const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
+
+  const handleSyncRealtime = async () => {
+    setIsSyncing(true);
+    setSyncNotice(null);
+    try {
+      const res = await triggerRealtimeSync();
+      setSyncNotice(`Tersinkronisasi 38 Provinsi (${res.source})`);
+      if (onRefreshData) onRefreshData();
+      setTimeout(() => setSyncNotice(null), 4500);
+    } catch (err: any) {
+      setSyncNotice(`Gagal: ${err.message || "Koneksi bermasalah"}`);
+      setTimeout(() => setSyncNotice(null), 4500);
+    } finally {
+      setIsSyncing(false);
+    }
+  };
+
   const currentCommodity =
     commodities.find((c) => c.commodity_id === selectedCommodityId) || commodities[0];
 
@@ -71,11 +94,33 @@ export default function LeftMacroPanel({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-[9.5px] text-emerald-300 font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-            LIVE BPS/BAPANAS
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleSyncRealtime}
+              disabled={isSyncing}
+              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] font-mono border transition-all ${
+                isSyncing
+                  ? "bg-sky-950/80 border-sky-500 text-sky-300 animate-pulse"
+                  : "bg-slate-900 hover:bg-slate-800 border-slate-700/80 text-slate-300 hover:text-white"
+              }`}
+              title="Tarik data harga pangan terbaru dari Panel Harga Bapanas & PIHPS"
+            >
+              <RefreshCw className={`w-3 h-3 text-sky-400 ${isSyncing ? "animate-spin text-sky-300" : ""}`} />
+              <span>{isSyncing ? "Menyinkronkan..." : "Sinkronkan Realtime"}</span>
+            </button>
+            <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-950/60 border border-emerald-500/40 text-[9.5px] text-emerald-300 font-mono">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              LIVE BAPANAS
+            </div>
           </div>
         </div>
+
+        {/* Sync Toast Notification */}
+        {syncNotice && (
+          <div className="mt-2 text-[10px] bg-sky-950/80 border border-sky-500/60 text-sky-200 px-2.5 py-1 rounded flex items-center justify-between animate-fadeIn">
+            <span>{syncNotice}</span>
+          </div>
+        )}
 
         {/* Commodity & Horizon Selectors */}
         <div className="mt-3 grid grid-cols-12 gap-2">
@@ -218,3 +263,4 @@ export default function LeftMacroPanel({
     </div>
   );
 }
+

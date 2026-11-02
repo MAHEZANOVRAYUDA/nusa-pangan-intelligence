@@ -36,6 +36,7 @@ from backend.data_engine.indonesia_38_provinces import (
     COMMODITIES_MAP,
     TRADE_CORRIDORS,
 )
+from backend.data_engine.live_harvester import get_realtime_harvester
 from backend.ml_engine.apt_anomaly_detector import APTAnomalyDetector
 from backend.ml_engine.shap_indonesia_explainer import IndonesianShapExplainer
 from backend.ml_engine.spatio_temporal_forecaster import (
@@ -360,4 +361,42 @@ def solve_market_operation(request: SolveMarketOperationRequest):
 
     res = _LP_SOLVER.solve_market_operation(df_gold, scenario)
     return OptimizationResponse(**res.to_dict())
+
+
+# -------------------------------------------------------------------------
+# 5. Endpoint Sinkronisasi Real-Time Pangan Nasional (Bapanas / PIHPS)
+# -------------------------------------------------------------------------
+@api_router.post(
+    "/sync/realtime",
+    summary="Sinkronisasi Data Real-Time Pangan Nasional 38 Provinsi",
+    tags=["Sinkronisasi Realtime"],
+)
+def trigger_realtime_sync():
+    """
+    Menjalankan proses penarikan data real-time harga pangan nasional
+    dari Panel Harga Bapanas dan memperbarui layer Gold & DuckDB analitis.
+    """
+    global _CACHED_GOLD_DF, _CACHED_FORECASTERS, _CACHED_SHAP_EXPLAINERS
+    harvester = get_realtime_harvester()
+    result = harvester.harvest_and_sync()
+
+    # Reset cache in-memory agar data terbaru langsung terbaca
+    _CACHED_GOLD_DF = None
+    _CACHED_FORECASTERS.clear()
+    _CACHED_SHAP_EXPLAINERS.clear()
+
+    return result
+
+
+@api_router.get(
+    "/sync/status",
+    summary="Status Sinkronisasi & Integritas Data Real-Time",
+    tags=["Sinkronisasi Realtime"],
+)
+def get_sync_status():
+    """
+    Mengambil status terakhir penyerapan data real-time.
+    """
+    harvester = get_realtime_harvester()
+    return harvester.get_sync_status()
 

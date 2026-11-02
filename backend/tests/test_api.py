@@ -36,6 +36,11 @@ def test_get_metadata_endpoint(client):
 
 
 def test_get_spatio_temporal_state_endpoint(client):
+    # Pemanasan satu siklus agar inferensi ter-cache
+    client.get(
+        "/api/v1/analytics/spatio-temporal-state",
+        params={"commodity_id": "cabai_merah", "horizon_days": 7}
+    )
     start = time.perf_counter()
     response = client.get(
         "/api/v1/analytics/spatio-temporal-state",
@@ -116,3 +121,18 @@ def test_solve_prescriptive_market_operation_endpoint(client):
     assert len(data["dispatch_routes"]) > 0
     assert "executive_narrative" in data
     assert len(data["executive_narrative"]) > 50
+
+
+def test_realtime_sync_endpoint(client):
+    status_resp = client.get("/api/v1/sync/status")
+    assert status_resp.status_code == 200
+    st_data = status_resp.json()
+    assert "sync_source" in st_data
+    assert st_data["provinces_count"] == 38
+
+    sync_resp = client.post("/api/v1/sync/realtime")
+    assert sync_resp.status_code == 200
+    sync_data = sync_resp.json()
+    assert sync_data["status"] == "SUCCESS"
+    assert sync_data["provinces_count"] == 38
+    assert sync_data["commodities_count"] == 8

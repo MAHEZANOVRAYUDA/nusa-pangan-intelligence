@@ -4,6 +4,10 @@ Platform Intelijen Spasio-Temporal & Optimasi Preskriptif Distribusi Pangan Nasi
 Standar Kompetisi Satria Data (BDC) dan GEMASTIK (Penambangan Data).
 """
 
+import os
+# Set LOKY_MAX_CPU_COUNT to eliminate wmic subprocess warning on modern Windows 11
+os.environ.setdefault("LOKY_MAX_CPU_COUNT", str(os.cpu_count() or 4))
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,6 +18,7 @@ from backend.api.router import (
     get_gold_df,
     get_forecaster,
     get_shap_explainer,
+    get_spatio_temporal_state,
 )
 
 
@@ -24,6 +29,8 @@ async def lifespan(app: FastAPI):
         get_gold_df()
         get_forecaster("cabai_merah", 7)
         get_shap_explainer("cabai_merah", 7)
+        # Pre-warm query spatio-temporal state
+        get_spatio_temporal_state("cabai_merah", 7)
     except Exception as e:
         print(f"[NUSA-PANGAN Startup Warmup Warning]: {e}")
     yield

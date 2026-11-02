@@ -88,6 +88,18 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
   - Sediakan skrip eksekusi satu perintah (`run_system.bat` / `run_system.sh`).
   - Jalankan end-to-end audit dan verifikasi akhir seluruh sistem.
 
+### Phase 6: WebGIS Modernization & Realtime Ingestion Engine (Audited Upgrades)
+- [x] **Task 13: Genuine Indonesia 38 Provinces Official Boundaries**
+  - Ganti poligon lingkaran buatan dengan dataset batas resmi Kemendagri 38 Provinsi (termasuk 4 DOB Papua).
+  - Terapkan pewarnaan dwimoda: Status Risiko Pangan (HAP) vs Gugus Kepulauan (Sumatera, Jawa, dll.).
+- [x] **Task 14: Zero-Watermark OpenFreeMap Dark Vector Basemap**
+  - Mengeliminasi watermark "API key required" CARTO dengan migrasi ke OpenFreeMap Dark Style native MapLibre GL JS.
+- [x] **Task 15: Realtime Pangan Ingestion Engine (Bapanas / PIHPS)**
+  - Implementasikan `RealtimePanganHarvester` dengan arsitektur tangguh "Resilient Cache-Aside with Graceful Fallback".
+  - Sambungkan endpoint `/api/v1/sync/realtime` dan tombol sinkronisasi taktis di UI.
+- [x] **Task 16: Test Suite Hardening & Pytest Configuration**
+  - Atur `LOKY_MAX_CPU_COUNT` untuk Windows 11 dan buat `pyproject.toml` (26/26 tests passing).
+
 ---
 
 ## Risks and Mitigations

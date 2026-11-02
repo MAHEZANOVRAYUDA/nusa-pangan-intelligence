@@ -231,3 +231,4 @@ export default function QuantileFanChart({ regionDetail, commodityName }: Quanti
     </div>
   );
 }
+

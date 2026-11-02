@@ -281,3 +281,39 @@ export async function solvePrescriptiveMarketOperation(
   return res.json();
 }
 
+export interface SyncStatusResponse {
+  last_sync_timestamp: string | null;
+  sync_source: string;
+  total_records_synced: number;
+  is_syncing: boolean;
+  provinces_count: number;
+  commodities_count: number;
+  health: string;
+}
+
+export interface SyncResultResponse {
+  status: string;
+  source: string;
+  synced_at: string;
+  records_count: number;
+  date_synced: string;
+  provinces_count: number;
+  commodities_count: number;
+  message: string;
+}
+
+export async function fetchSyncStatus(): Promise<SyncStatusResponse> {
+  const res = await fetch(`${API_BASE_URL}/sync/status`);
+  if (!res.ok) throw new Error("Gagal mengambil status sinkronisasi realtime");
+  return res.json();
+}
+
+export async function triggerRealtimeSync(): Promise<SyncResultResponse> {
+  const res = await fetch(`${API_BASE_URL}/sync/realtime`, {
+    method: "POST",
+  });
+  if (!res.ok) throw new Error("Gagal memicu sinkronisasi realtime");
+  return res.json();
+}
+
+

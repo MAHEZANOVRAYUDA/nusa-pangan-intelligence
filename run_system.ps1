@@ -49,3 +49,4 @@ Write-Host "  - Frontend : http://localhost:3000" -ForegroundColor White
 Write-Host "  - Backend  : http://127.0.0.1:8000/docs" -ForegroundColor White
 Write-Host "Tutup jendela terminal masing-masing untuk menghentikan server." -ForegroundColor Gray
 Write-Host "===============================================================================" -ForegroundColor Cyan
+

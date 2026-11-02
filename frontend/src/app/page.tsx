@@ -144,6 +144,7 @@ export default function NusaPanganDashboard() {
         selectedRegionId={selectedRegionId}
         onSelectRegion={(id) => setSelectedRegionId(id)}
         regionDetail={regionDetail}
+        onRefreshData={loadState}
       />
 
       {/* Center Interactive WebGIS Deck.gl & MapLibre Canvas */}

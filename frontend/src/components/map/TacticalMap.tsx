@@ -39,6 +39,7 @@ export default function TacticalMap({
   const overlayRef = useRef<MapboxOverlay | null>(null);
   const [geojsonData, setGeojsonData] = useState<any>(null);
   const [tooltip, setTooltip] = useState<TooltipInfo | null>(null);
+  const [colorMode, setColorMode] = useState<"risk" | "island">("risk");
 
   // Map province state for fast lookup
   const stateMap = useMemo(() => {
@@ -70,36 +71,13 @@ export default function TacticalMap({
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
-    // Carto Dark Matter style (Free, no token required)
-    const cartoDarkStyle = {
-      version: 8,
-      sources: {
-        "carto-dark": {
-          type: "raster",
-          tiles: [
-            "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-            "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-            "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-          ],
-          tileSize: 256,
-          attribution: '&copy; <a href="https://carto.com/">CARTO</a>',
-        },
-      },
-      layers: [
-        {
-          id: "carto-dark-layer",
-          type: "raster",
-          source: "carto-dark",
-          minzoom: 0,
-          maxzoom: 19,
-        },
-      ],
-    };
+    // OpenFreeMap Dark Style (Free, Zero Token, No Watermarks, Cloudflare CDN)
+    const openFreeMapDark = "https://tiles.openfreemap.org/styles/dark";
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: cartoDarkStyle as any,
-      center: [118.0, -2.5], // Centered at Nusantara (Makassar Strait / Nusantara axis)
+      style: openFreeMapDark,
+      center: [118.0, -2.5], // Centered at Nusantara Axis
       zoom: 4.6,
       minZoom: 3.5,
       maxZoom: 10,
@@ -152,18 +130,41 @@ export default function TacticalMap({
       lineWidthUnits: "pixels",
       getFillColor: (f: any) => {
         const rId = f.properties.region_id;
+        const meta = metaMap.get(rId);
         const st = stateMap.get(rId);
+
+        // Mode 1: Pewarnaan Berdasarkan Gugus Wilayah Kepulauan
+        if (colorMode === "island" && meta) {
+          switch (meta.island_group) {
+            case "Sumatera":
+              return [37, 99, 235, 175]; // Royal Blue
+            case "Jawa-Bali":
+              return [13, 148, 136, 175]; // Teal Emerald
+            case "Nusa Tenggara":
+              return [217, 119, 6, 175]; // Amber Ochre
+            case "Kalimantan":
+              return [16, 185, 129, 175]; // Mint Green
+            case "Sulawesi":
+              return [147, 51, 234, 175]; // Vivid Violet
+            case "Maluku-Papua":
+              return [225, 29, 72, 175]; // Rose Crimson
+            default:
+              return [71, 85, 105, 150];
+          }
+        }
+
+        // Mode 2: Pewarnaan Berdasarkan Status Risiko Pangan
         if (!st) return [30, 41, 59, 140]; // Slate base
 
         switch (st.risk_status) {
           case "CRITICAL_DEFICIT":
-            return [239, 68, 68, 190]; // Crimson Red
+            return [239, 68, 68, 195]; // Crimson Red
           case "ASYMMETRIC_ANOMALY":
-            return [244, 63, 94, 210]; // Rose Magenta
+            return [244, 63, 94, 215]; // Rose Magenta
           case "WATCH":
-            return [245, 158, 11, 180]; // Amber
+            return [245, 158, 11, 185]; // Amber Warning
           case "SURPLUS_STABLE":
-            return [16, 185, 129, 170]; // Emerald
+            return [16, 185, 129, 175]; // Emerald Surplus
           default:
             return [30, 41, 59, 150]; // Normal Slate
         }
@@ -173,13 +174,13 @@ export default function TacticalMap({
         if (rId === selectedRegionId) {
           return [56, 189, 248, 255]; // Sky Blue glow
         }
-        return [71, 85, 105, 140]; // Muted border
+        return [71, 85, 105, 160]; // Crisp Muted border
       },
       getLineWidth: (f: any) => {
         return f.properties.region_id === selectedRegionId ? 3.5 : 1.2;
       },
       updateTriggers: {
-        getFillColor: [stateMap],
+        getFillColor: [stateMap, metaMap, colorMode],
         getLineColor: [selectedRegionId],
         getLineWidth: [selectedRegionId],
       },
@@ -318,38 +319,122 @@ export default function TacticalMap({
     overlayRef.current.setProps({
       layers: [choroplethLayer, aptArcLayer, dispatchArcLayer],
     });
-  }, [geojsonData, stateMap, metaMap, selectedRegionId, anomalousCorridors, dispatchRoutes, onSelectRegion]);
+  }, [geojsonData, stateMap, metaMap, selectedRegionId, anomalousCorridors, dispatchRoutes, colorMode, onSelectRegion]);
+
+  const handleResetCamera = () => {
+    if (!mapRef.current) return;
+    mapRef.current.flyTo({
+      center: [118.0, -2.5],
+      zoom: 4.6,
+      pitch: 35,
+      bearing: 0,
+      duration: 1200,
+      essential: true,
+    });
+  };
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#090D16]">
       {/* Map Container */}
       <div ref={mapContainerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
+      {/* Top Floating Tactical Controls */}
+      <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+        {/* Toggle Mode Pewarnaan Wilayah */}
+        <div className="flex items-center bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg p-1 shadow-2xl text-[11px]">
+          <button
+            onClick={() => setColorMode("risk")}
+            className={`px-2.5 py-1 rounded font-medium transition-all ${
+              colorMode === "risk"
+                ? "bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+            title="Warna peta berdasarkan rasio disparitas & HAP pangan"
+          >
+            Status Risiko
+          </button>
+          <button
+            onClick={() => setColorMode("island")}
+            className={`px-2.5 py-1 rounded font-medium transition-all ${
+              colorMode === "island"
+                ? "bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+            title="Warna peta berdasarkan 6 gugus kepulauan Indonesia"
+          >
+            Gugus Wilayah
+          </button>
+        </div>
+
+        {/* Reset Camera Button */}
+        <button
+          onClick={handleResetCamera}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/85 hover:bg-slate-900 backdrop-blur-md border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-slate-100 rounded-lg shadow-2xl text-[11px] font-medium transition-all"
+          title="Kembalikan fokus kamera ke seluruh kepulauan Nusantara"
+        >
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Pusat Nusantara</span>
+        </button>
+      </div>
+
       {/* Map Legend Overlay */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-5 px-4 py-2 bg-slate-950/85 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[11px] text-slate-300">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
-          <span>Surplus Aman</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>
-          <span>Waspada</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>
-          <span>Defisit Kritis</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-pink-500 inline-block"></span>
-          <span>Anomali Asimetri (APT)</span>
-        </div>
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4 px-4 py-2 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[11px] text-slate-300">
+        {colorMode === "risk" ? (
+          <>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block shadow-sm"></span>
+              <span>Surplus Aman</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block shadow-sm"></span>
+              <span>Waspada</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block shadow-sm"></span>
+              <span>Defisit Kritis</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-pink-500 inline-block shadow-sm"></span>
+              <span>Anomali Asimetri (APT)</span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>
+              <span>Sumatera</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-teal-500 inline-block"></span>
+              <span>Jawa-Bali</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-amber-600 inline-block"></span>
+              <span>Nusa Tenggara</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>
+              <span>Kalimantan</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-purple-500 inline-block"></span>
+              <span>Sulawesi</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-rose-600 inline-block"></span>
+              <span>Maluku-Papua</span>
+            </div>
+          </>
+        )}
         <div className="h-3 w-px bg-slate-700"></div>
         <div className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-rose-500 inline-block"></span>
+          <span className="w-4 h-0.5 bg-rose-500 inline-block shadow-[0_0_6px_rgba(239,68,68,0.8)]"></span>
           <span>Busur Anomali Pasar</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-cyan-400 inline-block"></span>
+          <span className="w-4 h-0.5 bg-cyan-400 inline-block shadow-[0_0_6px_rgba(6,182,212,0.8)]"></span>
           <span>Busur Intervensi Preskriptif</span>
         </div>
       </div>
@@ -387,3 +472,4 @@ export default function TacticalMap({
     </div>
   );
 }
+

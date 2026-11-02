@@ -29,3 +29,10 @@
 ## Phase 5: Final Polish, Verification, & Competition Scientific Documentation
 - [x] Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner
 - [x] Checkpoint: Final System Integration & Demo Verification
+
+## Phase 6: WebGIS Modernization & Realtime Ingestion Engine (Audited Upgrades)
+- [x] Task 13: Replace synthetic circular decagons with genuine official Indonesian 38-provinces boundary GeoJSON (including 4 new Papua DOBs).
+- [x] Task 14: Migrate basemap from CARTO to OpenFreeMap Dark Vector Style (eliminates "API key required" watermark, 100% token-free).
+- [x] Task 15: Implement `RealtimePanganHarvester` for Bapanas & PIHPS with resilient cache-aside sync + manual UI sync button.
+- [x] Task 16: Resolve Windows CPU core count loky warning and configure `pyproject.toml` (26/26 unit & integration tests passing).
+- [x] Checkpoint: System Audit & Build Verification Complete (Next.js production build 206 kB First Load JS).
