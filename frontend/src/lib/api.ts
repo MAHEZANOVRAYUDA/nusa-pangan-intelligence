@@ -230,6 +230,20 @@ export function formatPercent(val: number, decimals = 1): string {
   return `${v}%`;
 }
 
+export function formatTypology(typology?: string): string {
+  if (!typology) return "";
+  switch (typology) {
+    case "SURPLUS_PRODUCER":
+      return "Produsen Surplus";
+    case "CONSUMPTION_DEFICIT":
+      return "Konsumen Defisit";
+    case "TRANSIT_HUB":
+      return "Hub Transit Logistik";
+    default:
+      return typology;
+  }
+}
+
 // -------------------------------------------------------------------------
 // Fetcher Functions
 // -------------------------------------------------------------------------

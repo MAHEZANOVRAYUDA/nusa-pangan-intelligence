@@ -8,6 +8,7 @@ interface ProvinceTableProps {
   provincesState: ProvinceState[];
   selectedRegionId: string | null;
   onSelectRegion: (regionId: string) => void;
+  horizonDays?: number;
 }
 
 type SortField = "risk_desc" | "price_desc" | "price_asc" | "name_asc";
@@ -16,6 +17,7 @@ export default function ProvinceTable({
   provincesState,
   selectedRegionId,
   onSelectRegion,
+  horizonDays = 7,
 }: ProvinceTableProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortField, setSortField] = useState<SortField>("risk_desc");
@@ -68,17 +70,11 @@ export default function ProvinceTable({
   const getBadge = (status: string) => {
     switch (status) {
       case "CRITICAL_DEFICIT":
+      case "ASYMMETRIC_ANOMALY":
         return (
           <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-red-400 border border-red-500/35 whitespace-nowrap">
             <ShieldAlert className="w-2.5 h-2.5 text-red-400 shrink-0" />
             Defisit Kritis
-          </span>
-        );
-      case "ASYMMETRIC_ANOMALY":
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-red-400 border border-red-500/35 whitespace-nowrap">
-            <AlertCircle className="w-2.5 h-2.5 text-red-400 shrink-0" />
-            Anomali APT
           </span>
         );
       case "WATCH":
@@ -130,7 +126,7 @@ export default function ProvinceTable({
       <div className="grid grid-cols-[1fr_80px_74px_88px] gap-1 px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[10px] font-semibold text-slate-400 uppercase tracking-wider items-center whitespace-nowrap">
         <div>Provinsi</div>
         <div className="text-right">Harga Riil</div>
-        <div className="text-right">H+7 P50</div>
+        <div className="text-right">H+{horizonDays} P50</div>
         <div className="text-center">Status</div>
       </div>
 

@@ -1,23 +1,14 @@
-# Task Checklist: NUSA-PANGAN UI/UX & Economic Logic Refactoring
+# Task Checklist: NUSA-PANGAN Independent Audit & Feature Streamlining
 
-## Phase 1: Backend Domain & Economic Model Calibration
-- [x] Task 1: Kalibrasi Realisme Tonase Solver LP (HiGHS) & Ambang Batas Risiko 3 Kategori (13-14-11)
-- [x] Task 2: Pemetaan 100% Istilah Fitur TreeSHAP & Sinkronisasi Absolut Nilai Prediksi P50
-- [x] Checkpoint 1: Backend Verification (`pytest backend/tests` passing)
+## Phase 1: Ribbon & Map Controls Streamlining
+- [x] Task 1: Eliminasi Tombol Redundan di Ribbon Peta (`TacticalMap.tsx` - Gabung Semua Koridor & Anomali APT)
+- [x] Checkpoint 1: Ribbon Arc Controls Verification (Zero duplicate buttons, unified adaptive ribbon)
 
-## Phase 2: Center Tactical WebGIS & Geospatial Overlays
-- [x] Task 3: Penguncian Kamera Peta Nusantara, Styling Matte Poligon, Filter Segmen Busur, & Legenda Horizontal
-- [x] Checkpoint 2: WebGIS Geospatial Overlays Verification
+## Phase 2: Bug Fix Tipologi & Sinkronisasi Tabel
+- [x] Task 2: Perbaikan Bug Logika Tipologi Wilayah di Panel Kanan (`RightPolicyPanel.tsx` - Fix Jambi Defisit & defensive typology check)
+- [x] Task 3: Dinamisasi Kolom Horison & Standardisasi Status di Tabel (`ProvinceTable.tsx` - Fix H+7 hardcode & badge harmonized)
+- [x] Checkpoint 2: Right Panel Dossier & Table Layout Verification (Human-readable typology labels, zero raw enums)
 
-## Phase 3: Left Macro HUD & Forecasting Enhancements
-- [x] Task 4: Kalibrasi Palet Warna & Semantik Risiko pada Left Panel
-- [x] Task 5: Refaktorisasi Header Fan Chart ST-GCN & Tata Letak Tabel Provinsi Bebas Tabrakan
-- [x] Checkpoint 3: Left HUD & Table Layout Verification
-
-## Phase 4: Right Policy Panel Dual-Tab Architecture & FDP Routing Table
-- [x] Task 6: Implementasi 2-Tab Navigation Bar & Dekomposisi TreeSHAP Proporsional
-- [x] Task 7: Desain Tab Simulator Preskriptif: Institutional Emerald CTA, Muted Sky Sliders, & Tabel Rute FDP Prioritas
-- [x] Checkpoint 4: Right Policy Panel Dual-Tab & Solver Flow Verification
-
-## Phase 5: Final Integration & End-to-End Verification
-- [x] Checkpoint 5: End-to-End System Audit & Production Build Verification (`next build` & full visual check)
+## Phase 3: Verifikasi & Production Build
+- [x] Task 4: Pengujian Menyeluruh (Backend Tests & Production Build)
+- [x] Checkpoint 3: End-to-End System Audit & Final Verification (26/26 tests passed, zero type/lint errors, production build verified)

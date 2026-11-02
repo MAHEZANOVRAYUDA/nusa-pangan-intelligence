@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useMemo } from "react";
 import maplibregl from "maplibre-gl";
 import { MapboxOverlay } from "@deck.gl/mapbox";
 import { GeoJsonLayer, ArcLayer } from "@deck.gl/layers";
-import { ProvinceState, CorridorAnomaly, DispatchRoute, Province, formatRupiah, formatTonnage } from "@/lib/api";
+import { ProvinceState, CorridorAnomaly, DispatchRoute, Province, formatRupiah, formatTonnage, formatTypology } from "@/lib/api";
 
 interface TacticalMapProps {
   provincesState: ProvinceState[];
@@ -13,6 +13,7 @@ interface TacticalMapProps {
   provincesMetadata: Province[];
   selectedRegionId: string | null;
   onSelectRegion: (regionId: string) => void;
+  horizonDays?: number;
 }
 
 interface TooltipInfo {
@@ -33,6 +34,7 @@ export default function TacticalMap({
   provincesMetadata,
   selectedRegionId,
   onSelectRegion,
+  horizonDays = 7,
 }: TacticalMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -40,7 +42,7 @@ export default function TacticalMap({
   const [geojsonData, setGeojsonData] = useState<any>(null);
   const [tooltip, setTooltip] = useState<TooltipInfo | null>(null);
   const [colorMode, setColorMode] = useState<"risk" | "island">("risk");
-  const [arcFilter, setArcFilter] = useState<"top8" | "apt" | "prescriptive">("top8");
+  const [arcFilter, setArcFilter] = useState<"all" | "top8" | "prescriptive">("all");
 
   // Map province state for fast lookup
   const stateMap = useMemo(() => {
@@ -59,6 +61,29 @@ export default function TacticalMap({
     }
     return map;
   }, [provincesMetadata]);
+
+  // Dynamic risk counts for interactive map legend
+  const riskCounts = useMemo(() => {
+    let surplus = 0;
+    let watch = 0;
+    let deficit = 0;
+    for (const ps of provincesState) {
+      if (
+        ps.risk_status === "CRITICAL_DEFICIT" ||
+        ps.risk_status === "ASYMMETRIC_ANOMALY"
+      ) {
+        deficit++;
+      } else if (ps.risk_status === "WATCH") {
+        watch++;
+      } else {
+        surplus++;
+      }
+    }
+    if (provincesState.length === 0) {
+      return { surplus: 13, watch: 14, deficit: 11 };
+    }
+    return { surplus, watch, deficit };
+  }, [provincesState]);
 
   // Load offline GeoJSON
   useEffect(() => {
@@ -217,12 +242,12 @@ export default function TacticalMap({
             y: info.y,
             type: "province",
             title: info.object.properties.region_name,
-            subtitle: meta ? `${meta.island_group} • ${meta.typology}` : undefined,
+            subtitle: meta ? `${meta.island_group} • ${formatTypology(meta.typology)}` : undefined,
             badge: st?.risk_label || "Surplus Aman",
             badgeColor,
             details: [
               { label: "Harga Konsumen", value: st ? formatRupiah(st.current_price_cons) : "-" },
-              { label: "Prediksi H+7 (P50)", value: st ? formatRupiah(st.pred_price_p50) : "-" },
+              { label: `Prediksi H+${horizonDays} (P50)`, value: st ? formatRupiah(st.pred_price_p50) : "-" },
               { label: "Neraca Stok", value: st ? formatTonnage(st.stock_balance_ton) : "-" },
               { label: "Vegetasi (NDVI)", value: st ? st.ndvi_zonal_mean.toFixed(2) : "-" },
             ],
@@ -237,10 +262,11 @@ export default function TacticalMap({
     const layers: any[] = [choroplethLayer];
 
     // Busur 1: Anomali Pasar (APT) - Merah Koral dengan lebar 1.5 - 3.0px
-    if (arcFilter === "apt" || arcFilter === "top8") {
+    if (arcFilter === "all" || arcFilter === "top8") {
+      const maxApt = arcFilter === "top8" ? 4 : 30;
       const aptArcs = anomalousCorridors
         .filter((c) => c.is_anomaly)
-        .slice(0, arcFilter === "top8" ? 4 : 20)
+        .slice(0, maxApt)
         .map((c) => {
           const origin = metaMap.get(c.origin_region_id);
           const dest = metaMap.get(c.dest_region_id);
@@ -291,8 +317,8 @@ export default function TacticalMap({
     }
 
     // Busur 2: Rute Operasi Pasar Preskriptif (HiGHS) - Emerald ke Sky Blue
-    if (arcFilter === "prescriptive" || arcFilter === "top8") {
-      const maxRoutes = arcFilter === "top8" ? 4 : 12;
+    if (arcFilter === "all" || arcFilter === "prescriptive" || arcFilter === "top8") {
+      const maxRoutes = arcFilter === "top8" ? 4 : 24;
       const dispatchArcs = dispatchRoutes
         .slice(0, maxRoutes)
         .map((r) => {
@@ -370,106 +396,127 @@ export default function TacticalMap({
     });
   };
 
+  const totalAnomalies = anomalousCorridors.filter((c) => c.is_anomaly).length;
+  const totalDispatches = dispatchRoutes.length;
+
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#090D16]">
       {/* Map Container */}
       <div ref={mapContainerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Top Center Segmented Arc Filter (Issue 2) */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg p-1 shadow-2xl text-[11px]">
-        <div className="px-3 py-1 text-[10.5px] font-medium text-slate-400 flex items-center gap-1.5 border-r border-slate-800 pr-3 mr-1">
-          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Cakupan Nasional: 38 Prov & 24 Koridor</span>
-        </div>
-        <button
-          onClick={() => setArcFilter("top8")}
-          className={`px-3 py-1 rounded font-medium transition-all ${
-            arcFilter === "top8"
-              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-          title="Tampilkan koridor logistik perdagangan pangan prioritas"
-        >
-          Koridor Prioritas (Top 8)
-        </button>
-        <button
-          onClick={() => setArcFilter("apt")}
-          className={`px-3 py-1 rounded font-medium transition-all ${
-            arcFilter === "apt"
-              ? "bg-red-500/20 text-red-300 border border-red-500/40 shadow-sm"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-          title="Tampilkan jalur transmisi harga dengan asimetri monopolistik"
-        >
-          Busur Anomali Pasar (APT)
-        </button>
-        <button
-          onClick={() => setArcFilter("prescriptive")}
-          className={`px-3 py-1 rounded font-medium transition-all ${
-            arcFilter === "prescriptive"
-              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
-              : "text-slate-400 hover:text-slate-200"
-          }`}
-          title="Tampilkan rute intervensi Fasilitasi Distribusi Pangan hasil solver"
-        >
-          Rute Operasi Pasar (HiGHS)
-        </button>
-      </div>
+      {/* Top Command Ribbon (Unified, Zero Collision, Fully Responsive across 80%-125% zoom) */}
+      <div className="absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        {/* Left Segment: Arc Network Filter */}
+        <div className="pointer-events-auto flex items-center flex-wrap gap-1 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg p-1 shadow-2xl text-[11px]">
+          <div className="hidden xl:flex px-2.5 py-1 text-[10.5px] font-medium text-slate-400 items-center gap-1.5 border-r border-slate-800/80 pr-2.5 mr-0.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>38 Prov & 24 Koridor</span>
+          </div>
 
-      {/* Top Right Controls (Island Group & Camera Reset) */}
-      <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
-        <div className="flex items-center bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg p-1 shadow-2xl text-[11px]">
           <button
-            onClick={() => setColorMode("risk")}
+            onClick={() => setArcFilter("all")}
             className={`px-2.5 py-1 rounded font-medium transition-all ${
-              colorMode === "risk"
+              arcFilter === "all"
                 ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
             }`}
-            title="Warna peta berdasarkan status risiko 3 kategori Bapanas"
+            title="Tampilkan seluruh jalur anomali pasar dan transmisi logistik pangan"
           >
-            Status Risiko
+            Semua Koridor Anomali ({totalAnomalies})
           </button>
+
           <button
-            onClick={() => setColorMode("island")}
+            onClick={() => setArcFilter("top8")}
             className={`px-2.5 py-1 rounded font-medium transition-all ${
-              colorMode === "island"
+              arcFilter === "top8"
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+            title="Tampilkan 8 koridor logistik prioritas dengan dampak disparitas tertinggi"
+          >
+            Prioritas Kritis (Top 8)
+          </button>
+
+          <button
+            onClick={() => setArcFilter("prescriptive")}
+            className={`px-2.5 py-1 rounded font-medium transition-all ${
+              arcFilter === "prescriptive"
                 ? "bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
             }`}
-            title="Warna peta berdasarkan 6 gugus kepulauan Indonesia"
+            title={
+              totalDispatches > 0
+                ? "Tampilkan rute intervensi Fasilitasi Distribusi Pangan (FDP) hasil solver preskriptif"
+                : "Belum ada rute aktif. Buka tab Simulator di panel kanan dan jalankan solver untuk menghasilkan rute alokasi subsidi."
+            }
           >
-            Gugus Wilayah
+            Rute Solusi FDP ({totalDispatches})
           </button>
         </div>
 
-        <button
-          onClick={handleResetCamera}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/85 hover:bg-slate-900 backdrop-blur-md border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-slate-100 rounded-lg shadow-2xl text-[11px] font-medium transition-all"
-          title="Kembalikan fokus kamera ke kepulauan Nusantara"
-        >
-          <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-          </svg>
-          <span>Pusat Nusantara</span>
-        </button>
+        {/* Right Segment: Color Mode & Camera Reset */}
+        <div className="pointer-events-auto flex items-center gap-1.5 ml-auto">
+          <div className="flex items-center bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg p-1 shadow-2xl text-[11px]">
+            <button
+              onClick={() => setColorMode("risk")}
+              className={`px-2.5 py-1 rounded font-medium transition-all ${
+                colorMode === "risk"
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+              title="Warna peta berdasarkan status risiko 3 kategori Bapanas"
+            >
+              Status Risiko
+            </button>
+            <button
+              onClick={() => setColorMode("island")}
+              className={`px-2.5 py-1 rounded font-medium transition-all ${
+                colorMode === "island"
+                  ? "bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-sm"
+                  : "text-slate-400 hover:text-slate-200"
+              }`}
+              title="Warna peta berdasarkan 6 gugus kepulauan Indonesia"
+            >
+              Gugus Wilayah
+            </button>
+          </div>
+
+          <button
+            onClick={handleResetCamera}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/90 hover:bg-slate-900 backdrop-blur-md border border-slate-800/80 hover:border-slate-700 text-slate-300 hover:text-slate-100 rounded-lg shadow-2xl text-[11px] font-medium transition-all"
+            title="Kembalikan fokus kamera ke kepulauan Nusantara"
+          >
+            <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span className="hidden sm:inline">Pusat Nusantara</span>
+          </button>
+        </div>
       </div>
 
+      {/* Commodity Context Indicator (Informing why anomalies vary) */}
+      {totalAnomalies <= 2 && (
+        <div className="absolute top-14 left-1/2 -translate-x-1/2 z-10 px-3 py-1 bg-slate-950/85 border border-slate-800/80 rounded-full text-[10px] text-slate-400 backdrop-blur-md pointer-events-none flex items-center gap-1.5 shadow-lg">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Transmisi Harga Homogen ({totalAnomalies} Anomali Koridor Terdeteksi)</span>
+        </div>
+      )}
+
       {/* Map Legend Overlay: One Clean Horizontal Row (Issue 10) */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-5 whitespace-nowrap px-4 py-2 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[11px] text-slate-300">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3.5 flex-wrap justify-center px-4 py-1.5 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[10.5px] text-slate-300 max-w-[95%]">
         {colorMode === "risk" ? (
           <>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block shadow-sm"></span>
-              <span>Surplus Aman (13)</span>
+              <span>Surplus Aman ({riskCounts.surplus})</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block shadow-sm"></span>
-              <span>Waspada Gejolak (14)</span>
+              <span>Waspada Gejolak ({riskCounts.watch})</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block shadow-sm"></span>
-              <span>Defisit Kritis (11)</span>
+              <span>Defisit Kritis ({riskCounts.deficit})</span>
             </div>
           </>
         ) : (

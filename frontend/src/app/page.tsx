@@ -18,6 +18,8 @@ import {
 } from "@/lib/api";
 import LeftMacroPanel from "@/components/hud/LeftMacroPanel";
 import RightPolicyPanel from "@/components/hud/RightPolicyPanel";
+import DataLineageModal from "@/components/hud/DataLineageModal";
+import { ChevronRight, ChevronLeft } from "lucide-react";
 
 // Dynamically import TacticalMap with ssr: false to avoid WebGL / window SSR errors
 const TacticalMap = dynamic(() => import("@/components/map/TacticalMap"), {
@@ -51,6 +53,12 @@ export default function NusaPanganDashboard() {
 
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Responsive Drawer & Persona Mode States
+  const [isLeftOpen, setIsLeftOpen] = useState<boolean>(true);
+  const [isRightOpen, setIsRightOpen] = useState<boolean>(true);
+  const [personaMode, setPersonaMode] = useState<"executive" | "analyst">("executive");
+  const [isLineageModalOpen, setIsLineageModalOpen] = useState<boolean>(false);
 
   // 1. Initial Load: Metadata
   useEffect(() => {
@@ -132,6 +140,30 @@ export default function NusaPanganDashboard() {
         </div>
       )}
 
+      {/* Floating Re-Open Button for Left Panel */}
+      {!isLeftOpen && (
+        <button
+          onClick={() => setIsLeftOpen(true)}
+          className="absolute top-4 left-4 z-30 px-3 py-2 rounded-lg bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-300 shadow-2xl backdrop-blur-md flex items-center gap-1.5 text-xs font-semibold transition-all cursor-pointer"
+          title="Buka Panel Intelijen Makro"
+        >
+          <ChevronRight className="w-4 h-4 text-emerald-400" />
+          <span className="hidden sm:inline">Panel Makro</span>
+        </button>
+      )}
+
+      {/* Floating Re-Open Button for Right Panel */}
+      {!isRightOpen && (
+        <button
+          onClick={() => setIsRightOpen(true)}
+          className="absolute top-4 right-4 z-30 px-3 py-2 rounded-lg bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/50 text-slate-300 hover:text-sky-300 shadow-2xl backdrop-blur-md flex items-center gap-1.5 text-xs font-semibold transition-all cursor-pointer"
+          title="Buka Panel Kebijakan & Simulator"
+        >
+          <span className="hidden sm:inline">Panel Kebijakan</span>
+          <ChevronLeft className="w-4 h-4 text-sky-400" />
+        </button>
+      )}
+
       {/* Left Macro HUD Panel */}
       <LeftMacroPanel
         commodities={commodities}
@@ -145,6 +177,11 @@ export default function NusaPanganDashboard() {
         onSelectRegion={(id) => setSelectedRegionId(id)}
         regionDetail={regionDetail}
         onRefreshData={loadState}
+        isOpen={isLeftOpen}
+        onToggleCollapse={() => setIsLeftOpen(false)}
+        personaMode={personaMode}
+        onTogglePersona={(mode) => setPersonaMode(mode)}
+        onOpenLineageModal={() => setIsLineageModalOpen(true)}
       />
 
       {/* Center Interactive WebGIS Deck.gl & MapLibre Canvas */}
@@ -156,6 +193,7 @@ export default function NusaPanganDashboard() {
           provincesMetadata={provincesMetadata}
           selectedRegionId={selectedRegionId}
           onSelectRegion={(id) => setSelectedRegionId(id)}
+          horizonDays={horizonDays}
         />
       </div>
 
@@ -167,6 +205,15 @@ export default function NusaPanganDashboard() {
         selectedProvinceState={selectedProvinceState}
         optimizationResult={optimizationResult}
         onOptimizationSuccess={handleOptimizationSuccess}
+        isOpen={isRightOpen}
+        onToggleCollapse={() => setIsRightOpen(false)}
+        personaMode={personaMode}
+      />
+
+      {/* Data Lineage & Scientific Provenance Modal */}
+      <DataLineageModal
+        isOpen={isLineageModalOpen}
+        onClose={() => setIsLineageModalOpen(false)}
       />
     </main>
   );

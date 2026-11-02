@@ -27,6 +27,8 @@ import {
   TrendingDown,
   ShieldAlert,
   Compass,
+  ChevronRight,
+  Info,
 } from "lucide-react";
 
 interface RightPolicyPanelProps {
@@ -36,6 +38,9 @@ interface RightPolicyPanelProps {
   selectedProvinceState: ProvinceState | null;
   optimizationResult: OptimizationResponse | null;
   onOptimizationSuccess: (result: OptimizationResponse) => void;
+  isOpen?: boolean;
+  onToggleCollapse?: () => void;
+  personaMode?: "executive" | "analyst";
 }
 
 export default function RightPolicyPanel({
@@ -45,6 +50,9 @@ export default function RightPolicyPanel({
   selectedProvinceState,
   optimizationResult,
   onOptimizationSuccess,
+  isOpen = true,
+  onToggleCollapse,
+  personaMode = "executive",
 }: RightPolicyPanelProps) {
   // Navigation Tab State (Issue 7)
   const [activeTab, setActiveTab] = useState<"shap" | "simulator">("shap");
@@ -55,6 +63,53 @@ export default function RightPolicyPanel({
   const [supplyShockPct, setSupplyShockPct] = useState<number>(0); // 0%
   const [isSolving, setIsSolving] = useState<boolean>(false);
   const [solveError, setSolveError] = useState<string | null>(null);
+
+  const applyScenarioPreset = async (presetType: "nataru" | "flood" | "cpo") => {
+    let budget = subsidyBudget;
+    let rate = subsidyRate;
+    let shock = supplyShockPct;
+
+    if (presetType === "nataru") {
+      budget = 7_500_000_000;
+      rate = 60;
+      shock = -30;
+    } else if (presetType === "flood") {
+      budget = 10_000_000_000;
+      rate = 70;
+      shock = -40;
+    } else if (presetType === "cpo") {
+      budget = 5_000_000_000;
+      rate = 75;
+      shock = 0;
+    }
+
+    setSubsidyBudget(budget);
+    setSubsidyRate(rate);
+    setSupplyShockPct(shock);
+
+    // Auto-run solver with preset
+    setIsSolving(true);
+    setSolveError(null);
+    try {
+      const payload: SolveScenarioPayload = {
+        commodity_id: selectedCommodityId,
+        horizon_days: horizonDays,
+        max_subsidy_budget_rp: budget,
+        subsidy_rate_pct: rate,
+        disrupted_corridor_ids: [],
+        supply_shock_by_region: selectedProvinceState
+          ? { [selectedProvinceState.region_id]: shock / 100 }
+          : {},
+      };
+      const result = await solvePrescriptiveMarketOperation(payload);
+      onOptimizationSuccess(result);
+    } catch (err: any) {
+      console.error("Solver error:", err);
+      setSolveError(err.message || "Gagal memproses solver preskriptif");
+    } finally {
+      setIsSolving(false);
+    }
+  };
 
   const handleRunSolver = async () => {
     setIsSolving(true);
@@ -82,23 +137,20 @@ export default function RightPolicyPanel({
   };
 
   const regionName = regionDetail?.region_name || selectedProvinceState?.region_name || "Nasional";
-  const typology = regionDetail?.typology || selectedProvinceState?.risk_status === "SURPLUS_STABLE" ? "SURPLUS_PRODUCER" : "CONSUMPTION_DEFICIT";
 
-  // Warna semantik badge tipologi (Issue 1):
-  // Riau / Konsumen Defisit WAJIB Merah Koral (bg-red-500/20 text-red-400 border-red-500/40)
-  const isDeficit =
-    typology === "CONSUMPTION_DEFICIT" ||
+  // Tipologi resmi wilayah: utamakan data spasial terverifikasi, atau inferensi dari status risiko & neraca stok
+  const rawTypology = regionDetail?.typology || (
+    selectedProvinceState?.risk_status === "SURPLUS_STABLE" ? "SURPLUS_PRODUCER" : "CONSUMPTION_DEFICIT"
+  );
+
+  // Jika neraca stok riil negatif (< 0) atau status risiko defisit/anomali, wilayah PASTI berstatus Konsumen Defisit
+  const hasNegativeStock = (selectedProvinceState?.stock_balance_ton ?? 0) < 0;
+  const isDeficitStatus = 
     selectedProvinceState?.risk_status === "CRITICAL_DEFICIT" ||
     selectedProvinceState?.risk_status === "ASYMMETRIC_ANOMALY";
-  const isSurplus =
-    typology === "SURPLUS_PRODUCER" ||
-    selectedProvinceState?.risk_status === "SURPLUS_STABLE";
 
-  const typologyBadgeColor = isDeficit
-    ? "bg-red-500/20 text-red-400 border-red-500/40"
-    : isSurplus
-    ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
-    : "bg-sky-500/20 text-sky-300 border-sky-500/40";
+  const isDeficit = rawTypology === "CONSUMPTION_DEFICIT" || hasNegativeStock || isDeficitStatus;
+  const isSurplus = !isDeficit && (rawTypology === "SURPLUS_PRODUCER" || selectedProvinceState?.risk_status === "SURPLUS_STABLE");
 
   const typologyLabel = isDeficit
     ? "Konsumen Defisit"
@@ -106,30 +158,49 @@ export default function RightPolicyPanel({
     ? "Produsen Surplus"
     : "Hub Transit Logistik";
 
+  const typologyBadgeColor = isDeficit
+    ? "bg-red-500/20 text-red-400 border-red-500/40"
+    : isSurplus
+    ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
+    : "bg-sky-500/20 text-sky-300 border-sky-500/40";
+
+  if (!isOpen) return null;
+
   return (
-    <div className="flex flex-col h-full w-[460px] min-w-[430px] max-w-[490px] bg-slate-950/90 backdrop-blur-xl border-l border-slate-800/80 z-20 overflow-hidden shadow-2xl">
+    <div className="flex flex-col h-full w-[380px] lg:w-[410px] xl:w-[440px] shrink-0 bg-slate-950/90 backdrop-blur-xl border-l border-slate-800/80 z-20 overflow-hidden shadow-2xl transition-all duration-300">
       {/* 1. Region Dossier Header */}
-      <div className="p-3.5 border-b border-slate-800/80 bg-slate-900/40">
+      <div className="p-3 border-b border-slate-800/80 bg-slate-900/40">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">
+            <div className="text-[9.5px] uppercase tracking-wider text-slate-400 font-medium">
               Profil Wilayah & Diagnosa Kausal
             </div>
             <div className="text-sm font-bold text-slate-100 flex items-center gap-2 mt-0.5">
               <span>{regionName}</span>
-              <span className={`px-2 py-0.5 rounded text-[10px] font-mono border font-semibold ${typologyBadgeColor}`}>
+              <span className={`px-2 py-0.5 rounded text-[9.5px] font-mono border font-semibold ${typologyBadgeColor}`}>
                 {typologyLabel}
               </span>
             </div>
           </div>
-          {selectedProvinceState && (
-            <div className="text-right">
-              <div className="text-[10px] text-slate-400">Harga Pasar Konsumen:</div>
-              <div className="text-xs font-mono font-bold text-slate-100">
-                {formatRupiah(selectedProvinceState.current_price_cons)}
+          <div className="flex items-center gap-2">
+            {selectedProvinceState && (
+              <div className="text-right">
+                <div className="text-[9.5px] text-slate-400">Harga Konsumen:</div>
+                <div className="text-xs font-mono font-bold text-slate-100">
+                  {formatRupiah(selectedProvinceState.current_price_cons)}
+                </div>
               </div>
-            </div>
-          )}
+            )}
+            {onToggleCollapse && (
+              <button
+                onClick={onToggleCollapse}
+                className="p-1 rounded-md text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors"
+                title="Sembunyikan Panel Kebijakan (Zen Mode)"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         {/* 3 Real Indicators: Sentinel-2 NDVI, BMKG Rain, Stock Balance */}
@@ -260,6 +331,49 @@ export default function RightPolicyPanel({
               <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-300">
                 HiGHS Min-Cost Flow
               </span>
+            </div>
+
+            {/* Quick Competition Scenario Presets (1-Click Wow Factor for Judges) */}
+            <div className="p-2.5 rounded-lg border border-slate-800 bg-slate-900/70 text-xs">
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-semibold text-slate-200 text-[11px] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Preset Skenario Krisis Nasional:</span>
+                </span>
+                <span className="text-[9.5px] text-slate-400 font-mono">1-Klik Eksekusi</span>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5 text-[10px]">
+                <button
+                  type="button"
+                  onClick={() => applyScenarioPreset("nataru")}
+                  disabled={isSolving}
+                  className="p-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700/80 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-300 transition-all text-left group cursor-pointer"
+                  title="Simulasi Krisis Lonjakan Permintaan Hari Raya di Papua & Maluku (-30% stok)"
+                >
+                  <div className="font-semibold text-slate-200 group-hover:text-emerald-300">Krisis Nataru</div>
+                  <div className="text-[9px] text-slate-400">Papua (-30%)</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyScenarioPreset("flood")}
+                  disabled={isSolving}
+                  className="p-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/50 text-slate-300 hover:text-amber-300 transition-all text-left group cursor-pointer"
+                  title="Simulasi Banjir Pantura Jawa mengganggu panen sentra (-40% pasokan)"
+                >
+                  <div className="font-semibold text-slate-200 group-hover:text-amber-300">Banjir Pantura</div>
+                  <div className="text-[9px] text-slate-400">Sentra (-40%)</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => applyScenarioPreset("cpo")}
+                  disabled={isSolving}
+                  className="p-1.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700/80 hover:border-sky-500/50 text-slate-300 hover:text-sky-300 transition-all text-left group cursor-pointer"
+                  title="Stabilisasi logistik tol laut antarpulau dengan subsidi 75%"
+                >
+                  <div className="font-semibold text-slate-200 group-hover:text-sky-300">Tol Laut Penuh</div>
+                  <div className="text-[9px] text-slate-400">Subsidi 75%</div>
+                </button>
+              </div>
             </div>
 
             {/* Sliders Form (Muted Sky Blue Tracks - Issue 1) */}

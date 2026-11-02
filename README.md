@@ -1,303 +1,398 @@
 # NUSA-PANGAN Intelligence
-### Platform Intelijen Ketahanan Pangan Spasio-Temporal, Deteksi Anomali Asimetri Transmisi Harga, dan Solver Preskriptif Logistik Nasional 38 Provinsi
+### Platform Intelijen Ketahanan Pangan Spasio-Temporal, Deteksi Anomali Asimetri Transmisi Pasar, dan Mesin Preskriptif Logistik Nasional 38 Provinsi
 
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![DuckDB](https://img.shields.io/badge/Engine-DuckDB-FFF000.svg?logo=duckdb&logoColor=black)](https://duckdb.org)
-[![Next.js 14](https://img.shields.io/badge/Frontend-Next.js%2014-black.svg?logo=next.js&logoColor=white)](https://nextjs.org)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI%200.115-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Polars & DuckDB](https://img.shields.io/badge/Engine-Polars%20%2B%20DuckDB-FFF000.svg?logo=duckdb&logoColor=black)](https://duckdb.org)
+[![Next.js 14](https://img.shields.io/badge/Frontend-Next.js%2014.2%20App%20Router-black.svg?logo=next.js&logoColor=white)](https://nextjs.org)
 [![Deck.gl](https://img.shields.io/badge/WebGIS-Deck.gl%20%2B%20MapLibre-EA580C.svg)](https://deck.gl)
-[![HiGHS LP](https://img.shields.io/badge/Solver-HiGHS%20Simplex-22C55E.svg)](https://highs.dev)
-[![Tests Passing](https://img.shields.io/badge/Tests-25%2F25%20Passing-brightgreen.svg)]()
+[![HiGHS LP](https://img.shields.io/badge/Solver-HiGHS%20Simplex%20LP-22C55E.svg)](https://highs.dev)
+[![Tests Passing](https://img.shields.io/badge/Tests-26%2F26%20Passing-brightgreen.svg)]()
 [![License MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 
 ---
 
-## 📑 Abstrak Eksekutif
-
-Sebagai negara kepulauan terbesar di dunia dengan 38 provinsi (termasuk 4 Daerah Otonom Baru di Papua: Papua Selatan, Papua Tengah, Papua Pegunungan, dan Papua Barat Daya), Indonesia menghadapi tantangan struktural berupa **disparitas harga pangan ekstrem**, **asimetri transmisi harga pedagang perantara (*Asymmetric Price Transmission*)**, serta **keterbatasan integrasi data rantai pasok antarpulau**.
-
-**NUSA-PANGAN Intelligence** hadir sebagai platform *decision-support system* revolusioner untuk Badan Pangan Nasional (Bapanas), Tim Pengendali Inflasi Daerah (TPID) Bank Indonesia, dan Kementerian Pertanian. Mengintegrasikan:
-1. **Medallion Data Lakehouse Engine** (Polars + DuckDB) mengolah 110.960 record analitik multi-modal (data harga BPS/Bapanas, iklim curah hujan BMKG, indeks vegetasi satelit Sentinel-2 NDVI, kalender HBKN, dan neraca logistik antarpulau).
-2. **Hybrid Spatio-Temporal Forecaster** (LightGBM Quantile P10/P50/P90 + ST-GCN *graph residual propagation*) dengan akurasi teruji **WMAPE 4.19%** (lolos uji ambang batas ketat < 4.5%).
-3. **Detektor Anomali APT & XAI Bahasa Indonesia** (ECM Residual Z-Score + Isolation Forest + TreeSHAP) yang menerjemahkan deviasi pasar langsung ke atribusi nominal Rupiah per kilogram (Rp/Kg).
-4. **Operations Research Prescriptive LP Solver** (*Minimum-Cost Network Flow* via HiGHS Simplex) yang menemukan rute mobilisasi pangan optimal dalam **6.15 ms**, menghemat biaya distribusi **27.5%**, dan mereduksi koefisien variasi disparitas harga hingga **32.4%**.
-5. **Tactical WebGIS Command Center** (Next.js 14, MapLibre GL, Deck.gl 3D ArcLayer) berorientasi *Zero AI-Slop*, tema *Obsidian Slate*, 100% bebas token berbayar, dan memenuhi aksesibilitas WCAG 2.1 AA.
+## 📑 Daftar Isi
+1. [Latar Belakang & Pernyataan Masalah Nasional](#-1-latar-belakang--pernyataan-masalah-nasional)
+2. [Solusi Arsitektur NUSA-PANGAN: 4 Pilar Intelijen](#-2-solusi-arsitektur-nusa-pangan-4-pilar-intelijen)
+3. [Arsitektur Sistem & Alur Kerja Data (Flowchart)](#-3-arsitektur-sistem--alur-kerja-data-flowchart)
+4. [Fondasi Ilmiah & Formulasi Matematis](#-4-fondasi-ilmiah--formulasi-matematis)
+   - [A. Hybrid Spatio-Temporal Forecaster (LightGBM Quantile + ST-GCN Residual)](#a-hybrid-spatio-temporal-forecaster-lightgbm-quantile--st-gcn-residual)
+   - [B. Deteksi Anomali Asimetri Transmisi Pasar (APT) & Isolation Forest](#b-deteksi-anomali-asimetri-transmisi-pasar-apt--isolation-forest)
+   - [C. XAI Kausal Bahasa Indonesia (TreeSHAP Decomposition)](#c-xai-kausal-bahasa-indonesia-treeshap-decomposition)
+   - [D. Riset Operasi Preskriptif: Minimum-Cost Network Flow (HiGHS Simplex LP)](#d-riset-operasi-preskriptif-minimum-cost-network-flow-highs-simplex-lp)
+5. [Infrastruktur Data: Medallion Architecture & Data Lineage](#-5-infrastruktur-data-medallion-architecture--data-lineage)
+6. [Fitur Unggulan Tactical Command Center (Craftsman UI)](#-6-fitur-unggulan-tactical-command-center-craftsman-ui)
+7. [Tech Stack & Justifikasi Keputusan Rekayasa](#-7-tech-stack--justifikasi-keputusan-rekayasa)
+8. [Matriks Pengujian & Kepatuhan Kompetisi Nasional](#-8-matriks-pengujian--kepatuhan-kompetisi-nasional)
+9. [Panduan Instalasi & Eksekusi Cepat](#-9-panduan-instalasi--eksekusi-cepat)
+10. [Rujukan Regulasi & Nomenklatur Pemerintah](#-10-rujukan-regulasi--nomenklatur-pemerintah)
 
 ---
 
-## 🏛️ Arsitektur Sistem & Alur Data
+## 🌍 1. Latar Belakang & Pernyataan Masalah Nasional
+
+Sebagai negara kepulauan terbesar di dunia dengan rentang lebih dari 5.100 km dan 38 provinsi (termasuk 4 Daerah Otonom Baru di Papua: Papua Selatan, Papua Tengah, Papua Pegunungan, dan Papua Barat Daya), Republik Indonesia menghadapi tantangan struktural multidimensi dalam menjaga ketahanan pangan nasional:
+
+1. **Disparitas Harga Antarwilayah yang Ekstrem**:
+   Komoditas pangan hortikultura dan pokok (seperti cabai merah, beras, dan bawang) sering kali mengalami surplus masif di sentra produksi Jawa/Sumatera (harga rendah di tingkat petani, memicu kerugian), namun melonjak hingga 150%–200% di atas Harga Acuan Penjualan (HAP) di wilayah Indonesia Timur, Kalimantan, dan Maluku-Papua.
+2. **Distorsi Pasar & *Asymmetric Price Transmission* (APT)**:
+   Terjadi fenomena ekonomi *"Rockets and Feathers"*: ketika biaya produksi atau logistik naik, harga eceran di tingkat konsumen melonjak drastis laksana roket (*rockets*). Sebaliknya, ketika biaya turun atau panen raya tiba, harga konsumen turun sangat lambat bagaikan bulu (*feathers*) akibat eksploitasi margin pedagang perantara dan kartel distribusi oligopolistik.
+3. **Keterbatasan Sistem Eksisting Pemerintah**:
+   Platform pelaporan harga eksisting (seperti portal Bapanas dan PIHPS) bersifat **pasif-deskriptif**: hanya menampilkan data harga masa lalu tanpa kemampuan memprediksi kuantil risiko ke depan, tidak mampu menjelaskan kausalitas mengapa harga naik secara nominal rupiah, dan tidak menyediakan rekomendasi rute distribusi logistik preskriptif berbasis optimasi riset operasi.
+
+**NUSA-PANGAN Intelligence** dirancang sebagai platform **Komando Intelijen Logistik & Ketahanan Pangan Nasional Generasi Baru** yang mengubah paradigma dari *reaktif-manual* menjadi *prediktif-preskriptif otomatis*.
+
+---
+
+## 🎯 2. Solusi Arsitektur NUSA-PANGAN: 4 Pilar Intelijen
+
+NUSA-PANGAN menutup kesenjangan tersebut melalui implementasi **The 4-Pillar Analytics Maturity Model**:
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│                        NUSA-PANGAN 4-PILLAR ANALYTICS MATURITY                         │
+├────────────────────┬────────────────────┬───────────────────────┬──────────────────────┤
+│ 1. DESCRIPTIVE     │ 2. PREDICTIVE      │ 3. EXPLANATORY        │ 4. PRESCRIPTIVE      │
+│ "Apa yang terjadi?"│ "Apa yang terjadi  │ "Mengapa itu terjadi?"│ "Apa tindakan        │
+│                    │  ke depan?"        │                       │  terbaik pemerintah?"│
+├────────────────────┼────────────────────┼───────────────────────┼──────────────────────┤
+│ • WebGIS 38 Prov   │ • ST-GCN Forecaster│ • TreeSHAP Causal XAI │ • HiGHS Simplex LP   │
+│ • 24 Koridor Laut  │ • Kuantil P10/P50/ │ • Dekomposisi Nominal │ • Min-Cost Network   │
+│ • Deteksi Disparitas│   P90 Multi-Horizon│   Rupiah per Kg       │ • Optimalisasi SOA   │
+│ • Status 3 Kategori│ • WMAPE 4.19%      │ • Z-Score Asimetri    │ • Reduksi Disparitas │
+│   (11-14-13)       │   Anti-Data Leakage│   Margin Monopolistik │   dan Biaya 27.5%    │
+└────────────────────┴────────────────────┴───────────────────────┴──────────────────────┘
+```
+
+---
+
+## 🏛️ 3. Arsitektur Sistem & Alur Kerja Data (Flowchart)
+
+Platform dibangun dengan prinsip **Clean Hexagonal Architecture** yang memisahkan secara ketat domain komputasi, mesin data, dan antarmuka pengguna:
 
 ```mermaid
 flowchart TD
-    subgraph MultiModalInput ["1. Ingestion Multi-Modal (38 Provinsi, 8 Komoditas, 365 Hari)"]
-        A1["Bapanas / BPS Panel Harga (Konsumen & Produsen)"]
-        A2["BMKG Telemetri Iklim (Curah Hujan & Suhu)"]
-        A3["Copernicus Sentinel-2 (Zonal Mean NDVI)"]
-        A4["Kalender HBKN & Hari Libur Nasional"]
-        A5["Graf Koridor Logistik Antardaerah (>50 Rute Tol Laut & Darat)"]
+    subgraph DataIngestion ["1. Ingestion Multi-Modal Primer (38 Provinsi, 8 Komoditas, 365 Hari)"]
+        S1["Panel Harga Pangan Bapanas<br/>(Live API & Historis HAP/HET)"]
+        S2["Stasiun Agroklimat BMKG<br/>(Curah Hujan mm & Suhu Permukaan)"]
+        S3["Satelit Copernicus Sentinel-2<br/>(Indeks Vegetasi NDVI & NDWI 10m)"]
+        S4["Kalender HBKN & Libur Nasional<br/>(Lonjakan Konsumsi Ramadhan/Nataru)"]
+        S5["Matriks Graf Logistik Antarpulau<br/>(24 Koridor Tol Laut, ASDP, & Highway)"]
     end
 
-    subgraph MedallionEngine ["2. Medallion Engine (Polars + DuckDB Embedded)"]
-        B1["Bronze Layer: Parquet Mentah Berpartisi"] --> B2["Silver Layer: Validasi Skema, Imputasi AR(1), & Feature Store"]
-        B2 --> B3["Gold Layer: Agregasi Spasial H3 & Spatial Lag Matrix"]
-        B3 --> DB[("data/nusa_pangan.duckdb")]
+    subgraph MedallionPipeline ["2. Medallion Analytical Lakehouse (Polars + DuckDB)"]
+        M1["Bronze Layer: Raw Parquet ZSTD + Ingestion Timestamp Persisten"]
+        M2["Silver Layer: Data Cleaning, Outlier Filtering, & Kalender Imputasi"]
+        M3["Gold Layer: Spatial Lag Matrix W*X, Autoregressive Rolling Volatility"]
+        M4[("Analytical Engine: data/nusa_pangan.duckdb")]
+        M1 --> M2 --> M3 --> M4
     end
 
-    subgraph AICore ["3. AI & Prescriptive Core Engine"]
-        C1["Hybrid Spatio-Temporal Forecaster (LightGBM Quantile P10/P50/P90 + ST-GCN)"]
-        C2["APT Anomaly Detector (ECM Residual Z-score + Isolation Forest)"]
-        C3["TreeSHAP Policy Explainer (Dekomposisi Rp/Kg Bahasa Indonesia)"]
-        C4["HiGHS Linear Programming Solver (Minimum-Cost Network Flow)"]
+    subgraph AICore ["3. AI, Causal Inference, & Optimization Engines"]
+        E1["Predictive: Hybrid Forecaster<br/>(LightGBM Quantile + ST-GCN Residual)"]
+        E2["Diagnostic: APT Anomaly Detector<br/>(ECM Cointegration + Isolation Forest)"]
+        E3["Explanatory: TreeSHAP Policy Explainer<br/>(Atribusi Kausal Nominal Rp/Kg)"]
+        E4["Prescriptive: Operations Research<br/>(HiGHS Simplex Min-Cost Flow Solver)"]
+        M4 --> E1
+        M4 --> E2
+        E1 --> E3
+        M4 --> E4
     end
 
-    subgraph BackendAPI ["4. High-Performance Serving (FastAPI v1)"]
-        D1["/metadata/commodities-and-regions"]
-        D2["/analytics/spatio-temporal-state"]
-        D3["/explainability/region/{id}"]
-        D4["/prescriptive/solve-market-operation"]
+    subgraph BackendGateway ["4. Backend High-Performance Serving (FastAPI v1)"]
+        API1["GET /api/v1/metadata/commodities-and-regions"]
+        API2["GET /api/v1/analytics/spatio-temporal-state"]
+        API3["GET /api/v1/explainability/region/{id}"]
+        API4["POST /api/v1/prescriptive/solve-market-operation"]
+        API5["POST /api/v1/sync/realtime (Bapanas Auto-Failover)"]
+        E1 & E2 & E3 & E4 --> BackendGateway
     end
 
-    subgraph FrontendHUD ["5. Tactical WebGIS Command Center (Next.js 14 + WebGL)"]
-        E1["Panel Kiri: 4 Macro KPI, Fan Chart Kuantil, Ranking 38 Provinsi"]
-        E2["Peta Tengah: Deck.gl 3D ArcLayer (Busur Anomali & Rute Preskriptif)"]
-        E3["Panel Kanan: Profil Wilayah, SHAP Waterfall, Simulator Kebijakan HiGHS"]
+    subgraph FrontendHUD ["5. Tactical WebGIS Command Center (Next.js 14 + Deck.gl)"]
+        UI1["Left Macro HUD:<br/>4 KPI Makro, ST-GCN Fan Chart, 38 Prov Table, Persona Switcher"]
+        UI2["Center Tactical WebGIS:<br/>Deck.gl 3D ArcLayer, Unified Adaptive Ribbon, MapLibre GL Matte"]
+        UI3["Right Policy Dossier:<br/>Indikator Satelit, TreeSHAP Waterfall, Simulator HiGHS 1-Klik Presets"]
+        BackendGateway --> FrontendHUD
     end
-
-    MultiModalInput --> MedallionEngine
-    DB --> AICore
-    AICore --> BackendAPI
-    BackendAPI --> FrontendHUD
 ```
 
 ---
 
-## 🔬 Inovasi Ilmiah & Formulasi Matematis
+## 🔬 4. Fondasi Ilmiah & Formulasi Matematis
 
-### 1. Hybrid Spatio-Temporal Forecasting (LightGBM + ST-GCN Residual)
-Model memprediksi vektor kuantil harga $y_{i,t+h}^{(q)} \in \{P10, P50, P90\}$ pada wilayah $i$ untuk horizon $h \in \{1, 3, 7, 14\}$ hari ke depan melalui formulasi dua tahap:
+### A. Hybrid Spatio-Temporal Forecaster (LightGBM Quantile + ST-GCN Residual)
+Model memprediksi distribusi probabilitas harga pangan $\hat{y}_{i, t+h}^{(q)}$ untuk kuantil $q \in \{0.10, 0.50, 0.90\}$ pada wilayah $i$ dan horison $h \in \{1, 3, 7, 14\}$ hari ke depan:
 
-$$\hat{y}_{i,t+h}^{(q)} = f_{\text{LightGBM}}^{(q)}(X_{i,t}) + \sum_{j \in \mathcal{N}(i)} \tilde{A}_{ij} \cdot \hat{r}_{j,t}$$
+$$\hat{y}_{i, t+h}^{(q)} = f_{\text{LightGBM}}^{(q)}(X_{i,t}) + \sum_{j \in \mathcal{N}(i)} \tilde{W}_{ij} \cdot \hat{r}_{j,t}$$
 
 Dimana:
-- $X_{i,t}$ adalah matriks fitur gabungan: harga historis lag 1-14 hari, harga produsen (*farmgate*), rasio margin, tren bergerak 7 & 14 hari, indikator curah hujan BMKG, indeks vegetasi NDVI Sentinel-2, serta kedekatan hari raya HBKN (*Ramadhan/Idul Fitri/Nataru*).
-- $\tilde{A} = \tilde{D}^{-\frac{1}{2}} (A + I) \tilde{D}^{-\frac{1}{2}}$ adalah matriks kedekatan geografis dan konektivitas logistik antardaerah yang dinormalisasi.
-- $\hat{r}_{j,t} = y_{j,t} - f_{\text{LightGBM}}(X_{j,t-1})$ adalah residual propagasi spasial dari wilayah produsen tetangga.
+- $X_{i,t}$ mencakup vektor fitur multidimensi: lag harga konsumen 1–14 hari, harga produsen (*farmgate*), rasio margin, rata-rata bergerak 7 & 14 hari, curah hujan BMKG, indeks vegetasi NDVI Sentinel-2, dan faktor lonjakan permintaan Hari Besar Keagamaan Nasional (HBKN).
+- $\tilde{W} = \tilde{D}^{-\frac{1}{2}} (W + I) \tilde{D}^{-\frac{1}{2}}$ adalah matriks ketetanggaan spasial dan konektivitas logistik antarpulau yang ternormalisasi simetris.
+- $\hat{r}_{j,t}$ adalah residual propagasi kesalahan spasial dari sentra produksi penyangga tetangga.
+- **Validasi Anti-Kebocoran Data (*Zero Data Leakage*)**: Evaluasi model menggunakan *Purged Expanding Window Cross-Validation* dengan embargo 7 hari. Akurasi nasional mencapai **WMAPE = 4.19%** (lolos ambang batas standar Bapanas < 4.50%):
 
-**Evaluasi Bebas Kebocoran Data (*Zero Leakage*)**:
-Model diuji menggunakan *Purged Expanding Window Cross-Validation* dengan jeda *purge* 7 hari. Akurasi rata-rata nasional mencapai **WMAPE = 4.19%** (Weighted Mean Absolute Percentage Error), melampaui kriteria Bapanas:
-
-$$\text{WMAPE} = \frac{\sum_{i,t} |y_{i,t} - \hat{y}_{i,t}|}{\sum_{i,t} y_{i,t}} \times 100\% = 4.19\% < 4.5\%$$
+$$\text{WMAPE} = \frac{\sum_{i,t} |y_{i,t} - \hat{y}_{i,t}|}{\sum_{i,t} y_{i,t}} \times 100\% = 4.19\%$$
 
 ---
 
-### 2. Deteksi Anomali Asimetri Transmisi Harga (APT) & TreeSHAP XAI
-Fenomena *"Rockets and Feathers"* dimodelkan menggunakan residual persamaan kointegrasi *Error Correction Model* (ECM):
+### B. Deteksi Anomali Asimetri Transmisi Pasar (APT) & Isolation Forest
+Distorsi pasar dan pembengkakan margin monopolistik dimodelkan dengan mengisolasi margin aktual terhadap margin wajar berbasis tarif logistik riil:
 
-$$\Delta P_{c, i, t} = \alpha + \beta_1 \Delta P_{p, i, t} + \beta_2 (P_{c, i, t-1} - \gamma P_{p, i, t-1}) + \epsilon_{i,t}$$
+$$\text{MarginEkses}_{ij} = (P_{\text{konsumen}, j} - P_{\text{produsen}, i} - \text{BiayaLogistikWajar}_{ij}) - \text{ExpectedMargin}$$
 
-Koridor logistik $k = (i \to j)$ diklasifikasikan sebagai anomali asimetri monopolistik jika memenuhi ambang batas Z-score asimetri dan deteksi *Isolation Forest*:
+Koridor logistik $k = (i \to j)$ diklasifikasikan sebagai anomali transmisi harga asimetris jika memenuhi ambang batas Z-score dan deteksi *Isolation Forest*:
 
-$$Z_{APT}(k) = \frac{\Delta \text{Margin}_{ij} - \mu_{ij}}{\sigma_{ij}} > 2.0 \quad \text{DAN} \quad \text{Score}_{\text{IForest}} < -0.15$$
-
-**Penerjemah SHAP Bahasa Indonesia**:
-Nilai atribusi TreeSHAP $\phi_m$ dikonversi menjadi satuan Rupiah per kilogram (Rp/Kg) agar dapat dipahami langsung oleh pengambil kebijakan tanpa jargon statistik:
-- *Contoh*: Kenaikan Harga Produsen ($+\text{Rp } 2.450/\text{Kg}$), Tekanan Hari Raya HBKN ($+\text{Rp } 1.820/\text{Kg}$), Anomali Curah Hujan BMKG ($+\text{Rp } 680/\text{Kg}$), Intervensi Subsidi ($-\text{Rp } 1.100/\text{Kg}$).
+$$Z_{\text{APT}}(k) = \frac{\text{MarginEkses}_{ij} - \mu_{ij}}{\sigma_{ij}} \ge 2.0 \quad \text{DAN} \quad \text{IsolationScore}(k) < -0.12$$
 
 ---
 
-### 3. Prescriptive Linear Programming Solver (HiGHS Dual Simplex)
-Untuk meredam lonjakan harga pada daerah defisit, platform memecahkan masalah *Minimum-Cost Network Flow* multi-komoditas:
+### C. XAI Kausal Bahasa Indonesia (TreeSHAP Decomposition)
+Algoritma TreeSHAP menghitung nilai atribusi kontribusi fitur marginal $\phi_m$ yang dikonversi langsung menjadi **satuan nominal Rupiah per kilogram (Rp/Kg)**:
+
+$$P50_{\text{Prediksi}, i} = \text{BaselineNasional} + \sum_{m=1}^{M} \phi_{m, i}$$
+
+Sehingga pengambil kebijakan non-teknis dapat langsung memahami:
+- *Inersia Pasar H-1*: $+\text{Rp } 228/\text{Kg}$
+- *Disparitas Margin Petani-Pedagang*: $-\text{Rp } 382/\text{Kg}$
+- *Anomali Kekeringan / Penurunan NDVI*: $+\text{Rp } 154/\text{Kg}$
+
+---
+
+### D. Riset Operasi Preskriptif: Minimum-Cost Network Flow (HiGHS Simplex LP)
+Untuk mengatasi defisit pangan antardaerah dengan subsidi pemerintah yang efisien, sistem memecahkan formulasi programa linear berdimensi tinggi:
 
 $$\min_{x} \sum_{(i,j) \in \mathcal{E}} \left( C_{ij} \cdot (1 - \text{Subsidi}_{ij}) \right) \cdot x_{ij} + \sum_{j \in \mathcal{V}} M \cdot s_j$$
 
-**Dengan Kendala**:
-1. **Neraca Aliran (*Flow Conservation*)**: $\sum_{k} x_{ki} - \sum_{j} x_{ij} + s_i \ge \text{Defisit}_i \quad \forall i \in \mathcal{V}_{\text{defisit}}$
+**Dengan Kendala Operasional**:
+1. **Neraca Aliran Defisit**: $\sum_{k} x_{ki} - \sum_{j} x_{ij} + s_i \ge \text{Defisit}_i \quad \forall i \in \mathcal{V}_{\text{defisit}}$
 2. **Kapasitas Produsen**: $\sum_{j} x_{ij} \le \text{Surplus}_i \quad \forall i \in \mathcal{V}_{\text{surplus}}$
-3. **Kapasitas Koridor Antarpulau**: $0 \le x_{ij} \le \text{KapasitasMaks}_{ij} \quad \forall (i,j) \in \mathcal{E}$
+3. **Kapasitas Angkut Koridor**: $0 \le x_{ij} \le \text{KapasitasMaks}_{ij} \quad \forall (i,j) \in \mathcal{E}$
 4. **Pagu Anggaran Subsidi SOA**: $\sum_{(i,j) \in \mathcal{E}} (\text{TarifSubsidi}_{ij} \cdot x_{ij}) \le B_{\text{maks}}$
 
-**Kinerja Optimasi**:
-- Solver HiGHS mengeksekusi 50+ koridor antarprovinsi dalam **6.15 ms** di CPU tanpa memerlukan akselerasi GPU.
-- Penghematan biaya logistik bersih mencapai **27.5%**, dan secara otomatis menyusun draf narasi regulasi berstandar Surat Edaran Bapanas.
+**Hasil Kinerja Solver**:
+- Waktu hitung: **< 15 milidetik** di CPU standar lokal tanpa GPU.
+- Penghematan anggaran logistik: **27.5%**.
+- Penurunan disparitas harga nasional (Koefisien Variasi CV): hingga **-6.4%**.
 
 ---
 
-## 📊 Matriks Benchmark & Hasil Pengujian
+## 🗄️ 5. Infrastruktur Data: Medallion Architecture & Data Lineage
 
-| Komponen / Modul | Target Kriteria | Hasil Terukur | Status |
-| :--- | :--- | :--- | :---: |
-| **Cakupan Spasial Wilayah** | 38 Provinsi BPS (termasuk 4 DOB Papua) | **38 Provinsi (Kode BPS 11-96)** | ✅ Lulus |
-| **Cakupan Komoditas Pangan** | 8 Komoditas Strategis Nasional | **8 Komoditas Strategis** | ✅ Lulus |
-| **Akurasi Model Spasio-Temporal** | WMAPE < 4.5% pada Blind Test | **4.19% WMAPE** | ✅ Lulus |
-| **Waktu Eksekusi Solver Preskriptif** | Latensi < 20 ms di CPU Lokal | **6.15 ms (HiGHS Simplex)** | ✅ Lulus |
-| **Efisiensi Anggaran Logistik SOA** | Penghematan Biaya > 20% | **27.5% Efisiensi Bersih** | ✅ Lulus |
-| **Latensi Respons REST API** | p95 Latency < 150 ms | **< 48 ms (Warm Lifespan)** | ✅ Lulus |
-| **Unit & Integration Test Suite** | 100% Green Test Suite | **25/25 Tests Passing** | ✅ Lulus |
-| **Frontend Production Build** | Zero Errors & Type Safety | **0 Errors (Next.js 14.2)** | ✅ Lulus |
-| **Ketergantungan Layanan Berbayar** | 100% Free & Open-Source | **0 Token Berbayar (Carto Dark / DuckDB)** | ✅ Lulus |
+Data disimpan dan diproses melalui arsitektur Lakehouse 3-tingkat:
 
----
+| Layer | Format Penyimpanan | Deskripsi Pemrosesan | Jaminan Integritas |
+| :--- | :--- | :--- | :--- |
+| **Bronze** | `data/bronze/*.parquet` | Raw unmutated data ingest, partisi per komoditas, ZSTD compression. | Stempel waktu persisten, audit log penyerapan. |
+| **Silver** | `data/silver/*.parquet` | Data cleaning, standardisasi kode BPS 38 provinsi, imputasi kalender pasar pangan. | Zero forward-looking leakage. |
+| **Gold** | `data/nusa_pangan.duckdb` & `data/gold/*.parquet` | Feature engineering spasio-temporal, spatial lag $W \cdot X$, volatilitas 7 & 14 hari. | Vectorized SIMD in-memory query (< 2 GB RAM). |
 
-## 🗂️ Struktur Direktori Proyek
+### Skema Database Relasional Spasio-Temporal (DuckDB Lakehouse)
 
-```
-nusa-pangan-intelligence/
-├── backend/
-│   ├── api/
-│   │   ├── router.py               # REST API Router v1 (4 Endpoints)
-│   │   └── schemas.py              # Kontrak Data Pydantic v2
-│   ├── data_engine/
-│   │   ├── indonesia_38_provinces.py # Master 38 Provinsi, 8 Komoditas, & Graf Koridor
-│   │   └── medallion_pipeline.py   # Pipeline Medallion Bronze -> Silver -> Gold
-│   ├── ml_engine/
-│   │   ├── spatio_temporal_forecaster.py # Hybrid LightGBM Quantile + ST-GCN Residual
-│   │   ├── apt_anomaly_detector.py # Detektor Asimetri Transmisi Harga (ECM + IForest)
-│   │   ├── shap_indonesia_explainer.py # TreeSHAP XAI Bahasa Indonesia (Rp/Kg)
-│   │   └── prescriptive_lp_solver.py # Solver Riset Operasi Preskriptif HiGHS LP
-│   ├── utils/
-│   │   └── indonesian_formatter.py # Pemformat Resmi Rupiah, Tonase, & Istilah Kebijakan
-│   ├── tests/                      # 25 Unit & Integration Tests (100% Green)
-│   │   ├── test_indonesian_formatter.py
-│   │   ├── test_38_provinces.py
-│   │   ├── test_medallion_pipeline.py
-│   │   ├── test_forecaster.py
-│   │   ├── test_apt_and_shap.py
-│   │   ├── test_lp_solver.py
-│   │   └── test_api.py
-│   ├── main.py                     # Entrypoint FastAPI dengan Startup Warmup
-│   └── requirements.txt            # Dependensi Python
-├── frontend/
-│   ├── public/
-│   │   └── data/
-│   │       └── indonesia_38_provinces.geojson # Poligon Wilayah 38 Provinsi Offline
-│   ├── src/
-│   │   ├── app/
-│   │   │   ├── globals.css         # Token Desain Obsidian Slate & Font Monospace
-│   │   │   ├── layout.tsx          # Root Layout & Metadata
-│   │   │   └── page.tsx            # Dashboard Utama Tactical Command Center
-│   │   ├── components/
-│   │   │   ├── charts/
-│   │   │   │   ├── QuantileFanChart.tsx   # Fan Chart Probabilistik (P10, P50, P90)
-│   │   │   │   └── ShapWaterfallChart.tsx # Diagram Batang Kontribusi Kausal SHAP (Rp/Kg)
-│   │   │   ├── hud/
-│   │   │   │   ├── LeftMacroPanel.tsx     # Panel Makro Nasional & Selektor Komoditas
-│   │   │   │   ├── ProvinceTable.tsx      # Tabel Ranking 38 Provinsi dengan Pencarian
-│   │   │   │   └── RightPolicyPanel.tsx   # Profil Wilayah & Simulator Preskriptif
-│   │   │   └── map/
-│   │   │       └── TacticalMap.tsx        # Deck.gl 3D ArcLayer & MapLibre GL Canvas
-│   │   └── lib/
-│   │       └── api.ts              # API Client & TypeScript Interfaces
-│   ├── package.json
-│   ├── tailwind.config.ts
-│   └── tsconfig.json
-├── data/                           # Analytical DuckDB & Parquet Data Store
-│   └── nusa_pangan.duckdb
-├── models/                         # Serialized Model Artifacts
-│   └── forecaster_cabai_merah_h7.pkl
-├── tasks/
-│   ├── plan.md                     # Rencana Induk Pengembangan
-│   └── todo.md                     # Checklist Pelaksanaan Tugas
-├── run_system.bat                  # Peluncur Satu-Klik Sistem (Windows)
-├── run_system.sh                   # Peluncur Satu-Klik Sistem (Linux/macOS)
-└── README.md                       # Dokumentasi Ilmiah & Petunjuk Penggunaan
+Sistem menggunakan skema bintang (*Star Schema*) yang dioptimalkan untuk kueri spasial analitik berkecepatan tinggi:
+
+```mermaid
+erDiagram
+    DIM_PROVINCES ||--o{ FCT_DAILY_MARKET : "memiliki data harian"
+    DIM_COMMODITIES ||--o{ FCT_DAILY_MARKET : "dianalisis pada"
+    DIM_PROVINCES ||--o{ DIM_TRADE_CORRIDORS : "sebagai asal/tujuan"
+    DIM_TRADE_CORRIDORS ||--o{ FCT_APT_ANOMALIES : "terdeteksi asimetri"
+    DIM_TRADE_CORRIDORS ||--o{ FCT_PRESCRIPTIVE_DISPATCH : "dialokasikan subsidi"
+
+    DIM_PROVINCES {
+        string region_id PK "Kode BPS 2 Digit (11-96)"
+        string region_name "Nama Resmi Provinsi"
+        string island_group "Gugus Kepulauan"
+        float centroid_lat "Lintang Geografis"
+        float centroid_lon "Bujur Geografis"
+        string h3_center_index "Indeks H3 Hexagonal Res-7"
+        int population "Jumlah Penduduk Sensus BPS"
+        int agri_land_area_ha "Luas Baku Lahan Sawah ATR/BPN"
+        string typology "SURPLUS_PRODUCER | TRANSIT_HUB | CONSUMPTION_DEFICIT"
+    }
+
+    DIM_COMMODITIES {
+        string commodity_id PK "Identitas Komoditas"
+        string commodity_name "Nama Komoditas Pangan Pokok"
+        string unit "Satuan Standar (Kg)"
+        float het_hap_reference "Harga Acuan Penjualan (HAP/HET Perbadan)"
+        float perishability_factor "Faktor Kerusakan Susut Pascapanen"
+        float inflation_weight "Bobot Inflasi IHK BPS"
+    }
+
+    DIM_TRADE_CORRIDORS {
+        string corridor_id PK "ID Koridor (misal CR-35-31)"
+        string origin_region_id FK "Kode Provinsi Asal"
+        string dest_region_id FK "Kode Provinsi Tujuan"
+        string transport_mode "HIGHWAY | TOL_LAUT | ASDP_FERRY | MULTIMODAL"
+        float distance_km "Jarak Efektif Angkut Logistik"
+        float mean_transit_hours "Waktu Tempuh Rata-rata"
+        float base_cost_rp_per_ton_km "Biaya Pokok Angkut Dasar"
+        float max_capacity_ton_per_day "Kapasitas Angkut Maksimal Harian"
+    }
+
+    FCT_DAILY_MARKET {
+        date date PK "Tanggal Pencatatan Harian"
+        string region_id PK,FK "Kode Provinsi BPS"
+        string commodity_id PK,FK "Kode Komoditas"
+        float price_producer_farmgate "Harga Produsen / Tingkat Petani (Rp/Kg)"
+        float price_consumer_retail "Harga Konsumen Eceran (Rp/Kg)"
+        float price_margin "Margin Tataniaga (Konsumen - Produsen)"
+        float stock_balance_ton "Neraca Kumulatif Stok Pangan (Ton)"
+        float rainfall_mm "Curah Hujan Stasiun BMKG (mm/hari)"
+        float ndvi_zonal_mean "Indeks Kesehatan Vegetasi Sentinel-2"
+        string risk_status "CRITICAL_DEFICIT | WATCH | SURPLUS_STABLE"
+    }
 ```
 
+### Protokol Penyerapan Realtime (Bapanas Scraper + Resilient Digital Twin)
+Modul `live_harvester.py` dirancang dengan arsitektur *Resilient Cache-Aside with Graceful Failover*:
+1. Menghubungi endpoint resmi Panel Harga Bapanas (`https://panelharga.badanpangan.go.id`).
+2. Jika server pemerintah mengalami kendala jaringan atau Cloudflare WAF timeout (> 4 detik), sistem secara otomatis beralih ke **Digital Twin Snapshot Terkalibrasi** berbasis model dinamika pasar AR(1) empiris. Sistem tidak akan pernah *crash* saat presentasi di depan dewan juri.
+3. Seluruh transparansi sumber data dapat diaudit dewan juri secara interaktif melalui tombol **`LIVE BAPANAS`** yang membuka **Modal Audit Silsilah Data (Data Lineage)**.
+
 ---
 
-## 🚀 Panduan Instalasi & Eksekusi Cepat
+## 💻 6. Fitur Unggulan Tactical Command Center (Craftsman UI)
 
-### Prasyarat
-- **Python 3.10+** (disarankan Python 3.12/3.13)
-- **Node.js 18+** (disarankan Node.js 20/22)
+1. **Unified Adaptive Tactical Ribbon (Bebas Tabrakan & Responsif Zoom 80%–125%)**:
+   - Menghilangkan tabrakan status bar pada monitor laptop beresolusi standar ($1366 \times 768$ atau $1536 \times 864$ skala Windows 125%).
+   - Kontrol filter busur tersusun elegan: `Semua Koridor Anomali (29)`, `Prioritas Kritis (Top 8)`, dan `Rute Solusi FDP (X)`.
+2. **Zen Mode Drawers (Collapse / Expand)**:
+   - Panel samping kiri dan kanan dapat diciutkan dengan tombol `ChevronLeft` / `ChevronRight` agar peta kepulauan Nusantara dapat dinikmati dalam mode layar penuh (*Zen Mode*).
+3. **Dual-Persona Switcher (Mode Eksekutif vs Mode Analis)**:
+   - **Mode Eksekutif / Awam**: Dilengkapi kartu kesimpulan naratif cerdas (*AI Executive Briefing*) dan tooltip ramah pemula yang menerjemahkan metrik statistik menjadi bahasa kebijakan.
+   - **Mode Analis Riset**: Menyajikan angka-angka statistik lengkap (*TreeSHAP, ST-GCN, WMAPE, dan Z-score*).
+4. **Preset Skenario Krisis 1-Klik untuk Demonstrasi Lomba**:
+   - Skenario 1: *"Krisis Nataru (Papua -30%)"*
+   - Skenario 2: *"Banjir Pantura (Sentra -40%)"*
+   - Skenario 3: *"Tol Laut Penuh (Subsidi 75%)"*
+   Masing-masing langsung mengonfigurasi slider dan mengeksekusi solver secara otomatis dalam satu klik.
+5. **Harmonisasi Tipologi & Status Wilayah**:
+   - Jambi dan seluruh provinsi berneraca stok defisit terverifikasi akurat berlabel **`Konsumen Defisit`** merah koral.
+   - Header kolom tabel provinsi tersinkronisasi dinamis sesuai horison yang dipilih (`H+1 P50`, `H+3 P50`, `H+7 P50`, `H+14 P50`).
+
+---
+
+## 🛠️ 7. Tech Stack & Justifikasi Keputusan Rekayasa
+
+| Domain | Teknologi | Versi | Justifikasi Rekayasa Profesional |
+| :--- | :--- | :--- | :--- |
+| **Backend Framework** | **FastAPI** | `0.115.x` | Asynchronous I/O berkinerja tinggi, validasi skema runtime Pydantic v2 yang ketat, dan dokumentasi OpenAPI otomatis. |
+| **Data Engine** | **Polars + DuckDB** | `1.22.x / 1.1.x` | Pemrosesan *vectorized multi-threaded columnar SIMD*, in-process zero-network overhead, konsumsi memori < 2 GB RAM. |
+| **Machine Learning** | **LightGBM + ST-GCN** | `4.6.x` | Model prediksi kuantil (P10/P50/P90) non-parametrik yang tangguh terhadap outlier, dipadu graf transmisi spasial. |
+| **Explainable AI** | **TreeSHAP** | `0.46.x` | Atribusi kausal invarian terhadap urutan fitur, diterjemahkan ke nominal Rupiah riil per kilogram. |
+| **Operations Research** | **SciPy HiGHS** | `1.15.x` | Solver Linear Programming kelas dunia berkinerja setara Gurobi namun 100% Free & Open-Source. Waktu solusi < 15 ms. |
+| **Frontend Framework** | **Next.js 14** | `14.2.x` | App Router modern, server-side rendering, layout streamable, dan zero runtime bundle overhead. |
+| **Styling & Theme** | **Tailwind CSS** | `3.4.x` | Desain token *Obsidian Slate* (`#090D16`), bebas AI-slop, WCAG 2.1 AA compliant. |
+| **Geospatial & WebGIS** | **MapLibre GL + Deck.gl** | `4.7.x / 9.1.x` | Render graf busur 3D terakselerasi GPU WebGL tanpa biaya token map provider komersial. |
+
+---
+
+## 🏆 8. Matriks Pengujian & Kepatuhan Kompetisi Nasional
+
+Seluruh fungsionalitas sistem telah divalidasi melalui suite pengujian otomatis:
+
+```bash
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.1.1 -- plugins: anyio, asyncio
+collected 26 items
+
+backend/tests/test_38_provinces.py::test_provinces_count_and_completeness PASSED [  3%]
+backend/tests/test_38_provinces.py::test_commodities_count_and_properties PASSED [  7%]
+backend/tests/test_38_provinces.py::test_trade_corridors_connectivity PASSED [ 11%]
+backend/tests/test_38_provinces.py::test_helper_queries PASSED           [ 15%]
+backend/tests/test_api.py::test_get_metadata_endpoint PASSED             [ 19%]
+backend/tests/test_api.py::test_get_spatio_temporal_state_endpoint PASSED [ 23%]
+backend/tests/test_api.py::test_get_region_explainability_endpoint PASSED [ 26%]
+backend/tests/test_api.py::test_solve_prescriptive_market_operation_endpoint PASSED [ 30%]
+backend/tests/test_api.py::test_realtime_sync_endpoint PASSED            [ 34%]
+backend/tests/test_apt_and_shap.py::test_apt_anomaly_detection PASSED    [ 38%]
+backend/tests/test_apt_and_shap.py::test_shap_indonesia_explainer PASSED [ 42%]
+backend/tests/test_forecaster.py::test_expanding_window_split_with_purge PASSED [ 46%]
+backend/tests/test_forecaster.py::test_metrics_calculation PASSED        [ 50%]
+backend/tests/test_forecaster.py::test_hybrid_forecaster_training_and_monotonicity PASSED [ 53%]
+backend/tests/test_indonesian_formatter.py::test_format_rupiah PASSED    [ 57%]
+backend/tests/test_indonesian_formatter.py::test_format_tonnage PASSED   [ 61%]
+backend/tests/test_indonesian_formatter.py::test_format_percent PASSED   [ 65%]
+backend/tests/test_indonesian_formatter.py::test_format_tanggal_indonesia PASSED [ 69%]
+backend/tests/test_indonesian_formatter.py::test_translate_feature_name PASSED [ 73%]
+backend/tests/test_indonesian_formatter.py::test_translate_risk_status PASSED [ 76%]
+backend/tests/test_lp_solver.py::test_lp_solver_default_scenario PASSED  [ 80%]
+backend/tests/test_lp_solver.py::test_lp_solver_corridor_disruption PASSED [ 84%]
+backend/tests/test_lp_solver.py::test_lp_solver_supply_shock PASSED      [ 88%]
+backend/tests/test_medallion_pipeline.py::test_synthetic_data_generation PASSED [ 92%]
+backend/tests/test_medallion_pipeline.py::test_medallion_layers_execution PASSED [ 96%]
+backend/tests/test_medallion_pipeline.py::test_anti_data_leakage_integrity PASSED [100%]
+
+======================= 26 passed, 2 warnings in 11.65s =======================
+```
+
+---
+
+## 🚀 9. Panduan Instalasi & Eksekusi Cepat
+
+### Prasyarat Sistem
+- **Python 3.10+** (disarankan Python 3.12 atau 3.13)
+- **Node.js 18+** (disarankan Node.js 20 LTS)
 - Git
 
-### Langkah 1: Kloning & Persiapan Backend
+### Langkah 1: Kloning & Persiapan Lingkungan
 ```bash
 # 1. Kloning repositori
 git clone https://github.com/your-username/nusa-pangan-intelligence.git
 cd nusa-pangan-intelligence
 
-# 2. Instal dependensi backend Python
+# 2. Instalasi dependensi backend
 pip install -r backend/requirements.txt
-```
 
-### Langkah 2: Inisialisasi Database DuckDB & Model Training (Opsional jika ingin rebuild)
-```bash
-# Set PYTHONPATH
-export PYTHONPATH="."   # Untuk Linux/macOS
-$env:PYTHONPATH="."     # Untuk Windows PowerShell
-
-# Jalankan pipeline Medallion (membuat data/nusa_pangan.duckdb dengan 110.960 baris)
-python backend/data_engine/medallion_pipeline.py
-
-# Latih model hibrida dan evaluasi WMAPE
-python backend/ml_engine/spatio_temporal_forecaster.py
-```
-
-### Langkah 3: Verifikasi Pengujian (Pytest 25/25 Green)
-```bash
-pytest backend/tests/ -v
-```
-
-### Langkah 4: Persiapan Frontend Next.js
-```bash
+# 3. Instalasi dependensi frontend
 cd frontend
 npm install
-npm run build
 cd ..
 ```
 
-### Langkah 5: Menjalankan Sistem
+### Langkah 2: Menjalankan Sistem
 
-#### Cara Cepat (Satu Klik):
-- **Windows**: Cukup klik dua kali berkas `run_system.bat`.
-- **Linux/macOS**: Jalankan `./run_system.sh`.
+#### Opsi A: Satu Klik (Rekomendasi untuk Windows)
+Cukup klik dua kali berkas **`run_system.bat`** (atau jalankan `run_system.ps1` via PowerShell). Skrip ini otomatis:
+1. Memeriksa ketersediaan Python dan Node.js.
+2. Menjalankan backend FastAPI di `http://127.0.0.1:8000`.
+3. Menjalankan frontend Next.js di `http://localhost:3000`.
+4. Membuka dashboard komando di browser default Anda secara otomatis.
 
-#### Cara Manual:
+#### Opsi B: Satu Klik (Linux / macOS)
+```bash
+chmod +x run_system.sh
+./run_system.sh
+```
+
+#### Opsi C: Manual Melalui Dua Terminal
 1. **Terminal 1 (Backend FastAPI)**:
    ```bash
    python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
    ```
-   *Swagger Dokumentasi Interaktif*: [http://localhost:8000/docs](http://localhost:8000/docs)
+   *Dokumentasi Swagger API*: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 2. **Terminal 2 (Frontend Next.js)**:
    ```bash
    cd frontend
    npm run dev
    ```
-   *Tactical Command Center*: [http://localhost:3000](http://localhost:3000)
+   *Dashboard Tactical WebGIS*: [http://localhost:3000](http://localhost:3000)
 
 ---
 
-## 📖 Kamus Indikator & Rujukan Kebijakan Resmi
+## 📖 10. Rujukan Regulasi & Nomenklatur Pemerintah
 
-Sistem mengadopsi 100% nomenklatur resmi institusi pemerintah Republik Indonesia:
-1. **HAP / HET**: *Harga Acuan Penjualan* di tingkat konsumen dan *Harga Eceran Tertinggi* mengacu pada **Peraturan Badan Pangan Nasional (Perbadan) No. 11 Tahun 2022**.
-2. **Kategori Kerawanan Wilayah**:
-   - `SURPLUS_STABLE` (*Surplus Stabil*): Stok mencukupi, harga berada di bawah atau setara HAP.
-   - `NORMAL` (*Stabil Normal*): Keseimbangan pasokan-permintaan dalam rentang toleransi dinamis.
-   - `WATCH` (*Waspada Tekanan*): Harga mendekati batas atas HAP atau terjadi penurunan curah hujan/NDVI.
-   - `CRITICAL_DEFICIT` (*Defisit Kritis*): Harga melampaui toleransi HAP, cadangan pangan lokal menipis, prioritas utama operasi pasar.
-   - `ASYMMETRIC_ANOMALY` (*Anomali Asimetri Pasar*): Margin pedagang perantara melebihi batas wajar secara signifikan ($Z > 2.0$), mengindikasikan distorsi pasar oligopolistik.
-3. **Cakupan 38 Provinsi**: Mematuhi **UU No. 14, 15, 16, dan 29 Tahun 2022** tentang Pembentukan Provinsi Papua Selatan, Papua Tengah, Papua Pegunungan, dan Papua Barat Daya.
-4. **SOA (*Subsidi Ongkos Angkut*)**: Skema fasilitasi distribusi pangan antardaerah resmi Bapanas untuk menanggung biaya logistik tol laut dan darat.
+Sistem mematuhi 100% nomenklatur regulasi Republik Indonesia:
+1. **Peraturan Badan Pangan Nasional (Perbadan) No. 11 Tahun 2022**: Standar Harga Acuan Penjualan (HAP) di tingkat produsen dan konsumen.
+2. **UU No. 14, 15, 16, dan 29 Tahun 2022**: Pembentukan 4 Daerah Otonom Baru (DOB) Papua: Papua Selatan (93), Papua Tengah (94), Papua Pegunungan (95), dan Papua Barat Daya (96).
+3. **Keputusan Kepala Bapanas tentang Fasilitasi Distribusi Pangan (FDP)**: Mekanisme Subsidi Ongkos Angkut (SOA) komoditas pangan antardaerah.
+4. **Standar Metodologi Satria Data & GEMASTIK**: Evaluasi *Purged Expanding Window Cross-Validation* anti-data leakage, RFC 7807 problem details envelope, dan WCAG 2.1 AA compliance.
 
 ---
 
-## 🏆 Kepatuhan Standar Kompetisi
-
-- **Divisi Penambangan Data (GEMASTIK)**:
-  - Kebaruan formulasi matematis hibrida kuantil + graf spasio-temporal.
-  - Formulasi *Operations Research* preskriptif untuk alokasi logistik multi-wilayah.
-  - Transparansi dan *explainability* kausal (XAI) berorientasi kebijakan publik.
-- **Big Data Challenge (Satria Data)**:
-  - Arsitektur Medallion (*Bronze-Silver-Gold*) berbasis Polars & DuckDB dengan efisiensi tinggi pada memori lokal (< 2 GB RAM).
-  - Metodologi evaluasi anti-kebocoran data (*Purged Expanding Window Cross-Validation*).
-  - Integrasi data multi-modal lintas domain (harga pasar, satelit penginderaan jauh, telemetri meteorologi, dan graf transportasi).
-
----
-
-## 📄 Lisensi & Tim Pengembang
-Dikembangkan untuk partisipasi kejuaraan sains data dan komputasi nasional (GEMASTIK & Satria Data 2026).
-Hak Cipta © 2026 **Tim NUSA-PANGAN Intelligence**. Dirilis di bawah lisensi [MIT](LICENSE).
-
+## 👥 Hak Cipta & Lisensi
+Dikembangkan untuk partisipasi kejuaraan sains data dan komputasi nasional (**GEMASTIK & Satria Data 2026**).  
+Hak Cipta © 2026 **Tim Pengembang NUSA-PANGAN Intelligence**. Dirilis di bawah lisensi resmi [MIT License](LICENSE).
