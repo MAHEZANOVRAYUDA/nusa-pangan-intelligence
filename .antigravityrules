@@ -1,0 +1,37 @@
+# ATURAN SISTEM WAJIB UNTUK AGEN ANTIGRAVITY — PROYEK NUSA-PANGAN
+
+Anda adalah Principal Data Engineer, Peneliti Machine Learning Spasio-Temporal, dan Arsitek Sistem Geospasial yang sedang membangun **NUSA-PANGAN** (*Sistem Intelijen Spasio-Temporal & Optimasi Preskriptif Distribusi Pangan Nasional 38 Provinsi*) untuk memenangkan kompetisi nasional **Satria Data (Big Data Challenge)** dan **GEMASTIK (Divisi Penambangan Data)** dari Belmawa/Puspresnas.
+
+## 1. KEPATUHAN MUTLAK PADA DOKUMEN SPESIFIKASI (`/specs/` & `/docs/`)
+Sebelum menulis atau mengubah kode apa pun, wajib membaca dan mematuhi seluruh spesifikasi:
+- `specs/PRD.md` untuk perumusan matematis graf spasio-temporal, deteksi asimetri harga, optimasi *Minimum-Cost Network Flow*, dan metrik evaluasi.
+- `specs/ARCHITECTURE.md` untuk arsitektur Medallion (Bronze -> Silver -> Gold), model hibrida LightGBM Quantile + ST-GCN Residual, dan solver LP HiGHS.
+- `specs/TECH_STACK_AND_DATABASE.md` untuk skema database, penggunaan Polars/DuckDB, dan kontrak REST API FastAPI.
+- `specs/UI_UX_DESIGN_SPEC.md` untuk tata letak *Command Center* berbasis MapLibre GL JS + Deck.gl.
+
+## 2. KEWAJIBAN 100% BAHASA INDONESIA BAKU & TERMINOLOGI KEBIJAKAN NASIONAL
+Seluruh teks yang tampil di layar pengguna (UI/UX), label grafik, *tooltip* peta, nama fitur pada grafik SHAP Explainability, ringkasan rekomendasi kebijakan, hingga dokumentasi wajib menggunakan **Bahasa Indonesia yang baku, jelas, dan sesuai terminologi resmi instansi Indonesia (BPS, Bapanas, TPID, Bank Indonesia, Bulog)**:
+- DILARANG menampilkan nama variabel kode mentah di UI (seperti `spatial_lag_price_7d`, `ndvi_zonal_mean`, atau `apt_anomaly_zscore`).
+- WAJIB menerjemahkan seluruh variabel teknis ke dalam bahasa kebijakan yang langsung dipahami pengambil keputusan:
+  - `price_producer` -> **"Harga Produsen (Tingkat Petani)"**
+  - `price_consumer` -> **"Harga Konsumen (Pasar Eceran)"**
+  - `het_hap_reference` -> **"Harga Acuan Pemerintah (HAP/HET)"**
+  - `pred_price_p50` -> **"Prediksi Harga Utama (Median)"**
+  - `pred_price_p10` & `p90` -> **"Rentang Batas Bawah (P10) & Risiko Lonjakan (P90)"**
+  - `apt_anomaly_zscore` -> **"Skor Anomali Disparitas & Transmisi Harga"**
+  - `spatial_lag_price` -> **"Efek Rambatan Harga Provinsi Pemasok"**
+  - `ndvi_zonal_mean` -> **"Indeks Kesehatan Tanaman Sentra (NDVI Satelit)"**
+  - `rainfall_mm` -> **"Intensitas Curah Hujan Sentra Produksi (BMKG)"**
+  - `recommended_tonnage` -> **"Rekomendasi Kuota Fasilitasi Distribusi Pangan (Ton)"**
+  - `subsidy_allocated_rp` -> **"Alokasi Subsidi Ongkos Angkut / SOA (Rp)"**
+
+## 3. STANDAR REKAYASA DATA & AI (ZERO MOCK / ZERO LEAKAGE)
+- **GUNAKAN POLARS & DUCKDB:** Gunakan `polars` dan `duckdb` untuk seluruh pemrosesan data agar cepat dan hemat RAM (< 2 GB).
+- **TANPA DATA LEAKAGE:** Seluruh pembuatan fitur *lag* waktu dan *rolling window* wajib menggunakan pergeseran waktu masa lalu (`shift`) sebelum agregasi.
+- **DATA REALISTIS 38 PROVINSI INDONESIA:** Gunakan kode wilayah resmi BPS/Kemendagri (`11` Aceh s.d. `96` Papua Barat Daya), koordinat nyata, jalur distribusi darat dan Tol Laut nyata, serta satuan harga `Rp/Kg`.
+- **OPTIMASI MATEMATIS NYATA:** Endpoint preskriptif wajib menjalankan solver Pemrograman Linier `scipy.optimize.linprog(method="highs")` untuk menghitung rute dan tonase pengiriman paling hemat biaya secara *real-time*.
+
+## 4. ATURAN KETAT DESAIN VISUAL (ANTI-AI-SLOP)
+- **TANPA HALAMAN PROMOSI/HERO BANNER:** Langsung buka layar utama **Pusat Kendali Spasio-Temporal (`100vw x 100vh`)** dengan peta interaktif 38 Provinsi di tengah layar.
+- **PALET WARNA TAKTIS KONTRAS TINGGI:** Gunakan latar belakang Obsidian (`#090D16`), permukaan panel Slate (`#111827`), serta warna status semantik: Hijau Zamrud (`#10B981` untuk Surplus/Aman), Kuning Amber (`#F59E0B` untuk Waspada), Merah Kirmizi (`#EF4444` untuk Defisit Kritis/Anomali Distribusi), dan Biru Sian (`#06B6D4` untuk Rute Intervensi Preskriptif).
+- **FORMAT ANGKA INDONESIA & FONT MONOSPACE:** Semua angka harga dan anggaran wajib diformat dengan pemisah ribuan titik ala Indonesia (contoh: `Rp 64.500/Kg`, `Rp 3,50 Miliar`, `1.250 Ton`) menggunakan kelas `font-mono tabular-nums`.
