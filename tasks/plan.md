@@ -42,7 +42,7 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
   - Buat `backend/ml_engine/spatio_temporal_forecaster.py` (fitur lag autoregresif, spatial lag $W \cdot X$, quantile loss P10/P50/P90, dan ST-GCN residual propagation).
   - Skema evaluasi Expanding Window (WMAPE < 4.5%, RMSE, Pinball Loss).
   - Buat unit test `backend/tests/test_forecaster.py`.
-- [ ] **Task 5: APT Anomaly Detector & Indonesian SHAP Explainability Engine**
+- [x] **Task 5: APT Anomaly Detector & Indonesian SHAP Explainability Engine**
   - Buat `backend/ml_engine/apt_anomaly_detector.py` (Error Correction Model + Isolation Forest).
   - Buat `backend/ml_engine/shap_indonesia_explainer.py` (TreeSHAP dengan output atribusi Rp/Kg dalam narasi Bahasa Indonesia).
   - Buat unit test `backend/tests/test_apt_and_shap.py`.

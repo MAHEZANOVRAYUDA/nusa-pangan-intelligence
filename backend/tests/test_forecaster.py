@@ -92,3 +92,4 @@ def test_hybrid_forecaster_training_and_monotonicity(sample_feature_df):
     # P10 harus <= P50 dan P50 harus <= P90 (dengan toleransi numerik sangat kecil)
     assert (p10 <= p50 + 1.0).all(), "Monotonicity violated: P10 > P50"
     assert (p50 <= p90 + 1.0).all(), "Monotonicity violated: P50 > P90"
+
