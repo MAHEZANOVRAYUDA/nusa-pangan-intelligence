@@ -53,6 +53,21 @@ def generate_synthetic_multimodal_data(
     # Gunakan seed tetap agar simulasi deterministik dan dapat direproduksi
     rng = random.Random(42)
 
+    # Inisialisasi harga awal untuk proses autoregresif persisten (AR-1)
+    state_prices: Dict[Tuple[str, str], Dict[str, float]] = {}
+    for prov in PROVINCES_38:
+        pid = prov["region_id"]
+        typology = prov["typology"]
+        props = typology_mult[typology]
+        island = prov["island_group"]
+        logistics_friction = 1.12 if island in ["Maluku-Papua", "Kalimantan"] else 1.0
+        for comm in COMMODITIES_8:
+            cid = comm["commodity_id"]
+            hap = comm["het_hap_reference"]
+            init_cons = hap * props["cons_ratio"] * logistics_friction
+            init_prod = hap * props["prod_ratio"]
+            state_prices[(pid, cid)] = {"cons": init_cons, "prod": init_prod}
+
     # Pra-hitung tanggal
     date_list = [start_dt + timedelta(days=i) for i in range(days)]
 
@@ -67,7 +82,7 @@ def generate_synthetic_multimodal_data(
 
         # Momen Hari Besar Keagamaan Nasional (Ramadhan & Idulfitri ~Maret-April, Nataru ~Desember)
         is_hbkn_surge = (month in [3, 4]) or (month == 12 and dt.day >= 15) or (month == 1 and dt.day <= 5)
-        demand_surge_factor = 1.25 if is_hbkn_surge else 1.0
+        demand_surge_factor = 1.22 if is_hbkn_surge else 1.0
 
         for prov in PROVINCES_38:
             pid = prov["region_id"]
@@ -87,7 +102,6 @@ def generate_synthetic_multimodal_data(
             # Curah hujan harian (mm) & anomali ekstrem
             rain_jitter = rng.gauss(0, 8.0)
             rainfall = max(0.0, base_rain + rain_jitter)
-            # 2% kemungkinan cuaca ekstrem badai / banjir hulu
             if rng.random() < 0.02 and is_rainy_season:
                 rainfall += rng.uniform(45.0, 95.0)
 
@@ -100,40 +114,47 @@ def generate_synthetic_multimodal_data(
             for comm in COMMODITIES_8:
                 cid = comm["commodity_id"]
                 hap = comm["het_hap_reference"]
-                perishability = comm["perishability_factor"]
 
-                # Volatilitas komoditas (cabai & bawang lebih volatil daripada beras & minyak)
-                volatility_sigma = 0.12 if "cabai" in cid or "bawang" in cid else 0.04
+                # Volatilitas komoditas (cabai/bawang lebih sensitif)
+                shock_scale = 0.022 if "cabai" in cid or "bawang" in cid else 0.012
 
                 # Pengaruh cuaca ekstrem terhadap pasokan hulu hortikultura
                 weather_shock = 1.0
                 if rainfall > 50.0 and ("cabai" in cid or "bawang" in cid):
-                    weather_shock = 1.15  # Gagal petik / busuk panen menaikkan harga
+                    weather_shock = 1.12
 
                 # Panen lokal menurunkan harga jika NDVI tinggi di sentra surplus
-                harvest_discount = 0.92 if (typology == "SURPLUS_PRODUCER" and ndvi > 0.60) else 1.0
+                harvest_discount = 0.94 if (typology == "SURPLUS_PRODUCER" and ndvi > 0.60) else 1.0
 
                 # Jarak pulau (impedansi logistik luar Jawa)
                 logistics_friction = 1.12 if island in ["Maluku-Papua", "Kalimantan"] else 1.0
 
-                # Variasi acak bergulir
-                price_noise = rng.gauss(0, volatility_sigma)
+                # Harga ekuilibrium fundamental target hari ini
+                target_cons_price = hap * props["cons_ratio"] * demand_surge_factor * weather_shock * harvest_discount * logistics_friction
+                target_prod_price = hap * props["prod_ratio"] * weather_shock * harvest_discount
 
-                # Harga produsen & konsumen dasar
-                base_cons_price = hap * props["cons_ratio"] * demand_surge_factor * weather_shock * harvest_discount * logistics_friction
-                price_consumer = base_cons_price * (1.0 + price_noise)
+                # Dinamika harga nyata: Autoregressive AR(1) Mean-Reverting ke fundamental
+                # Harga hari ini memiliki inersia tinggi dari hari kemarin (rho = 0.93) + inovasi harian
+                prev_cons = state_prices[(pid, cid)]["cons"]
+                prev_prod = state_prices[(pid, cid)]["prod"]
 
-                base_prod_price = hap * props["prod_ratio"] * weather_shock * harvest_discount
-                price_producer = base_prod_price * (1.0 + (price_noise * 0.75))
+                daily_shock_cons = rng.gauss(0, shock_scale)
+                daily_shock_prod = rng.gauss(0, shock_scale * 0.8)
+
+                price_consumer = (0.93 * prev_cons) + (0.07 * target_cons_price) + (target_cons_price * daily_shock_cons)
+                price_producer = (0.93 * prev_prod) + (0.07 * target_prod_price) + (target_prod_price * daily_shock_prod)
 
                 # Simulasi Anomali Asimetri Transmisi Harga (APT):
-                # Pada koridor tertentu (misal pasokan ke Kepri / Kaltim), harga produsen turun tapi harga konsumen tidak turun
-                if rng.random() < 0.03 and typology == "CONSUMPTION_DEFICIT":
-                    price_consumer *= rng.uniform(1.15, 1.30)
+                if rng.random() < 0.025 and typology == "CONSUMPTION_DEFICIT":
+                    price_consumer *= rng.uniform(1.08, 1.18)
 
-                # Pastikan harga konsumen selalu lebih tinggi dari harga produsen
-                if price_consumer <= price_producer:
+                # Konsumen selalu di atas produsen
+                if price_consumer <= price_producer * 1.10:
                     price_consumer = price_producer * 1.15
+
+                # Simpan state harga untuk hari berikutnya
+                state_prices[(pid, cid)]["cons"] = price_consumer
+                state_prices[(pid, cid)]["prod"] = price_producer
 
                 # Estimasi neraca surplus/defisit (Ton)
                 stock_ton = props["stock_base"] * demand_surge_factor * harvest_discount + rng.gauss(0, 100)
@@ -446,3 +467,4 @@ def ingest_external_csv(csv_path: str, layer: str = "bronze") -> int:
     out_path = f"data/bronze/external_{p.stem}.parquet"
     df_csv.write_parquet(out_path, compression="zstd")
     return df_csv.height
+

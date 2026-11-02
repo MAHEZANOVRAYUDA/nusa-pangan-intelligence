@@ -48,21 +48,21 @@
     "semantic_hash": "48ff1eac0f107ff1b29e56053b3f9df1"
   },
   "backend/data_engine/__init__.py": {
-    "mtime": 1793607687.7379098,
-    "seen": 1793607791.0707169,
-    "ast_hash": "e1ff8295fb2087b967a8cdccb3569ffd",
+    "mtime": 1793607810.6959748,
+    "seen": 1793608021.4191763,
+    "ast_hash": "445c1fd6100b6482d8924d73d3a6182d",
     "semantic_hash": ""
   },
   "backend/data_engine/indonesia_38_provinces.py": {
-    "mtime": 1793607758.104412,
-    "seen": 1793607791.0707195,
-    "ast_hash": "00ed16975784e0c052104fff68a0b14f",
+    "mtime": 1793607810.7894132,
+    "seen": 1793608021.4191792,
+    "ast_hash": "adb36b81033746df936978b6d75d86a0",
     "semantic_hash": ""
   },
   "backend/tests/test_38_provinces.py": {
-    "mtime": 1793607669.443786,
-    "seen": 1793607791.0707204,
-    "ast_hash": "33aaa2842d048f1d459d6f1465f296da",
+    "mtime": 1793607810.9241328,
+    "seen": 1793608021.4191828,
+    "ast_hash": "1c331083c98d017498471a07fa97b507",
     "semantic_hash": ""
   },
   "backend/requirements.txt": {
@@ -114,15 +114,27 @@
     "semantic_hash": ""
   },
   "tasks/plan.md": {
-    "mtime": 1793607785.0424078,
-    "seen": 1793607791.070741,
-    "ast_hash": "652a4242c57b505ac509b93e92a19d76",
+    "mtime": 1793608016.015581,
+    "seen": 1793608021.4192057,
+    "ast_hash": "873d49167cd247852688417fe56c6b2b",
     "semantic_hash": ""
   },
   "tasks/todo.md": {
-    "mtime": 1793607778.5809672,
-    "seen": 1793607791.0707421,
-    "ast_hash": "9845004839462cd40f48b17f45270f03",
+    "mtime": 1793608007.9503105,
+    "seen": 1793608021.4192064,
+    "ast_hash": "c41014a8879393d3a72e2af246a20efb",
+    "semantic_hash": ""
+  },
+  "backend/data_engine/medallion_pipeline.py": {
+    "mtime": 1793607973.3959773,
+    "seen": 1793608021.4191809,
+    "ast_hash": "aaa1500f8a49b936161f39892cfd9aca",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_medallion_pipeline.py": {
+    "mtime": 1793607909.4815538,
+    "seen": 1793608021.419186,
+    "ast_hash": "1fd85122def9b877b5958e0b5353ad1b",
     "semantic_hash": ""
   }
 }

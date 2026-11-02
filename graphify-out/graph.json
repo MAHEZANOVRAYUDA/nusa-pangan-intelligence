@@ -4,6 +4,32 @@
   "graph": {},
   "nodes": [
     {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "label": "HybridSpatioTemporalForecaster",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "hybridspatiotemporalforecaster",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L195"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "label": "SpatioTemporalGraphResidualLayer",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "code",
+      "norm_label": "spatiotemporalgraphresiduallayer",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L146"
+    },
+    {
       "id": "backend_tests_test_indonesian_formatter_test_format_percent",
       "label": "test_format_percent()",
       "_callable": true,
@@ -169,7 +195,7 @@
       "file_type": "code",
       "norm_label": "_compute_spatial_lag()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L206"
+      "source_location": "L227"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
@@ -193,7 +219,7 @@
       "file_type": "code",
       "norm_label": "ingest_external_csv()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L435"
+      "source_location": "L456"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_process_bronze_layer",
@@ -205,7 +231,7 @@
       "file_type": "code",
       "norm_label": "process_bronze_layer()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L158"
+      "source_location": "L179"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_process_gold_layer",
@@ -217,7 +243,7 @@
       "file_type": "code",
       "norm_label": "process_gold_layer()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L273"
+      "source_location": "L294"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_process_silver_layer",
@@ -229,7 +255,7 @@
       "file_type": "code",
       "norm_label": "process_silver_layer()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L178"
+      "source_location": "L199"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
@@ -241,7 +267,7 @@
       "file_type": "code",
       "norm_label": "run_medallion_pipeline()",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L393"
+      "source_location": "L414"
     },
     {
       "id": "backend_tests_test_medallion_pipeline_temp_output_dir",
@@ -290,6 +316,246 @@
       "norm_label": "test_synthetic_data_generation()",
       "source_file": "backend/tests/test_medallion_pipeline.py",
       "source_location": "L39"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "label": "calculate_pinball_loss()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "calculate_pinball_loss()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L134"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_calculate_rmse",
+      "label": "calculate_rmse()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "calculate_rmse()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L141"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "label": "calculate_wmape()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "calculate_wmape()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L117"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "label": "expanding_window_split_with_purge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "expanding_window_split_with_purge()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L92"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "label": "._ensure_features()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "._ensure_features()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L245"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "label": ".fit()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": ".fit()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L283"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_load",
+      "label": ".load()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": ".load()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L378"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_predict",
+      "label": ".predict()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": ".predict()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L333"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "label": "._prepare_xy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "._prepare_xy()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L262"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_save",
+      "label": ".save()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": ".save()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L371"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "label": "load_training_features()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "load_training_features()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L67"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "label": "train_and_evaluate_forecaster()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "train_and_evaluate_forecaster()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L384"
+    },
+    {
+      "id": "backend_tests_test_forecaster_sample_feature_df",
+      "label": "sample_feature_df()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "sample_feature_df()",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L23"
+    },
+    {
+      "id": "backend_tests_test_forecaster_test_expanding_window_split_with_purge",
+      "label": "test_expanding_window_split_with_purge()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "test_expanding_window_split_with_purge()",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L34"
+    },
+    {
+      "id": "backend_tests_test_forecaster_test_hybrid_forecaster_training_and_monotonicity",
+      "label": "test_hybrid_forecaster_training_and_monotonicity()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "test_hybrid_forecaster_training_and_monotonicity()",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L64"
+    },
+    {
+      "id": "backend_tests_test_forecaster_test_metrics_calculation",
+      "label": "test_metrics_calculation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "test_metrics_calculation()",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L51"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L201"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_build_normalized_adjacency",
+      "label": "._build_normalized_adjacency()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "code",
+      "norm_label": "._build_normalized_adjacency()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L159"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L153"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_propagate",
+      "label": ".propagate()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "code",
+      "norm_label": ".propagate()",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L179"
     },
     {
       "id": "backend_data_engine_indonesia_38_provinces_create_corridor",
@@ -707,6 +973,17 @@
       "source_location": ""
     },
     {
+      "id": "backend_data_engine_medallion_pipeline_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "test_medallion_pipeline.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "backend_tests_test_medallion_pipeline",
       "label": "test_medallion_pipeline.py",
       "_origin": "ast",
@@ -718,18 +995,7 @@
       "source_location": "L1"
     },
     {
-      "id": "dataframe",
-      "label": "DataFrame",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "test_medallion_pipeline.py",
-      "file_type": "code",
-      "norm_label": "dataframe",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "fixture",
+      "id": "backend_tests_test_medallion_pipeline_py_fixture",
       "label": "fixture",
       "_origin": "ast",
       "community": 15,
@@ -751,7 +1017,7 @@
       "source_location": "L1"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_161",
+      "id": "backend_data_engine_medallion_pipeline_rationale_182",
       "label": "Lapisan Bronze: Menyimpan data multi-modal mentah ke format Apache Parquet ZSTD\u2026",
       "_origin": "ast",
       "community": 15,
@@ -759,10 +1025,10 @@
       "file_type": "rationale",
       "norm_label": "lapisan bronze: menyimpan data multi-modal mentah ke format apache parquet zstd...",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L161"
+      "source_location": "L182"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_182",
+      "id": "backend_data_engine_medallion_pipeline_rationale_203",
       "label": "Lapisan Silver: Pembersihan data, interpolasi nilai kosong, penyelarasan kode\u2026",
       "_origin": "ast",
       "community": 15,
@@ -770,10 +1036,10 @@
       "file_type": "rationale",
       "norm_label": "lapisan silver: pembersihan data, interpolasi nilai kosong, penyelarasan kode...",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L182"
+      "source_location": "L203"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_207",
+      "id": "backend_data_engine_medallion_pipeline_rationale_228",
       "label": "Menghitung fitur Spatial Lag (W * X): Rata-rata tertimbang harga konsumen (H-1)\u2026",
       "_origin": "ast",
       "community": 15,
@@ -781,10 +1047,10 @@
       "file_type": "rationale",
       "norm_label": "menghitung fitur spatial lag (w * x): rata-rata tertimbang harga konsumen (h-1)...",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L207"
+      "source_location": "L228"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_278",
+      "id": "backend_data_engine_medallion_pipeline_rationale_299",
       "label": "Lapisan Gold: Rekayasa fitur spasio-temporal bebas data leakage (Autoregressive\u2026",
       "_origin": "ast",
       "community": 15,
@@ -792,7 +1058,7 @@
       "file_type": "rationale",
       "norm_label": "lapisan gold: rekayasa fitur spasio-temporal bebas data leakage (autoregressive...",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L278"
+      "source_location": "L299"
     },
     {
       "id": "backend_data_engine_medallion_pipeline_rationale_32",
@@ -806,7 +1072,7 @@
       "source_location": "L32"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_398",
+      "id": "backend_data_engine_medallion_pipeline_rationale_419",
       "label": "Eksekusi penuh pipeline Medallion: 1. Generator multi-modal 38 provinsi 2.\u2026",
       "_origin": "ast",
       "community": 15,
@@ -814,10 +1080,10 @@
       "file_type": "rationale",
       "norm_label": "eksekusi penuh pipeline medallion: 1. generator multi-modal 38 provinsi 2....",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L398"
+      "source_location": "L419"
     },
     {
-      "id": "backend_data_engine_medallion_pipeline_rationale_436",
+      "id": "backend_data_engine_medallion_pipeline_rationale_457",
       "label": "Adaptor ingestion: membaca data CSV eksternal (contoh: unduhan resmi Bapanas /\u2026",
       "_origin": "ast",
       "community": 15,
@@ -825,7 +1091,7 @@
       "file_type": "rationale",
       "norm_label": "adaptor ingestion: membaca data csv eksternal (contoh: unduhan resmi bapanas /...",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L436"
+      "source_location": "L457"
     },
     {
       "id": "backend_tests_test_medallion_pipeline_rationale_1",
@@ -836,6 +1102,270 @@
       "file_type": "rationale",
       "norm_label": "unit test for nusa-pangan medallion data pipeline (bronze -> silver -> gold)...",
       "source_file": "backend/tests/test_medallion_pipeline.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster",
+      "label": "spatio_temporal_forecaster.py",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "spatio_temporal_forecaster.py",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_tests_test_forecaster",
+      "label": "test_forecaster.py",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "test_forecaster.py",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_tests_test_forecaster_py_fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "fixture",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "ndarray",
+      "label": "ndarray",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "code",
+      "norm_label": "ndarray",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_1",
+      "label": "NUSA-PANGAN Hybrid Spatio-Temporal Forecasting Engine: LightGBM Quantile\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "nusa-pangan hybrid spatio-temporal forecasting engine: lightgbm quantile...",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_120",
+      "label": "Weighted Mean Absolute Percentage Error (WMAPE): Memberi bobot proporsional\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "weighted mean absolute percentage error (wmape): memberi bobot proporsional...",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L120"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_135",
+      "label": "Pinball (Quantile) Loss untuk evaluasi interval kepercayaan prediksi.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "pinball (quantile) loss untuk evaluasi interval kepercayaan prediksi.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L135"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_142",
+      "label": "Root Mean Squared Error (Rp/Kg).",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "root mean squared error (rp/kg).",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L142"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_196",
+      "label": "Model Prediksi Harga Spasio-Temporal Hibrida: Ensambel LightGBM Quantile (alpha\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "model prediksi harga spasio-temporal hibrida: ensambel lightgbm quantile (alpha...",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L196"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_246",
+      "label": "Pastikan seluruh fitur kalender dan atribut spasial tersedia pada DataFrame.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "pastikan seluruh fitur kalender dan atribut spasial tersedia pada dataframe.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L246"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_265",
+      "label": "Siapkan matriks fitur X, target y (harga t+h), dan metadata baris.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "siapkan matriks fitur x, target y (harga t+h), dan metadata baris.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L265"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_286",
+      "label": "Melatih ketiga model kuantil dan mengevaluasi metrik akurasi.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "melatih ketiga model kuantil dan mengevaluasi metrik akurasi.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L286"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_334",
+      "label": "Melakukan inferensi kuantil untuk seluruh baris pada df: Mengembalikan\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "melakukan inferensi kuantil untuk seluruh baris pada df: mengembalikan...",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L334"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_372",
+      "label": "Simpan model ke file biner.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "simpan model ke file biner.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L372"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_379",
+      "label": "Muat model dari file biner.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "muat model dari file biner.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L379"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_390",
+      "label": "Fungsi pembantu untuk melatih satu model dan menyimpannya.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "fungsi pembantu untuk melatih satu model dan menyimpannya.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L390"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_71",
+      "label": "Memuat data Gold dan menyiapkan fitur kalender serta atribut wilayah.",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "memuat data gold dan menyiapkan fitur kalender serta atribut wilayah.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L71"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_97",
+      "label": "Expanding Window Time-Series Split dengan Purge Gap berjarak h hari untuk\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "expanding window time-series split dengan purge gap berjarak h hari untuk...",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L97"
+    },
+    {
+      "id": "backend_tests_test_forecaster_rationale_1",
+      "label": "Unit test for NUSA-PANGAN Hybrid Spatio-Temporal Forecasting Model (LightGBM\u2026",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "spatio_temporal_forecaster.py",
+      "file_type": "rationale",
+      "norm_label": "unit test for nusa-pangan hybrid spatio-temporal forecasting model (lightgbm...",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_147",
+      "label": "Lapisan Propagasi Residual Graf Spasio-Temporal (ST-GCN Residual Propagation).\u2026",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "rationale",
+      "norm_label": "lapisan propagasi residual graf spasio-temporal (st-gcn residual propagation)....",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L147"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_160",
+      "label": "Bangun matriks keterhubungan terbobot dan ternormalisasi D^{-1/2} A D^{-1/2}.",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "rationale",
+      "norm_label": "bangun matriks keterhubungan terbobot dan ternormalisasi d^{-1/2} a d^{-1/2}.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L160"
+    },
+    {
+      "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_180",
+      "label": "Rambatkan residual melalui matriks graf.",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "SpatioTemporalGraphResidualLayer",
+      "file_type": "rationale",
+      "norm_label": "rambatkan residual melalui matriks graf.",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L180"
+    },
+    {
+      "id": "backend_ml_engine_init",
+      "label": "ml_engine/__init__.py",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "ml_engine/__init__.py",
+      "file_type": "code",
+      "norm_label": "ml_engine/__init__.py",
+      "source_file": "backend/ml_engine/__init__.py",
       "source_location": "L1"
     },
     {
@@ -2093,7 +2623,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L306",
+      "source_location": "L327",
       "weight": 1.0
     },
     {
@@ -2105,7 +2635,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L412",
+      "source_location": "L433",
       "weight": 1.0
     },
     {
@@ -2117,7 +2647,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L416",
+      "source_location": "L437",
       "weight": 1.0
     },
     {
@@ -2129,7 +2659,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L419",
+      "source_location": "L440",
       "weight": 1.0
     },
     {
@@ -2141,7 +2671,139 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L422",
+      "source_location": "L443",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L287",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L318",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_rmse",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L319",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L320",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_init",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L241",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_predict",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L342",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L266",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_init",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_build_normalized_adjacency",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L157",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L391",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L392",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L394",
       "weight": 1.0
     },
     {
@@ -2190,6 +2852,66 @@
       "context": "call",
       "source_file": "backend/tests/test_38_provinces.py",
       "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_test_expanding_window_split_with_purge",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L35",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_test_hybrid_forecaster_training_and_monotonicity",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L65",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_test_hybrid_forecaster_training_and_monotonicity",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_test_metrics_calculation",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L56",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_test_metrics_calculation",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -2409,8 +3131,20 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_forecaster_sample_feature_df",
+      "target": "backend_tests_test_forecaster_py_fixture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline_temp_output_dir",
-      "target": "fixture",
+      "target": "backend_tests_test_medallion_pipeline_py_fixture",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2489,7 +3223,67 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L393",
+      "source_location": "L414",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "target": "ndarray",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L117",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L92",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L283",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L262",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "target": "ndarray",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L262",
       "weight": 1.0
     },
     {
@@ -2562,6 +3356,78 @@
       "context": "import",
       "source_file": "backend/tests/test_38_provinces.py",
       "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -2733,6 +3599,30 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "datetime",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_data_engine_indonesia_38_provinces",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_38_provinces",
       "target": "backend_data_engine_indonesia_38_provinces",
       "relation": "imports_from",
@@ -2742,6 +3632,18 @@
       "context": "import",
       "source_file": "backend/tests/test_38_provinces.py",
       "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L12",
       "weight": 1.0
     },
     {
@@ -2794,31 +3696,55 @@
     },
     {
       "source": "backend_data_engine_medallion_pipeline_process_bronze_layer",
-      "target": "dataframe",
+      "target": "backend_data_engine_medallion_pipeline_py_dataframe",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L158",
+      "source_location": "L179",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "target": "ndarray",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L134",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_calculate_rmse",
+      "target": "ndarray",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L141",
       "weight": 1.0
     },
     {
       "source": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
-      "target": "dataframe",
+      "target": "backend_data_engine_medallion_pipeline_py_dataframe",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L206",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
       "source": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
-      "target": "dataframe",
+      "target": "backend_data_engine_medallion_pipeline_py_dataframe",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -2826,6 +3752,54 @@
       "context": "return_type",
       "source_file": "backend/data_engine/medallion_pipeline.py",
       "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L245",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_predict",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L333",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_build_normalized_adjacency",
+      "target": "ndarray",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L159",
       "weight": 1.0
     },
     {
@@ -2891,7 +3865,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L158",
+      "source_location": "L179",
       "weight": 1.0
     },
     {
@@ -2902,7 +3876,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L178",
+      "source_location": "L199",
       "weight": 1.0
     },
     {
@@ -2913,18 +3887,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L206",
-      "weight": 1.0
-    },
-    {
-      "source": "backend_data_engine_medallion_pipeline",
-      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L273",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
@@ -2940,13 +3903,24 @@
     },
     {
       "source": "backend_data_engine_medallion_pipeline",
+      "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L294",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline",
       "target": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L393",
+      "source_location": "L414",
       "weight": 1.0
     },
     {
@@ -2957,7 +3931,95 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L435",
+      "source_location": "L456",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L117",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L134",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_rmse",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L141",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L146",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L195",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L384",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L92",
       "weight": 1.0
     },
     {
@@ -3002,6 +4064,50 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_38_provinces.py",
       "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_tests_test_forecaster_sample_feature_df",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_tests_test_forecaster_test_expanding_window_split_with_purge",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L34",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_tests_test_forecaster_test_metrics_calculation",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster",
+      "target": "backend_tests_test_forecaster_test_hybrid_forecaster_training_and_monotonicity",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_forecaster.py",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -4050,6 +5156,116 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_init",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L201",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L245",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L262",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L283",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_predict",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L333",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_save",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L371",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_load",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L378",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_init",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L153",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_build_normalized_adjacency",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L159",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_propagate",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L179",
+      "weight": 1.0
+    },
+    {
       "source": "backend_data_engine_indonesia_38_provinces_rationale_1",
       "target": "backend_data_engine_indonesia_38_provinces",
       "relation": "rationale_for",
@@ -4116,19 +5332,8 @@
       "weight": 1.0
     },
     {
-      "source": "backend_data_engine_medallion_pipeline_rationale_161",
-      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
-      "relation": "rationale_for",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L161",
-      "weight": 1.0
-    },
-    {
       "source": "backend_data_engine_medallion_pipeline_rationale_182",
-      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "target": "backend_data_engine_medallion_pipeline_process_bronze_layer",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -4138,25 +5343,36 @@
       "weight": 1.0
     },
     {
-      "source": "backend_data_engine_medallion_pipeline_rationale_207",
+      "source": "backend_data_engine_medallion_pipeline_rationale_203",
+      "target": "backend_data_engine_medallion_pipeline_process_silver_layer",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/data_engine/medallion_pipeline.py",
+      "source_location": "L203",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_data_engine_medallion_pipeline_rationale_228",
       "target": "backend_data_engine_medallion_pipeline_compute_spatial_lag",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L207",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
-      "source": "backend_data_engine_medallion_pipeline_rationale_278",
+      "source": "backend_data_engine_medallion_pipeline_rationale_299",
       "target": "backend_data_engine_medallion_pipeline_process_gold_layer",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L278",
+      "source_location": "L299",
       "weight": 1.0
     },
     {
@@ -4171,25 +5387,212 @@
       "weight": 1.0
     },
     {
-      "source": "backend_data_engine_medallion_pipeline_rationale_398",
+      "source": "backend_data_engine_medallion_pipeline_rationale_419",
       "target": "backend_data_engine_medallion_pipeline_run_medallion_pipeline",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L398",
+      "source_location": "L419",
       "weight": 1.0
     },
     {
-      "source": "backend_data_engine_medallion_pipeline_rationale_436",
+      "source": "backend_data_engine_medallion_pipeline_rationale_457",
       "target": "backend_data_engine_medallion_pipeline_ingest_external_csv",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/data_engine/medallion_pipeline.py",
-      "source_location": "L436",
+      "source_location": "L457",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_1",
+      "target": "backend_ml_engine_spatio_temporal_forecaster",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_120",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_wmape",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L120",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_135",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L135",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_142",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_calculate_rmse",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L142",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_147",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_160",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_build_normalized_adjacency",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L160",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_180",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_spatiotemporalgraphresiduallayer_propagate",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L180",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_196",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L196",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_246",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_ensure_features",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L246",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_265",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_prepare_xy",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L265",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_286",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_fit",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L286",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_334",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_predict",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L334",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_372",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_save",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L372",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_379",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster_load",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L379",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_390",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_train_and_evaluate_forecaster",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L390",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_71",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_load_training_features",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_spatio_temporal_forecaster_rationale_97",
+      "target": "backend_ml_engine_spatio_temporal_forecaster_expanding_window_split_with_purge",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/spatio_temporal_forecaster.py",
+      "source_location": "L97",
       "weight": 1.0
     },
     {
@@ -4200,6 +5603,17 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_38_provinces.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_forecaster_rationale_1",
+      "target": "backend_tests_test_forecaster",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_forecaster.py",
       "source_location": "L1",
       "weight": 1.0
     },
@@ -4602,5 +6016,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "55f229db93ee855023acafe1beb10a6549869b24"
+  "built_at_commit": "510a1be79c1d39d47eaea720077e0fc2e866aa9c"
 }

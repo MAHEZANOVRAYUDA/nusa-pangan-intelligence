@@ -130,3 +130,4 @@ def test_anti_data_leakage_integrity(temp_output_dir):
     # Hari kedua lag_1 harus persis harga hari pertama
     for t in range(1, len(prices)):
         assert lags[t] == pytest.approx(prices[t - 1], rel=1e-5), f"Data leakage detected at index {t}"
+

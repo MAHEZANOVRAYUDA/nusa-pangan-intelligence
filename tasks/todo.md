@@ -10,7 +10,7 @@
 - [x] Checkpoint: Data Engine Verification (DuckDB tables generated & verified)
 
 ## Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
-- [ ] Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)
+- [x] Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)
 - [ ] Task 5: APT Anomaly Detector & Indonesian SHAP Explainability Engine
 - [ ] Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)
 - [ ] Checkpoint: AI & Optimization Core Verification (eval metrics recorded, LP solves < 20ms)

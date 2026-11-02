@@ -38,7 +38,7 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 - [x] Database DuckDB terisi data 38 provinsi x 8 komoditas x 365 hari (Bronze -> Silver -> Gold) terverifikasi.
 
 ### Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
-- [ ] **Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)**
+- [x] **Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)**
   - Buat `backend/ml_engine/spatio_temporal_forecaster.py` (fitur lag autoregresif, spatial lag $W \cdot X$, quantile loss P10/P50/P90, dan ST-GCN residual propagation).
   - Skema evaluasi Expanding Window (WMAPE < 4.5%, RMSE, Pinball Loss).
   - Buat unit test `backend/tests/test_forecaster.py`.
