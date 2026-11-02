@@ -46,5 +46,83 @@
     "seen": 1793607627.8721943,
     "ast_hash": "48ff1eac0f107ff1b29e56053b3f9df1",
     "semantic_hash": "48ff1eac0f107ff1b29e56053b3f9df1"
+  },
+  "backend/data_engine/__init__.py": {
+    "mtime": 1793607687.7379098,
+    "seen": 1793607791.0707169,
+    "ast_hash": "e1ff8295fb2087b967a8cdccb3569ffd",
+    "semantic_hash": ""
+  },
+  "backend/data_engine/indonesia_38_provinces.py": {
+    "mtime": 1793607758.104412,
+    "seen": 1793607791.0707195,
+    "ast_hash": "00ed16975784e0c052104fff68a0b14f",
+    "semantic_hash": ""
+  },
+  "backend/tests/test_38_provinces.py": {
+    "mtime": 1793607669.443786,
+    "seen": 1793607791.0707204,
+    "ast_hash": "33aaa2842d048f1d459d6f1465f296da",
+    "semantic_hash": ""
+  },
+  "backend/requirements.txt": {
+    "mtime": 1793607361.8350463,
+    "seen": 1793607791.0707278,
+    "ast_hash": "5355da6d4112aceba557be43c5700940",
+    "semantic_hash": ""
+  },
+  "docs/antigravity_ai_agent_execution_playbook.md": {
+    "mtime": 1793606391.969882,
+    "seen": 1793607791.070729,
+    "ast_hash": "8167b62417358915932edf127f45e94a",
+    "semantic_hash": ""
+  },
+  "docs/end_to_end_system_flowcharts.md": {
+    "mtime": 1793606018.1391141,
+    "seen": 1793607791.07073,
+    "ast_hash": "bb281e2657b5d58179c4c991e4167f59",
+    "semantic_hash": ""
+  },
+  "docs/product_and_research_requirements_document.md": {
+    "mtime": 1793606002.8152966,
+    "seen": 1793607791.0707307,
+    "ast_hash": "c87f30e93dfad4c04e8d9336d078e158",
+    "semantic_hash": ""
+  },
+  "docs/system_architecture_and_data_pipeline_specification.md": {
+    "mtime": 1793606010.7410846,
+    "seen": 1793607791.0707319,
+    "ast_hash": "91bfa9e3b66877fde7e466aef2e37289",
+    "semantic_hash": ""
+  },
+  "docs/tech_stack_and_database_schema_specification.md": {
+    "mtime": 1793606024.14784,
+    "seen": 1793607791.0707328,
+    "ast_hash": "abc21091a6a3bcc31f52b7fccc5f2a6a",
+    "semantic_hash": ""
+  },
+  "docs/ui_ux_and_geospatial_command_center_specification.md": {
+    "mtime": 1793606030.8669777,
+    "seen": 1793607791.0707338,
+    "ast_hash": "48ff1eac0f107ff1b29e56053b3f9df1",
+    "semantic_hash": ""
+  },
+  "specs/FLOWCHART.md": {
+    "mtime": 1793606018.1391141,
+    "seen": 1793607791.0707362,
+    "ast_hash": "bb281e2657b5d58179c4c991e4167f59",
+    "semantic_hash": ""
+  },
+  "tasks/plan.md": {
+    "mtime": 1793607785.0424078,
+    "seen": 1793607791.070741,
+    "ast_hash": "652a4242c57b505ac509b93e92a19d76",
+    "semantic_hash": ""
+  },
+  "tasks/todo.md": {
+    "mtime": 1793607778.5809672,
+    "seen": 1793607791.0707421,
+    "ast_hash": "9845004839462cd40f48b17f45270f03",
+    "semantic_hash": ""
   }
 }

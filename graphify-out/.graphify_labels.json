@@ -1,1 +1,17 @@
-{"0": "Indonesian Numeric Formatting", "1": "Spatio-Temporal AI & Anomaly Detection", "2": "Medallion Data & Geologistics Dimensions", "3": "FastAPI Backend & WebGIS Presentation", "4": "Policy Feature Name Translation", "5": "Indonesian Date Formatting", "6": "National Competition Targets", "7": "Percentage Formatting & Ratios", "8": "Risk Status Terminology", "9": "Indonesian Utility Core", "10": "Prescriptive Operations Research", "11": "Backend Core Init", "12": "Backend Utils Init"}
+{
+  "0": "test_indonesian_formatter.py",
+  "1": "NUSA-PANGAN Platform",
+  "2": "test_38_provinces.py",
+  "3": "Task List",
+  "4": "PRD: NUSA-PANGAN — Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine (38 Provinsi)",
+  "5": "3. Urutan Prompt Siap Salin untuk Diberikan ke Antigravity",
+  "6": "ARCHITECTURE: NUSA-PANGAN — Hybrid Medallion & Spatio-Temporal Graph System",
+  "7": "UI/UX DESIGN SPECIFICATION: NUSA-PANGAN COMMAND CENTER",
+  "8": "Task Checklist: NUSA-PANGAN Project",
+  "9": "FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif",
+  "10": "TECH STACK & DATABASE SCHEMA: NUSA-PANGAN",
+  "11": "backend/__init__.py",
+  "12": "utils/__init__.py",
+  "13": "FLOWCHART: NUSA-PANGAN — Alur Sistem, Data Pipeline, dan Inferensi Preskriptif",
+  "14": "data_engine/__init__.py"
+}

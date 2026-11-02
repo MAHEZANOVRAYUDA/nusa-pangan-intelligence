@@ -5,7 +5,7 @@
 - [x] Checkpoint: Foundation Verification (utils tests passing, structure ready)
 
 ## Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
-- [ ] Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan
+- [x] Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan
 - [ ] Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store
 - [ ] Checkpoint: Data Engine Verification (DuckDB tables generated & verified)
 

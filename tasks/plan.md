@@ -26,7 +26,7 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 - [x] Folder siap, utilitas pemformat teruji 100% lolos unit test.
 
 ### Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
-- [ ] **Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan**
+- [x] **Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan**
   - Buat `backend/data_engine/indonesia_38_provinces.py` (Kode BPS `11`-`96`, koordinat centroid, luas sawah, indeks H3, tipologi surplus/defisit, 8 komoditas strategis, dan koridor perdagangan darat & Tol Laut).
   - Buat unit test `backend/tests/test_38_provinces.py`.
 - [ ] **Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store**
