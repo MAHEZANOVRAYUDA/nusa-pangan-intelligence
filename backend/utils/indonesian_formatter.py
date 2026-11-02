@@ -23,6 +23,40 @@ BULAN_INDONESIA = [
 ]
 
 FEATURE_POLICY_MAPPING = {
+    # Fitur Autoregresif Masa Lalu (Bapanas)
+    "price_cons_lag_1": "Inersia Harga Pasar Konsumen (H-1)",
+    "price_cons_lag_3": "Tren Pergerakan Harga Mingguan (H-3)",
+    "price_cons_lag_7": "Inersia Siklus Mingguan Pasar (H-7)",
+    "price_cons_lag_14": "Tren Harga Dwi-Mingguan Pasar (H-14)",
+    "price_cons_lag_30": "Tren Harga Bulanan Pasar (H-30)",
+    "price_prod_lag_1": "Transmisi Harga Petani Hulu (H-1)",
+    "price_prod_lag_7": "Tren Harga Petani Mingguan (H-7)",
+    # Fitur Volatilitas & Momentum
+    "rolling_volatility_7d": "Indeks Volatilitas Harga 7 Hari",
+    "rolling_volatility_14d": "Indeks Volatilitas Harga 14 Hari",
+    "price_cons_momentum_3d": "Momentum Akselerasi Harga 3 Hari",
+    "price_cons_momentum_7d": "Momentum Perubahan Harga Mingguan",
+    "price_prod_delta_7d": "Perubahan Harga Produsen Sentra",
+    "price_spread_pct": "Disparitas Margin Petani-Pedagang",
+    # Fitur Spatial Lag Graf W*X
+    "spatial_lag_price": "Rambatan Harga Provinsi Pemasok",
+    # Fitur Agroklimat & Penginderaan Jauh Satelit
+    "rainfall_mm": "Curah Hujan Sentra Produksi (BMKG)",
+    "temp_mean_c": "Suhu Lingkungan Sentra Produksi",
+    "ndvi_zonal_mean": "Indeks Vegetasi Sentra (NDVI Satelit)",
+    "ndwi_zonal_mean": "Indeks Kelembapan Lahan (NDWI Satelit)",
+    "viirs_radiance": "Aktivitas Ekonomi & Logistik Malam",
+    # Fitur Kalender & Siklus Musiman
+    "day_of_week": "Pola Hari Mingguan Pasar",
+    "month": "Siklus Inflasi Bulanan Kalender",
+    "day_of_year": "Siklus Musiman & Kalender Tanam",
+    "is_weekend": "Dinamika Permintaan Akhir Pekan",
+    # Fitur Spasial Wilayah
+    "population": "Kepadatan Konsumsi Wilayah",
+    "agri_land_area_ha": "Luas Lahan Baku Sawah/Pertanian",
+    "centroid_lat": "Karakteristik Geografis Lintang",
+    "centroid_lon": "Karakteristik Geografis Bujur",
+    # Variabel Pasar Umum
     "price_producer": "Harga Produsen (Tingkat Petani)",
     "price_consumer": "Harga Konsumen (Pasar Eceran)",
     "het_hap_reference": "Harga Acuan Pemerintah (HAP/HET)",
@@ -30,12 +64,6 @@ FEATURE_POLICY_MAPPING = {
     "pred_price_p10": "Rentang Batas Bawah (P10)",
     "pred_price_p90": "Risiko Lonjakan (P90)",
     "apt_anomaly_zscore": "Skor Anomali Disparitas & Transmisi Harga",
-    "spatial_lag_price": "Efek Rambatan Harga Provinsi Pemasok",
-    "ndvi_zonal_mean": "Indeks Kesehatan Tanaman Sentra (NDVI Satelit)",
-    "ndwi_zonal_mean": "Indeks Kelembapan Air Lahan Sentra (NDWI Satelit)",
-    "rainfall_mm": "Intensitas Curah Hujan Sentra Produksi (BMKG)",
-    "temp_mean_c": "Suhu Rata-rata Lingkungan (BMKG)",
-    "viirs_radiance": "Aktivitas Logistik & Permintaan Malam Hari",
     "recommended_tonnage": "Rekomendasi Kuota Fasilitasi Distribusi Pangan (Ton)",
     "subsidy_allocated_rp": "Alokasi Subsidi Ongkos Angkut / SOA (Rp)",
     "expected_price_drop_pct": "Proyeksi Penurunan Disparitas Harga",

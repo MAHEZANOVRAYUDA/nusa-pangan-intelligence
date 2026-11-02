@@ -1,111 +1,96 @@
-# Implementation Plan: NUSA-PANGAN (Spatio-Temporal Graph Intelligence & Prescriptive Market Operations Engine)
+# Implementation Plan: NUSA-PANGAN UI/UX & Economic Logic Surgical Refactoring
 
 ## Overview
-Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN** untuk 38 provinsi di Indonesia secara menyeluruh (*end-to-end*) guna memenangkan kompetisi nasional **Satria Data (Big Data Challenge)** dan **GEMASTIK (Divisi Penambangan Data)**. Sistem memadukan arsitektur data Medallion (*Polars + DuckDB*), model prediktif kuantil (*LightGBM Quantile + ST-GCN Residual*), detektor asimetri transmisi harga (*ECM + Isolation Forest*), solver riset operasi (*HiGHS Linear Programming*), backend *FastAPI*, dan *Command Center WebGIS* taktis layar penuh (*Next.js 14 + MapLibre GL JS + Deck.gl*).
+Refaktorisasi menyeluruh antarmuka pengguna (UI/UX) dan kalibrasi logika ekonomi pada platform NUSA-PANGAN Command Center berdasarkan audit gabungan Principal UI/UX Designer, Pakar Ekonomi Pertanian (Bapanas/BI), dan Senior AI/Data Engineer. Perbaikan mencakup 10 poin kritis: eliminasi "AI Slop" & palet neon, pembatasan kamera geospasial Nusantara, kalibrasi distribusi 3 status risiko (13-14-11), penghapusan tabrakan kolom tabel & grafik fan chart, sinkronisasi eksak nilai prediksi P50, penerjemahan 100% istilah fitur TreeSHAP ke terminologi resmi Bapanas, transformasi panel kanan menjadi 2 tab navigasi interaktif, kalibrasi realisme tonase solver SOA (1.420–1.850 Ton), penambahan tabel rute Fasilitasi Distribusi Pangan (FDP) prioritas, serta perapihan legenda peta menjadi satu baris horizontal unclipped.
 
 ---
 
-## Architecture Decisions & Constraints
-- **Zero AI-Slop & 100% Bahasa Indonesia Baku:** Seluruh UI/UX, format angka (`tabular-nums`, Rupiah, Tonase), metrik, dan narasi kebijakan menggunakan terminologi resmi instansi Indonesia (BPS, Bapanas, Bank Indonesia, Kemendagri).
-- **Free, Open-Source, and Self-Hostable:** Menggunakan DuckDB (serverless analytical store), SciPy HiGHS (C++ LP solver), MapLibre GL JS + Deck.gl dengan basemap bebas token (Carto Dark Matter / OpenFreeMap / bundled offline GeoJSON).
-- **High Performance on Modest Hardware:** Ringan di laptop (RAM 8-16 GB, inferensi CPU), waktu inferensi model < 150 ms, dan waktu solver LP < 20 ms.
-- **Zero Data Leakage:** Menggunakan *Expanding Window Split* dengan *Purge Gap* ($h$ hari) untuk deret waktu.
+## Architecture Decisions & Design Systems
+
+1. **Design System & Semantic Color Tokens (Opsi A - Institutional Emerald & Slate):**
+   - Menggantikan aksen Cyan neon (`#06B6D4` / `#00FFFF`) pada tombol aksi utama dengan **Institutional Emerald (`#10B981`, hover `#059669`)** berteks kontras tinggi (`#FFFFFF` atau `#06281E`).
+   - Menggunakan **Muted Sky Blue (`#38BDF8`)** untuk slider intervensi dan indikator netral.
+   - Standardisasi semantik badge risiko:
+     - `Defisit Kritis` / `CONSUMPTION_DEFICIT`: Merah Koral (`bg-red-500/20 text-red-400 border border-red-500/40`).
+     - `Waspada Gejolak` / `WATCH`: Kuning Amber (`bg-amber-500/20 text-amber-400 border border-amber-500/40`).
+     - `Surplus Aman` / `SURPLUS_PRODUCER`: Hijau Zamrud (`bg-emerald-500/20 text-emerald-400 border border-emerald-500/40`).
+     - `Hub Transit Logistik` / `TRANSIT_HUB`: Slate / Muted Sky (`bg-sky-500/20 text-sky-300 border border-sky-500/40`).
+
+2. **Geospatial Framing & Visual Restraint (WFP HungerMap + Kepler.gl):**
+   - Kamera MapLibre dikunci pada pusat kepulauan: `center: [118.0, -2.4], zoom: 4.8` dengan batas ketat `maxBounds: [[94.0, -11.5], [142.0, 6.5]]` agar fokus 100% pada 38 Provinsi Indonesia tanpa menampilkan daratan Asia Tenggara secara berlebihan.
+   - Opasitas poligon provinsi diatur menjadi *matte transparent* (`fill-opacity: 0.35`, dan `0.55` saat dipilih) dengan garis batas tipis (`rgba(255, 255, 255, 0.2)`).
+   - Filter segmented 3 mode di bagian atas kanvas: `[ Koridor Prioritas (Top 8) ]`, `[ Busur Anomali Pasar (APT) ]`, dan `[ Rute Operasi Pasar (HiGHS) ]` dengan ketebalan busur elegan (1.5px–3.5px).
+
+3. **Konsistensi & Sinkronisasi Data Spasio-Temporal:**
+   - Menghilangkan perbedaan nilai antara titik akhir kurva H+7 P50 pada `QuantileFanChart` dan kartu TreeSHAP `Prediksi Akhir (P50)` pada panel kanan. Keduanya wajib bersumber dari `model_p50` forecaster secara identik hingga ke rupiah.
+
+4. **Kalibrasi Ekonomi Logistik Pangan Bapanas:**
+   - Menyesuaikan fungsi biaya logistik komoditas cabai merah pada solver HiGHS: biaya riil transportasi berpendingin (*cold-chain refrigerated freight*) antardaerah adalah Rp 5.000–Rp 7.000/Kg. Dengan subsidi SOA 50% (Rp 2.500–Rp 3.500/Kg), pagu anggaran Rp 5 Miliar akan memobilisasi volume realistis sebesar **1.420 Ton s.d. 1.850 Ton**.
+
+5. **Ergonomi Panel Kanan (Dual-Tab Layout):**
+   - Mengatasi kepadatan vertikal dengan membagi panel kanan menjadi 2 tab navigasi:
+     - **Tab 1: Diagnosa Kausal (TreeSHAP)** untuk inspeksi faktor kausal pembentuk harga, lengkap dengan mekanisme transmisi harga pasar dan tautan cepat ke simulator.
+     - **Tab 2: Simulator Operasi Pasar (HiGHS)** untuk intervensi preskriptif, visualisasi metrik hasil optimasi, tabel rute FDP prioritas, dan rekomendasi kebijakan resmi tanpa terpotong.
 
 ---
 
-## Task List
+## Vertical Slicing & Task Breakdown
 
-### Phase 0: Workspace Foundation & Inisialisasi Standar
-- [x] **Task 1: Project Setup, Dependencies, & Indonesian Formatting Utilities**
-  - Setup folder struktur (`backend/`, `frontend/`, `data/bronze/`, `data/silver/`, `data/gold/`, `specs/`).
-  - Salin `.antigravityrules` ke akar proyek.
-  - Setup `backend/requirements.txt` dan skrip utilitas `backend/utils/indonesian_formatter.py`.
-  - Buat unit test `backend/tests/test_indonesian_formatter.py`.
+### Phase 1: Backend Domain & Economic Model Calibration
+- [x] **Task 1: Kalibrasi Realisme Tonase Solver LP (HiGHS) & Ambang Batas Risiko 3 Kategori (13-14-11)**
+- [x] **Task 2: Pemetaan 100% Istilah Fitur TreeSHAP & Sinkronisasi Absolut Nilai Prediksi P50**
 
-### Checkpoint: Foundation
-- [x] Folder siap, utilitas pemformat teruji 100% lolos unit test.
+### Checkpoint 1: Backend Verification
+- [x] Seluruh 26+ tes backend berhasil (`pytest backend/tests`).
+- [x] Endpoint `/api/v1/analytics/spatio-temporal-state`, `/api/v1/explainability/region/{id}`, dan `/api/v1/prescriptive/solve-market-operation` mengembalikan data tervalidasi.
 
-### Phase 1: Medallion Data Engine & Graf Logistik 38 Provinsi
-- [x] **Task 2: Master Data 38 Provinsi, 8 Komoditas, & Graf Koridor Perdagangan**
-  - Buat `backend/data_engine/indonesia_38_provinces.py` (Kode BPS `11`-`96`, koordinat centroid, luas sawah, indeks H3, tipologi surplus/defisit, 8 komoditas strategis, dan koridor perdagangan darat & Tol Laut).
-  - Buat unit test `backend/tests/test_38_provinces.py`.
-- [x] **Task 3: Medallion Pipeline (Bronze -> Silver -> Gold) & DuckDB Analytical Store**
-  - Buat `backend/data_engine/medallion_pipeline.py` menggunakan Polars + DuckDB.
-  - Terapkan generator dinamis realistis 365 hari (musim tanam, curah hujan ekstrem, NDVI Sentinel-2, hari raya, rambatan harga, dan anomali APT) + adaptor CSV/API.
-  - Eksekusi pipeline ke `backend/data/nusa_pangan.duckdb` dan buat unit test `backend/tests/test_medallion_pipeline.py`.
+---
 
-### Checkpoint: Data Engine
-- [x] Database DuckDB terisi data 38 provinsi x 8 komoditas x 365 hari (Bronze -> Silver -> Gold) terverifikasi.
+### Phase 2: Center Tactical WebGIS & Geospatial Overlays
+- [x] **Task 3: Penguncian Kamera Peta Nusantara, Styling Matte Poligon, Filter Segmen Busur, & Legenda Horizontal**
 
-### Phase 2: Hybrid Spatio-Temporal AI, APT Anomaly Detector, & Prescriptive LP Solver
-- [x] **Task 4: Hybrid Spatio-Temporal Forecasting Model (LightGBM Quantile + Graph Residual)**
-  - Buat `backend/ml_engine/spatio_temporal_forecaster.py` (fitur lag autoregresif, spatial lag $W \cdot X$, quantile loss P10/P50/P90, dan ST-GCN residual propagation).
-  - Skema evaluasi Expanding Window (WMAPE < 4.5%, RMSE, Pinball Loss).
-  - Buat unit test `backend/tests/test_forecaster.py`.
-- [x] **Task 5: APT Anomaly Detector & Indonesian SHAP Explainability Engine**
-  - Buat `backend/ml_engine/apt_anomaly_detector.py` (Error Correction Model + Isolation Forest).
-  - Buat `backend/ml_engine/shap_indonesia_explainer.py` (TreeSHAP dengan output atribusi Rp/Kg dalam narasi Bahasa Indonesia).
-  - Buat unit test `backend/tests/test_apt_and_shap.py`.
-- [x] **Task 6: Prescriptive Operations Research Engine (HiGHS LP Solver)**
-  - Buat `backend/ml_engine/prescriptive_lp_solver.py` (Minimum-Cost Network Flow dengan HiGHS solver, simulasi what-if anggaran subsidi, shock panen, penutupan koridor).
-  - Buat unit test `backend/tests/test_lp_solver.py`.
+### Checkpoint 2: WebGIS Geospatial Overlays Verification
+- [x] Kamera terkunci di koordinat Nusantara [118.0, -2.4, zoom 4.8].
+- [x] Filter segmented busur (Top 8, APT, HiGHS) dan legenda horizontal 1 baris aktif.
 
-### Checkpoint: AI & Optimization Core
-- [x] Model terlatih, inferensi kuantil aktif, deteksi APT berjalan, dan solver LP menghasilkan rute pengiriman optimal < 20 ms.
+---
 
-### Phase 3: High-Performance FastAPI Backend
-- [x] **Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints**
-  - Buat `backend/main.py` dan router API (`/metadata`, `/analytics/spatio-temporal-state`, `/explainability/region/{region_id}`, `/prescriptive/solve-market-operation`).
-  - Terapkan skema Pydantic v2 ketat dan OpenAPI docs berbahasa Indonesia.
-  - Buat integration test `backend/tests/test_api.py`.
+### Phase 3: Left Macro HUD & Forecasting Enhancements
+- [x] **Task 4: Kalibrasi Palet Warna & Semantik Risiko pada Left Panel**
+- [x] **Task 5: Refaktorisasi Header Fan Chart ST-GCN & Tata Letak Tabel Provinsi Bebas Tabrakan**
 
-### Checkpoint: Backend Service
-- [x] Seluruh endpoint REST API merespons dengan format data valid dan latensi < 150 ms.
+### Checkpoint 3: Left HUD & Table Layout Verification
+- [x] Tombol H+7 beraksen Institutional Emerald, KPI Titik Rawan berteks Amber/Coral.
+- [x] Header grafik ST-GCN bertingkat bebas tabrakan, tabel provinsi terurut risiko dari baris teratas.
 
-### Phase 4: Tactical WebGIS Command Center (Next.js 14 + MapLibre + Deck.gl)
-- [x] **Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON**
-  - Inisialisasi frontend Next.js 14 (App Router, Tailwind CSS, TypeScript).
-  - Terapkan tema Obsidian Slate (`#090D16`), font JetBrains Mono `tabular-nums`.
-  - Siapkan file GeoJSON poligon 38 provinsi di `frontend/public/data/indonesia_38_provinces.geojson`.
-- [x] **Task 9: Geospatial Canvas & Deck.gl 3D ArcLayer Visualization**
-  - Buat komponen peta MapLibre GL JS + Deck.gl (`GeoJsonLayer` dan `ArcLayer`).
-  - Render busur merah untuk Anomali Transmisi Harga dan busur hijau-sian untuk Rute Operasi Pasar Preskriptif beserta tooltip interaktif.
-- [x] **Task 10: National Macro HUD, Quantile Fan Chart, & Ranking Table (Left Panel)**
-  - Buat 4 kartu indikator makro (Rata-rata Nasional vs HAP, Disparitas CV %, WMAPE %, Provinsi Rawan).
-  - Buat tabel peringkat padat 38 provinsi dengan interaksi klik *flyTo*.
-  - Buat grafik fan chart (harga historis, median P50, rentang kuantil P10-P90).
-- [x] **Task 11: What-If Policy Simulator, SHAP Waterfall, & Action Cards (Right Panel)**
-  - Buat kontrol slider anggaran Subsidi Ongkos Angkut, slider guncangan panen, dan toggle pemutusan jalur.
-  - Integrasikan pemicu tombol optimasi preskriptif secara *real-time*.
-  - Tampilkan tabel rute pengiriman prioritas, penghematan anggaran (Rp & %), dan grafik SHAP Waterfall dalam Bahasa Indonesia.
+---
 
-### Checkpoint: Interactive Command Center
-- [x] Antarmuka WebGIS interaktif berjalan mulus 60 FPS di browser dengan visualisasi taktis 100% Bahasa Indonesia.
+### Phase 4: Right Policy Panel Dual-Tab Architecture & FDP Routing Table
+- [x] **Task 6: Implementasi 2-Tab Navigation Bar & Dekomposisi TreeSHAP Proporsional**
+- [x] **Task 7: Desain Tab Simulator Preskriptif: Institutional Emerald CTA, Muted Sky Sliders, & Tabel Rute FDP Prioritas**
 
-### Phase 5: Final Polish, Verification, & Competition Scientific Documentation
-- [x] **Task 12: Comprehensive Scientific README, Evaluation Report, & One-Click Runner**
-  - Buat `README.md` berstandar karya ilmiah Satria Data / GEMASTIK.
-  - Sediakan skrip eksekusi satu perintah (`run_system.bat` / `run_system.sh`).
-  - Jalankan end-to-end audit dan verifikasi akhir seluruh sistem.
+### Checkpoint 4: Right Policy Panel Dual-Tab & Solver Flow Verification
+- [x] 2 Tab interaktif (Diagnosa Kausal & Simulator HiGHS) berfungsi mulus.
+- [x] Tabel rute FDP prioritas dan rekomendasi resmi tampil utuh tanpa terpotong.
 
-### Phase 6: WebGIS Modernization & Realtime Ingestion Engine (Audited Upgrades)
-- [x] **Task 13: Genuine Indonesia 38 Provinces Official Boundaries**
-  - Ganti poligon lingkaran buatan dengan dataset batas resmi Kemendagri 38 Provinsi (termasuk 4 DOB Papua).
-  - Terapkan pewarnaan dwimoda: Status Risiko Pangan (HAP) vs Gugus Kepulauan (Sumatera, Jawa, dll.).
-- [x] **Task 14: Zero-Watermark OpenFreeMap Dark Vector Basemap**
-  - Mengeliminasi watermark "API key required" CARTO dengan migrasi ke OpenFreeMap Dark Style native MapLibre GL JS.
-- [x] **Task 15: Realtime Pangan Ingestion Engine (Bapanas / PIHPS)**
-  - Implementasikan `RealtimePanganHarvester` dengan arsitektur tangguh "Resilient Cache-Aside with Graceful Fallback".
-  - Sambungkan endpoint `/api/v1/sync/realtime` dan tombol sinkronisasi taktis di UI.
-- [x] **Task 16: Test Suite Hardening & Pytest Configuration**
-  - Atur `LOKY_MAX_CPU_COUNT` untuk Windows 11 dan buat `pyproject.toml` (26/26 tests passing).
+---
+
+### Checkpoint 5: Final Integration & End-to-End Verification
+- [x] Seluruh suite pengujian backend lulus: `pytest backend/tests` (26 passed).
+- [x] Production build Next.js sukses tanpa error: `npm run build` (0 type errors, 0 lint errors).
 
 ---
 
 ## Risks and Mitigations
-| Risiko | Tingkat | Strategi Mitigasi |
+
+| Risiko | Dampak | Strategi Mitigasi |
 | :--- | :--- | :--- |
-| Keterbatasan memori saat agregasi data besar | Sedang | Menggunakan Polars & DuckDB dengan eksekusi *zero-copy Arrow* (< 2 GB RAM). |
-| Mapbox API key rate-limit/berbayar | Rendah | Menggunakan MapLibre GL JS + Carto Dark Matter / OpenFreeMap / offline fallback (100% bebas token). |
-| Latensi solver LP jika graf membesar | Rendah | Menggunakan solver HiGHS berbasis C++ terkompilasi (< 20 ms untuk 38 simpul). |
-| Data leakage pada time-series cross-validation | Tinggi | Menerapkan *Expanding Window Split* dengan *Purge Gap* berjarak $h$ hari. |
+| Perubahan batas linprog mempengaruhi tes `test_lp_solver.py` | Sedang | Perbarui nilai ekspektasi assert di `test_lp_solver.py` agar sesuai dengan skala realistis hortikultura cabai. |
+| Ukuran viewport layar kecil menyebabkan tab panel kanan overflow | Rendah | Menggunakan layout `flex-1 overflow-y-auto` dengan padding terukur dan tab switching agar konten tidak pernah menumpuk. |
+| Nilai P50 di router berbeda antara endpoint Spatio-Temporal dan Region Detail | Sedang | Standardisasi penarikan `pred_price_p50` langsung dari model `HybridSpatioTemporalForecaster` untuk konsistensi mutlak. |
+
+---
+
+## Open Questions & Next Steps
+- Apakah ada penyesuaian khusus pada rasio bobot moda transportasi (Laut vs Darat) untuk komoditas hortikultura selain cabai merah? *(Rekomendasi: Terapkan multiplier cold-chain khusus hortikultura secara otomatis).*
+- Rencana eksekusi siap dijalankan segera setelah konfirmasi persetujuan dari Pengguna.

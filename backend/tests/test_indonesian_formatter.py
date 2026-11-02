@@ -38,8 +38,9 @@ def test_format_tanggal_indonesia():
 
 
 def test_translate_feature_name():
-    assert translate_feature_name("spatial_lag_price") == "Efek Rambatan Harga Provinsi Pemasok"
-    assert translate_feature_name("rainfall_mm") == "Intensitas Curah Hujan Sentra Produksi (BMKG)"
+    assert translate_feature_name("spatial_lag_price") == "Rambatan Harga Provinsi Pemasok"
+    assert translate_feature_name("rainfall_mm") == "Curah Hujan Sentra Produksi (BMKG)"
+    assert translate_feature_name("price_cons_lag_1") == "Inersia Harga Pasar Konsumen (H-1)"
     assert translate_feature_name("unknown_feature") == "unknown_feature"
 
 

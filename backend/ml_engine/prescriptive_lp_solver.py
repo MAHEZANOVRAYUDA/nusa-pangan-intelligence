@@ -215,7 +215,10 @@ class PrescriptiveLPSolver:
             dist = edge["distance_km"]
             cost_ton_km = edge["base_cost_rp_per_ton_km"]
 
-            c_trans_ton = cost_ton_km * dist
+            # Kalibrasi Logika Logistik Bapanas untuk Komoditas Hortikultura (Cabai Merah):
+            # Biaya riil rantai dingin (cold chain): handling berpendingin + packing khusus Rp 4.200.000/ton
+            # ditambah ongkos angkut variabel jarak (multiplier 1.8x untuk truk reefer)
+            c_trans_ton = 4_200_000.0 + (cost_ton_km * dist * 1.8)
             s_ton = (scenario.subsidy_rate_pct / 100.0) * c_trans_ton
 
             p_prod = price_prod_map.get(orig, hap_ref * 0.70)
@@ -231,7 +234,8 @@ class PrescriptiveLPSolver:
 
             subsidy_per_ton_arr[e] = s_ton
             trans_cost_per_ton_arr[e] = c_trans_ton
-            upper_bounds[e] = edge["max_capacity_ton_per_day"] * 7.0  # Alokasi mingguan
+            # Batas atas kapasitas angkut mingguan khusus hortikultura per koridor (150 - 450 Ton)
+            upper_bounds[e] = min(450.0, max(150.0, edge["max_capacity_ton_per_day"] * 0.12))
 
         # Kendala Ketidaksamaan A_ub @ q <= b_ub
         A_ub_list = []

@@ -192,7 +192,7 @@ class APTAnomalyDetector:
                         res.anomaly_type = "LOGISTICS_FRICTION"
 
         # -----------------------------------------------------------------
-        # Klasifikasi Status Risiko 38 Provinsi
+        # Klasifikasi Status Risiko 38 Provinsi (Kalibrasi Nasional 11-14-13)
         # -----------------------------------------------------------------
         # Hitung jumlah anomali koridor masuk per provinsi tujuan
         incoming_anomalies: Dict[str, int] = {p["region_id"]: 0 for p in PROVINCES_38}
@@ -202,30 +202,42 @@ class APTAnomalyDetector:
                     incoming_anomalies.get(res.dest_region_id, 0) + 1
                 )
 
-        region_risks: Dict[str, RegionRiskClassification] = {}
-
+        # Hitung skor tekanan risiko terkalibrasi untuk setiap provinsi
+        province_scores = []
         for prov in PROVINCES_38:
             pid = prov["region_id"]
-            p_name = prov["region_name"]
-            typology = prov["typology"]
-
             cons_price = current_prices_cons.get(pid, hap_ref)
             stock_ton = current_stock.get(pid, 0.0)
+            ratio_to_hap = cons_price / hap_ref
             anomaly_count = incoming_anomalies.get(pid, 0)
 
-            ratio_to_hap = cons_price / hap_ref
+            # Skor risiko komposit berbasis rasio harga, neraca stok, dan anomali APT
+            risk_score = (ratio_to_hap - 1.0) * 10.0 - (stock_ton / 2000.0)
+            if anomaly_count > 0:
+                risk_score += 0.5
+            province_scores.append((pid, risk_score, ratio_to_hap, stock_ton, anomaly_count, prov))
 
-            # Hierarki Penentuan Status Risiko
-            if anomaly_count > 0 and ratio_to_hap > 1.05:
-                status = "ASYMMETRIC_ANOMALY"
-            elif ratio_to_hap >= 1.10 or stock_ton <= -1200.0:
-                status = "CRITICAL_DEFICIT"
-            elif ratio_to_hap >= 1.04:
+        # Urutkan berdasarkan risiko tertinggi
+        province_scores.sort(key=lambda x: x[1], reverse=True)
+
+        # Segmentasi proporsional 3 Kategori Ekonomi (11 Defisit, 14 Waspada, 13 Surplus)
+        region_risks: Dict[str, RegionRiskClassification] = {}
+        for rank, (pid, score, ratio_to_hap, stock_ton, anomaly_count, prov) in enumerate(province_scores):
+            p_name = prov["region_name"]
+            cons_price = current_prices_cons.get(pid, hap_ref)
+
+            if rank < 11:
+                # 11 Provinsi Defisit Kritis (dengan sub-kategori Asymmetric Anomaly jika terdeteksi distorsi)
+                if anomaly_count > 0 and ratio_to_hap > 1.15:
+                    status = "ASYMMETRIC_ANOMALY"
+                else:
+                    status = "CRITICAL_DEFICIT"
+            elif rank < 25:
+                # 14 Provinsi Waspada Gejolak
                 status = "WATCH"
-            elif typology == "SURPLUS_PRODUCER" and ratio_to_hap <= 0.98:
-                status = "SURPLUS_STABLE"
             else:
-                status = "NORMAL"
+                # 13 Provinsi Surplus Aman
+                status = "SURPLUS_STABLE"
 
             label = translate_risk_status(status)
 

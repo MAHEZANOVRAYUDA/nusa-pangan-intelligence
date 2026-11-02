@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { ProvinceState, formatRupiah, formatTonnage } from "@/lib/api";
-import { Search, ArrowUpDown, AlertCircle, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { ProvinceState, formatRupiah } from "@/lib/api";
+import { Search, ShieldAlert, AlertCircle, CheckCircle2 } from "lucide-react";
 
 interface ProvinceTableProps {
   provincesState: ProvinceState[];
@@ -10,7 +10,7 @@ interface ProvinceTableProps {
   onSelectRegion: (regionId: string) => void;
 }
 
-type SortField = "price_desc" | "price_asc" | "risk_desc" | "name_asc";
+type SortField = "risk_desc" | "price_desc" | "price_asc" | "name_asc";
 
 export default function ProvinceTable({
   provincesState,
@@ -20,11 +20,12 @@ export default function ProvinceTable({
   const [searchQuery, setSearchQuery] = useState("");
   const [sortField, setSortField] = useState<SortField>("risk_desc");
 
+  // Bobot prioritas risiko ekonomi: Defisit Kritis & Anomali selalu paling atas
   const riskPriority: Record<string, number> = {
     CRITICAL_DEFICIT: 4,
-    ASYMMETRIC_ANOMALY: 3,
+    ASYMMETRIC_ANOMALY: 4,
     WATCH: 2,
-    NORMAL: 1,
+    NORMAL: 0,
     SURPLUS_STABLE: 0,
   };
 
@@ -53,7 +54,9 @@ export default function ProvinceTable({
         default: {
           const rA = riskPriority[a.risk_status] ?? 0;
           const rB = riskPriority[b.risk_status] ?? 0;
+          // Urutkan status tertinggi dulu (Defisit Kritis -> Waspada -> Surplus)
           if (rB !== rA) return rB - rA;
+          // Sekunder: harga konsumen tertinggi ke terendah
           return b.current_price_cons - a.current_price_cons;
         }
       }
@@ -62,40 +65,36 @@ export default function ProvinceTable({
     return list;
   }, [provincesState, searchQuery, sortField]);
 
-  const getBadge = (status: string, label: string) => {
+  const getBadge = (status: string) => {
     switch (status) {
       case "CRITICAL_DEFICIT":
         return (
-          <span className="inline-flex items-center gap-1 rounded bg-rose-950/80 px-1.5 py-0.5 text-[10px] font-medium text-rose-300 border border-rose-600/60">
-            <ShieldAlert className="w-2.5 h-2.5 text-rose-400" />
+          <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-red-400 border border-red-500/35 whitespace-nowrap">
+            <ShieldAlert className="w-2.5 h-2.5 text-red-400 shrink-0" />
             Defisit Kritis
           </span>
         );
       case "ASYMMETRIC_ANOMALY":
         return (
-          <span className="inline-flex items-center gap-1 rounded bg-pink-950/80 px-1.5 py-0.5 text-[10px] font-medium text-pink-300 border border-pink-600/60">
-            <AlertCircle className="w-2.5 h-2.5 text-pink-400" />
+          <span className="inline-flex items-center gap-1 rounded bg-red-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-red-400 border border-red-500/35 whitespace-nowrap">
+            <AlertCircle className="w-2.5 h-2.5 text-red-400 shrink-0" />
             Anomali APT
           </span>
         );
       case "WATCH":
         return (
-          <span className="inline-flex items-center gap-1 rounded bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-600/60">
-            <AlertCircle className="w-2.5 h-2.5 text-amber-400" />
+          <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-amber-400 border border-amber-500/35 whitespace-nowrap">
+            <AlertCircle className="w-2.5 h-2.5 text-amber-400 shrink-0" />
             Waspada
           </span>
         );
       case "SURPLUS_STABLE":
-        return (
-          <span className="inline-flex items-center gap-1 rounded bg-emerald-950/80 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300 border border-emerald-600/60">
-            <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400" />
-            Surplus
-          </span>
-        );
+      case "NORMAL":
       default:
         return (
-          <span className="inline-flex items-center rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 border border-slate-700">
-            Stabil
+          <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9.5px] font-semibold text-emerald-400 border border-emerald-500/35 whitespace-nowrap">
+            <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
+            Surplus
           </span>
         );
     }
@@ -112,13 +111,13 @@ export default function ProvinceTable({
             placeholder="Cari 38 provinsi..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-2.5 py-1 text-xs bg-slate-900 border border-slate-700/80 rounded text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors"
+            className="w-full pl-8 pr-2.5 py-1 text-xs bg-slate-900 border border-slate-700/80 rounded text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
           />
         </div>
         <select
           value={sortField}
           onChange={(e) => setSortField(e.target.value as SortField)}
-          className="text-[11px] bg-slate-900 border border-slate-700/80 rounded px-2 py-1 text-slate-300 focus:outline-none focus:border-sky-500 cursor-pointer"
+          className="text-[11px] bg-slate-900 border border-slate-700/80 rounded px-2 py-1 text-slate-300 focus:outline-none focus:border-emerald-500 cursor-pointer font-medium"
         >
           <option value="risk_desc">Prioritas Risiko</option>
           <option value="price_desc">Harga Tertinggi</option>
@@ -127,15 +126,15 @@ export default function ProvinceTable({
         </select>
       </div>
 
-      {/* Table Header */}
-      <div className="grid grid-cols-12 px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-        <div className="col-span-5">Provinsi</div>
-        <div className="col-span-3 text-right">Harga Riil</div>
-        <div className="col-span-2 text-right">H+7 P50</div>
-        <div className="col-span-2 text-center">Status</div>
+      {/* Table Header: Calibrated Layout Tanpa Tabrakan Kolom */}
+      <div className="grid grid-cols-[1fr_80px_74px_88px] gap-1 px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[10px] font-semibold text-slate-400 uppercase tracking-wider items-center whitespace-nowrap">
+        <div>Provinsi</div>
+        <div className="text-right">Harga Riil</div>
+        <div className="text-right">H+7 P50</div>
+        <div className="text-center">Status</div>
       </div>
 
-      {/* Table Body */}
+      {/* Table Body: Smooth Scroll & Row Highlight */}
       <div className="flex-1 overflow-y-auto divide-y divide-slate-800/50">
         {filteredAndSorted.map((p) => {
           const isSelected = p.region_id === selectedRegionId;
@@ -143,27 +142,35 @@ export default function ProvinceTable({
             <div
               key={p.region_id}
               onClick={() => onSelectRegion(p.region_id)}
-              className={`grid grid-cols-12 px-3 py-2 text-xs items-center cursor-pointer transition-colors ${
+              className={`grid grid-cols-[1fr_80px_74px_88px] gap-1 px-3 py-2 text-xs items-center cursor-pointer transition-colors ${
                 isSelected
-                  ? "bg-sky-950/60 border-l-2 border-sky-400 text-slate-100"
+                  ? "bg-emerald-950/40 border-l-2 border-emerald-400 text-slate-100"
                   : "hover:bg-slate-900/60 text-slate-300"
               }`}
             >
-              <div className="col-span-5 flex flex-col min-w-0 pr-1">
-                <span className="font-medium truncate text-[12px]">{p.region_name}</span>
-                <span className="text-[10px] text-slate-500 truncate">{p.island_group}</span>
+              {/* Kolom 1: Nama Provinsi */}
+              <div className="flex flex-col min-w-0 pr-1">
+                <span className="font-semibold truncate text-[11.5px] text-slate-200">
+                  {p.region_name}
+                </span>
+                <span className="text-[9.5px] text-slate-500 truncate">
+                  {p.island_group}
+                </span>
               </div>
 
-              <div className="col-span-3 text-right font-mono tabular-nums text-[11px] font-semibold text-slate-200">
-                {formatRupiah(p.current_price_cons)}
+              {/* Kolom 2: Harga Riil */}
+              <div className="text-right font-mono tabular-nums text-[11px] font-semibold text-slate-200 whitespace-nowrap">
+                {formatRupiah(p.current_price_cons, "")}
               </div>
 
-              <div className="col-span-2 text-right font-mono tabular-nums text-[10px] text-emerald-400">
+              {/* Kolom 3: H+7 Prediksi P50 */}
+              <div className="text-right font-mono tabular-nums text-[10.5px] font-semibold text-emerald-400 whitespace-nowrap">
                 {formatRupiah(p.pred_price_p50, "")}
               </div>
 
-              <div className="col-span-2 flex justify-center">
-                {getBadge(p.risk_status, p.risk_label)}
+              {/* Kolom 4: Badge Status Risiko */}
+              <div className="flex justify-center shrink-0">
+                {getBadge(p.risk_status)}
               </div>
             </div>
           );
@@ -178,4 +185,3 @@ export default function ProvinceTable({
     </div>
   );
 }
-

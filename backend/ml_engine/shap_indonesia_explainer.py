@@ -84,20 +84,24 @@ class IndonesianShapExplainer:
             val_rp = float(shap_vec[i])
             feat_val = float(X[0, i])
 
-            # Label resmi Bahasa Indonesia
+            # Label resmi Bahasa Indonesia (Standar Bapanas & Kemendagri)
             policy_label = translate_feature_name(feat_key)
 
-            # Tambahkan konteks khusus untuk fitur utama jika relevan
+            # Tambahkan penegasan label khusus untuk pilar utama
             if feat_key == "spatial_lag_price":
-                policy_label = "Rambatan Kenaikan Harga dari Provinsi Pemasok"
-            elif feat_key == "rainfall_mm":
-                policy_label = "Gangguan Curah Hujan Ekstrem Sentra Produksi (BMKG)"
+                policy_label = "Rambatan Harga Provinsi Pemasok"
+            elif feat_key == "price_cons_lag_1":
+                policy_label = "Inersia Harga Pasar Konsumen (H-1)"
+            elif feat_key == "day_of_year":
+                policy_label = "Siklus Musiman & Kalender Tanam"
             elif feat_key == "ndvi_zonal_mean":
-                policy_label = "Kondisi Fase Pertumbuhan Tanaman Sentra (NDVI Satelit)"
-            elif feat_key == "is_weekend":
-                policy_label = "Fluktuasi Permintaan Akhir Pekan Pasar Tradisional"
+                policy_label = "Indeks Vegetasi Sentra (NDVI Satelit)"
             elif feat_key == "price_spread_pct":
-                policy_label = "Tingkat Disparitas Margin Produsen-Konsumen"
+                policy_label = "Disparitas Margin Petani-Pedagang"
+            elif feat_key == "price_cons_lag_3":
+                policy_label = "Tren Pergerakan Harga Mingguan (H-3)"
+            elif feat_key == "rainfall_mm":
+                policy_label = "Curah Hujan Sentra Produksi (BMKG)"
 
             direction = "UP" if val_rp >= 0 else "DOWN"
             sign_char = "+" if val_rp >= 0 else "-"

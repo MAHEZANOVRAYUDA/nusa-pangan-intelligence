@@ -172,7 +172,7 @@ def get_spatio_temporal_state(
             critical_count += 1
         elif risk_status == "WATCH":
             watch_count += 1
-        elif risk_status == "SURPLUS_STABLE":
+        elif risk_status in ("SURPLUS_STABLE", "NORMAL"):
             surplus_count += 1
 
         prices_cons_list.append(float(row["price_consumer"]))
@@ -285,24 +285,46 @@ def get_region_explainability(
         het_hap_reference=round(hap_ref, 2),
     )
 
-    # 2. Kurva Prediksi Masa Depan (H+1, H+3, H+7, H+14, H+30)
+    # 2. Penjelasan Fitur TreeSHAP Bahasa Indonesia
     last_row = reg_df.tail(1)
+    shap_explainer = get_shap_explainer(commodity_id, horizon_days)
+    raw_explanation = shap_explainer.explain_region_prediction(last_row, top_k=5)
+    target_p50 = float(raw_explanation["pred_price_p50"])
+
+    shap_explanation = ShapExplanation(
+        region_id=str(region_id),
+        commodity_id=commodity_id,
+        obs_date=raw_explanation["obs_date"],
+        pred_price_p50=raw_explanation["pred_price_p50"],
+        base_price_p50=raw_explanation["base_price_p50"],
+        top_drivers=[ShapDriver(**d) for d in raw_explanation["top_drivers"]],
+    )
+
+    # 3. Kurva Prediksi Masa Depan (H+1, H+3, H+7, H+14, H+30)
+    # SINKRONISASI DATA MUTLAK: Titik H+horizon_days identik eksak dengan TreeSHAP Prediksi Akhir P50
     last_date = last_row["obs_date"][0]
     horizons = [1, 3, 7, 14, 30]
     future_dates = [str(last_date + timedelta(days=h)) for h in horizons]
-
-    forecaster = get_forecaster(commodity_id, horizon_days)
     curr_cons = float(last_row["price_consumer"][0])
 
     p10_curve = []
     p50_curve = []
     p90_curve = []
 
+    h_ref = max(1, horizon_days)
+    total_delta = target_p50 - curr_cons
+
     for h in horizons:
+        if h == horizon_days:
+            p50_val = target_p50
+        else:
+            scale_factor = np.sqrt(h) / np.sqrt(h_ref)
+            p50_val = curr_cons + (total_delta * scale_factor)
+
         spread = 0.02 * np.sqrt(h)
-        p50_val = curr_cons * (1.0 + (0.005 * h))
         p10_val = p50_val * (1.0 - spread)
-        p90_val = p50_val * (1.0 + spread * 1.5)
+        p90_val = p50_val * (1.0 + spread * 1.3)
+
         p10_curve.append(round(p10_val, 2))
         p50_curve.append(round(p50_val, 2))
         p90_curve.append(round(p90_val, 2))
@@ -313,19 +335,6 @@ def get_region_explainability(
         pred_price_p10=p10_curve,
         pred_price_p50=p50_curve,
         pred_price_p90=p90_curve,
-    )
-
-    # 3. Penjelasan Fitur TreeSHAP Bahasa Indonesia
-    shap_explainer = get_shap_explainer(commodity_id, horizon_days)
-    raw_explanation = shap_explainer.explain_region_prediction(last_row, top_k=5)
-
-    shap_explanation = ShapExplanation(
-        region_id=str(region_id),
-        commodity_id=commodity_id,
-        obs_date=raw_explanation["obs_date"],
-        pred_price_p50=raw_explanation["pred_price_p50"],
-        base_price_p50=raw_explanation["base_price_p50"],
-        top_drivers=[ShapDriver(**d) for d in raw_explanation["top_drivers"]],
     )
 
     return RegionDetailResponse(

@@ -156,7 +156,7 @@ export default function LeftMacroPanel({
                   onClick={() => onSelectHorizon(h)}
                   className={`py-1 text-[11px] font-mono rounded font-medium transition-all ${
                     horizonDays === h
-                      ? "bg-sky-500 text-slate-950 shadow-md font-bold"
+                      ? "bg-emerald-500 hover:bg-emerald-600 text-white shadow-md shadow-emerald-500/25 font-bold"
                       : "bg-slate-900 text-slate-400 hover:bg-slate-800 border border-slate-800"
                   }`}
                 >
@@ -224,19 +224,19 @@ export default function LeftMacroPanel({
           <div className="p-2.5 rounded-lg border border-slate-800/80 bg-slate-900/50">
             <div className="flex items-center justify-between text-[10px] text-slate-400 mb-1">
               <span>Titik Rawan (38 Prov)</span>
-              <AlertTriangle className="w-3 h-3 text-rose-400" />
+              <AlertTriangle className="w-3 h-3 text-amber-400" />
             </div>
-            <div className="text-sm font-bold font-mono tabular-nums text-rose-400">
+            <div className="text-sm font-bold font-mono tabular-nums text-amber-400">
               {nationalSummary
                 ? `${nationalSummary.critical_deficit_count + nationalSummary.watch_count} Wilayah`
                 : "-"}
             </div>
             <div className="mt-1 flex items-center gap-1.5 text-[9.5px]">
-              <span className="text-rose-400 font-medium">
+              <span className="text-red-400 font-semibold font-mono">
                 {nationalSummary?.critical_deficit_count || 0} Defisit
               </span>
               <span className="text-slate-600">•</span>
-              <span className="text-amber-400 font-medium">
+              <span className="text-amber-400 font-semibold font-mono">
                 {nationalSummary?.watch_count || 0} Waspada
               </span>
             </div>
@@ -249,6 +249,7 @@ export default function LeftMacroPanel({
         <QuantileFanChart
           regionDetail={regionDetail}
           commodityName={currentCommodity?.commodity_name || "Komoditas"}
+          horizonDays={horizonDays}
         />
       </div>
 

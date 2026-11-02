@@ -17,9 +17,14 @@ import { RegionDetailResponse, formatRupiah } from "@/lib/api";
 interface QuantileFanChartProps {
   regionDetail: RegionDetailResponse | null;
   commodityName: string;
+  horizonDays?: number;
 }
 
-export default function QuantileFanChart({ regionDetail, commodityName }: QuantileFanChartProps) {
+export default function QuantileFanChart({
+  regionDetail,
+  commodityName,
+  horizonDays = 7,
+}: QuantileFanChartProps) {
   if (!regionDetail) {
     return (
       <div className="h-48 w-full flex items-center justify-center border border-slate-800/80 bg-slate-900/40 rounded-lg text-xs text-slate-500">
@@ -30,6 +35,13 @@ export default function QuantileFanChart({ regionDetail, commodityName }: Quanti
 
   const { history_series, forecast_curve, region_name } = regionDetail;
   const hetRef = history_series.het_hap_reference || 55000;
+
+  // Nilai eksak P50 pada horizon aktif untuk sinkronisasi mutlak
+  const hIdx = forecast_curve.horizons.indexOf(horizonDays);
+  const activeP50Value =
+    hIdx !== -1
+      ? forecast_curve.pred_price_p50[hIdx]
+      : forecast_curve.pred_price_p50[0] || null;
 
   // Build chart dataset combining history (last 14 days) and forecast (horizons H+1..H+14)
   const chartData: any[] = [];
@@ -82,25 +94,33 @@ export default function QuantileFanChart({ regionDetail, commodityName }: Quanti
 
   return (
     <div className="w-full rounded-lg border border-slate-800/80 bg-slate-950/60 p-3 backdrop-blur-sm">
-      <div className="flex items-center justify-between mb-2">
-        <div>
-          <div className="text-xs font-semibold text-slate-200">
-            Proyeksi Probabilistik ST-GCN: {region_name}
+      {/* Header & Legenda Bertingkat (Mencegah Tabrakan Teks) */}
+      <div className="flex flex-col gap-1.5 mb-2.5">
+        <div className="flex items-center justify-between">
+          <div className="text-xs font-semibold text-slate-100 flex items-center gap-1.5">
+            <span>Proyeksi Probabilistik ST-GCN: {region_name}</span>
           </div>
-          <div className="text-[10px] text-slate-400">
-            {commodityName} • Fan Chart Kuantil (P10 - P50 - P90)
-          </div>
+          {activeP50Value !== null && (
+            <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono text-[11px] font-semibold">
+              H+{horizonDays}: {formatRupiah(activeP50Value)}
+            </span>
+          )}
         </div>
-        <div className="flex items-center gap-3 text-[10px]">
-          <span className="flex items-center gap-1 text-slate-300">
-            <span className="w-2 h-0.5 bg-sky-400 inline-block"></span> Historis
+        <div className="flex items-center justify-between text-[10px]">
+          <span className="text-slate-400 font-medium">
+            Fan Chart Kuantil (Historis & H+{horizonDays})
           </span>
-          <span className="flex items-center gap-1 text-emerald-400">
-            <span className="w-2 h-0.5 bg-emerald-400 inline-block"></span> P50 Median
-          </span>
-          <span className="flex items-center gap-1 text-amber-400">
-            <span className="w-2 h-2 bg-amber-500/20 border border-amber-500/60 inline-block"></span> Pita Risiko P10-P90
-          </span>
+          <div className="flex items-center gap-2.5 text-[9.5px]">
+            <span className="flex items-center gap-1 text-slate-300">
+              <span className="w-2.5 h-0.5 bg-sky-400 inline-block"></span> Aktual
+            </span>
+            <span className="flex items-center gap-1 text-emerald-400">
+              <span className="w-2.5 h-0.5 bg-emerald-400 inline-block"></span> P50
+            </span>
+            <span className="flex items-center gap-1 text-amber-400">
+              <span className="w-2 h-2 bg-amber-500/20 border border-amber-500/60 inline-block rounded-xs"></span> P10-P90
+            </span>
+          </div>
         </div>
       </div>
 

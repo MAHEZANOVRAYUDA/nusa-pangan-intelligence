@@ -40,6 +40,7 @@ export default function TacticalMap({
   const [geojsonData, setGeojsonData] = useState<any>(null);
   const [tooltip, setTooltip] = useState<TooltipInfo | null>(null);
   const [colorMode, setColorMode] = useState<"risk" | "island">("risk");
+  const [arcFilter, setArcFilter] = useState<"top8" | "apt" | "prescriptive">("top8");
 
   // Map province state for fast lookup
   const stateMap = useMemo(() => {
@@ -67,7 +68,7 @@ export default function TacticalMap({
       .catch((err) => console.error("Gagal memuat GeoJSON 38 Provinsi:", err));
   }, []);
 
-  // Initialize MapLibre
+  // Initialize MapLibre with strict camera lock to Indonesian archipelago
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
@@ -77,11 +78,15 @@ export default function TacticalMap({
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: openFreeMapDark,
-      center: [118.0, -2.5], // Centered at Nusantara Axis
-      zoom: 4.6,
-      minZoom: 3.5,
+      center: [118.0, -2.4], // Kunci pusat kepulauan Indonesia
+      zoom: 4.8,
+      minZoom: 4.2,
       maxZoom: 10,
-      pitch: 35, // 3D tilt perspective for arcs
+      maxBounds: [
+        [94.0, -11.5], // Barat Daya (Samudera Hindia / Sabang)
+        [142.0, 6.5],  // Timur Laut (Laut Natuna / Merauke)
+      ],
+      pitch: 30, // Sudut pandang taktis elegan
       bearing: 0,
       attributionControl: false,
     });
@@ -119,7 +124,7 @@ export default function TacticalMap({
   useEffect(() => {
     if (!overlayRef.current || !geojsonData) return;
 
-    // Layer 1: 38 Provinces Choropleth
+    // Layer 1: 38 Provinces Choropleth (Matte Transparent: 0.35 normal, 0.55 selected)
     const choroplethLayer = new GeoJsonLayer({
       id: "provinces-choropleth",
       data: geojsonData,
@@ -132,55 +137,58 @@ export default function TacticalMap({
         const rId = f.properties.region_id;
         const meta = metaMap.get(rId);
         const st = stateMap.get(rId);
+        const isSelected = rId === selectedRegionId;
+        const alpha = isSelected ? 140 : 89; // 0.55 saat dipilih, 0.35 normal (matte transparan)
 
         // Mode 1: Pewarnaan Berdasarkan Gugus Wilayah Kepulauan
         if (colorMode === "island" && meta) {
           switch (meta.island_group) {
             case "Sumatera":
-              return [37, 99, 235, 175]; // Royal Blue
+              return [37, 99, 235, alpha];
             case "Jawa-Bali":
-              return [13, 148, 136, 175]; // Teal Emerald
+              return [13, 148, 136, alpha];
             case "Nusa Tenggara":
-              return [217, 119, 6, 175]; // Amber Ochre
+              return [217, 119, 6, alpha];
             case "Kalimantan":
-              return [16, 185, 129, 175]; // Mint Green
+              return [16, 185, 129, alpha];
             case "Sulawesi":
-              return [147, 51, 234, 175]; // Vivid Violet
+              return [147, 51, 234, alpha];
             case "Maluku-Papua":
-              return [225, 29, 72, 175]; // Rose Crimson
+              return [225, 29, 72, alpha];
             default:
-              return [71, 85, 105, 150];
+              return [71, 85, 105, alpha];
           }
         }
 
-        // Mode 2: Pewarnaan Berdasarkan Status Risiko Pangan
-        if (!st) return [30, 41, 59, 140]; // Slate base
+        // Mode 2: Pewarnaan Berdasarkan 3 Kategori Status Risiko Pangan
+        if (!st) return [30, 41, 59, alpha];
 
         switch (st.risk_status) {
           case "CRITICAL_DEFICIT":
-            return [239, 68, 68, 195]; // Crimson Red
+            return [239, 68, 68, alpha]; // Coral Red (#EF4444)
           case "ASYMMETRIC_ANOMALY":
-            return [244, 63, 94, 215]; // Rose Magenta
+            return [244, 63, 94, alpha]; // Rose Coral
           case "WATCH":
-            return [245, 158, 11, 185]; // Amber Warning
+            return [245, 158, 11, alpha]; // Amber Warning (#F59E0B)
           case "SURPLUS_STABLE":
-            return [16, 185, 129, 175]; // Emerald Surplus
+          case "NORMAL":
+            return [16, 185, 129, alpha]; // Institutional Emerald (#10B981)
           default:
-            return [30, 41, 59, 150]; // Normal Slate
+            return [16, 185, 129, alpha];
         }
       },
       getLineColor: (f: any) => {
         const rId = f.properties.region_id;
         if (rId === selectedRegionId) {
-          return [56, 189, 248, 255]; // Sky Blue glow
+          return [56, 189, 248, 255]; // Sky Blue glow seleksi
         }
-        return [71, 85, 105, 160]; // Crisp Muted border
+        return [255, 255, 255, 50]; // 1px solid rgba(255,255,255,0.2)
       },
       getLineWidth: (f: any) => {
-        return f.properties.region_id === selectedRegionId ? 3.5 : 1.2;
+        return f.properties.region_id === selectedRegionId ? 2.5 : 1.0;
       },
       updateTriggers: {
-        getFillColor: [stateMap, metaMap, colorMode],
+        getFillColor: [stateMap, metaMap, colorMode, selectedRegionId],
         getLineColor: [selectedRegionId],
         getLineWidth: [selectedRegionId],
       },
@@ -195,11 +203,14 @@ export default function TacticalMap({
           const st = stateMap.get(rId);
           const meta = metaMap.get(rId);
 
-          let badgeColor = "bg-slate-700 text-slate-200";
-          if (st?.risk_status === "CRITICAL_DEFICIT") badgeColor = "bg-rose-900/80 text-rose-200 border-rose-500";
-          else if (st?.risk_status === "ASYMMETRIC_ANOMALY") badgeColor = "bg-pink-900/80 text-pink-200 border-pink-500";
-          else if (st?.risk_status === "WATCH") badgeColor = "bg-amber-900/80 text-amber-200 border-amber-500";
-          else if (st?.risk_status === "SURPLUS_STABLE") badgeColor = "bg-emerald-900/80 text-emerald-200 border-emerald-500";
+          let badgeColor = "bg-slate-700 text-slate-200 border-slate-600";
+          if (st?.risk_status === "CRITICAL_DEFICIT" || st?.risk_status === "ASYMMETRIC_ANOMALY") {
+            badgeColor = "bg-red-500/20 text-red-400 border border-red-500/40";
+          } else if (st?.risk_status === "WATCH") {
+            badgeColor = "bg-amber-500/20 text-amber-400 border border-amber-500/40";
+          } else if (st?.risk_status === "SURPLUS_STABLE" || st?.risk_status === "NORMAL") {
+            badgeColor = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+          }
 
           setTooltip({
             x: info.x,
@@ -207,7 +218,7 @@ export default function TacticalMap({
             type: "province",
             title: info.object.properties.region_name,
             subtitle: meta ? `${meta.island_group} • ${meta.typology}` : undefined,
-            badge: st?.risk_label || "Normal",
+            badge: st?.risk_label || "Surplus Aman",
             badgeColor,
             details: [
               { label: "Harga Konsumen", value: st ? formatRupiah(st.current_price_cons) : "-" },
@@ -222,111 +233,137 @@ export default function TacticalMap({
       },
     });
 
-    // Layer 2: APT Anomalies Arcs (Crimson Red Pulsing Arcs)
-    const aptArcs = anomalousCorridors
-      .filter((c) => c.is_anomaly)
-      .map((c) => {
-        const origin = metaMap.get(c.origin_region_id);
-        const dest = metaMap.get(c.dest_region_id);
-        return {
-          ...c,
-          originCoord: origin ? [origin.centroid_lon, origin.centroid_lat] : [0, 0],
-          destCoord: dest ? [dest.centroid_lon, dest.centroid_lat] : [0, 0],
-        };
-      })
-      .filter((c) => c.originCoord[0] !== 0 && c.destCoord[0] !== 0);
+    // Layer 2: Filter Busur Geospasial (Top 8, APT Anomali, atau Rute Operasi Pasar Preskriptif)
+    const layers: any[] = [choroplethLayer];
 
-    const aptArcLayer = new ArcLayer({
-      id: "apt-anomalies-arc",
-      data: aptArcs,
-      pickable: true,
-      getSourcePosition: (d: any) => d.originCoord,
-      getTargetPosition: (d: any) => d.destCoord,
-      getSourceColor: [239, 68, 68, 220],
-      getTargetColor: [244, 63, 94, 255],
-      getWidth: 3.2,
-      getHeight: 0.45,
-      onHover: (info: any) => {
-        if (info.object) {
-          const d = info.object;
-          setTooltip({
-            x: info.x,
-            y: info.y,
-            type: "corridor",
-            title: `Anomali APT: ${d.origin_name} → ${d.dest_name}`,
-            subtitle: `Moda: ${d.transport_mode} • Jarak: ${d.distance_km} Km`,
-            badge: d.anomaly_type,
-            badgeColor: "bg-rose-950 text-rose-300 border border-rose-600",
-            details: [
-              { label: "Z-Score Asimetri", value: `${d.apt_zscore > 0 ? "+" : ""}${d.apt_zscore.toFixed(2)}σ` },
-              { label: "Ekses Margin Monopolistik", value: formatRupiah(d.margin_excess_rp) },
-              { label: "Indikasi Pasar", value: "Eksploitasi Margin Pedagang Besar" },
-            ],
-          });
-        } else if (!info.picked) {
-          setTooltip((prev) => (prev?.type === "corridor" ? null : prev));
-        }
-      },
-    });
+    // Busur 1: Anomali Pasar (APT) - Merah Koral dengan lebar 1.5 - 3.0px
+    if (arcFilter === "apt" || arcFilter === "top8") {
+      const aptArcs = anomalousCorridors
+        .filter((c) => c.is_anomaly)
+        .slice(0, arcFilter === "top8" ? 4 : 20)
+        .map((c) => {
+          const origin = metaMap.get(c.origin_region_id);
+          const dest = metaMap.get(c.dest_region_id);
+          return {
+            ...c,
+            originCoord: origin ? [origin.centroid_lon, origin.centroid_lat] : [0, 0],
+            destCoord: dest ? [dest.centroid_lon, dest.centroid_lat] : [0, 0],
+          };
+        })
+        .filter((c) => c.originCoord[0] !== 0 && c.destCoord[0] !== 0);
 
-    // Layer 3: Prescriptive Dispatch Routes (Cyan Electric Arcs)
-    const dispatchArcs = dispatchRoutes
-      .map((r) => {
-        const origin = metaMap.get(r.origin_region_id);
-        const dest = metaMap.get(r.dest_region_id);
-        return {
-          ...r,
-          originCoord: origin ? [origin.centroid_lon, origin.centroid_lat] : [0, 0],
-          destCoord: dest ? [dest.centroid_lon, dest.centroid_lat] : [0, 0],
-        };
-      })
-      .filter((r) => r.originCoord[0] !== 0 && r.destCoord[0] !== 0);
+      if (aptArcs.length > 0) {
+        layers.push(
+          new ArcLayer({
+            id: "apt-anomalies-arc",
+            data: aptArcs,
+            pickable: true,
+            getSourcePosition: (d: any) => d.originCoord,
+            getTargetPosition: (d: any) => d.destCoord,
+            getSourceColor: [239, 68, 68, 190],
+            getTargetColor: [244, 63, 94, 230],
+            getWidth: 2.2,
+            getHeight: 0.45,
+            onHover: (info: any) => {
+              if (info.object) {
+                const d = info.object;
+                setTooltip({
+                  x: info.x,
+                  y: info.y,
+                  type: "corridor",
+                  title: `Anomali APT: ${d.origin_name} → ${d.dest_name}`,
+                  subtitle: `Moda: ${d.transport_mode} • Jarak: ${d.distance_km} Km`,
+                  badge: d.anomaly_type || "Anomali Margin",
+                  badgeColor: "bg-red-500/20 text-red-400 border border-red-500/40",
+                  details: [
+                    { label: "Z-Score Asimetri", value: `${d.apt_zscore > 0 ? "+" : ""}${d.apt_zscore.toFixed(2)}σ` },
+                    { label: "Ekses Margin Monopolistik", value: formatRupiah(d.margin_excess_rp) },
+                    { label: "Indikasi Pasar", value: "Eksploitasi Margin Pedagang Besar" },
+                  ],
+                });
+              } else if (!info.picked) {
+                setTooltip((prev) => (prev?.type === "corridor" ? null : prev));
+              }
+            },
+          })
+        );
+      }
+    }
 
-    const dispatchArcLayer = new ArcLayer({
-      id: "prescriptive-dispatch-arc",
-      data: dispatchArcs,
-      pickable: true,
-      getSourcePosition: (d: any) => d.originCoord,
-      getTargetPosition: (d: any) => d.destCoord,
-      getSourceColor: [16, 185, 129, 240], // Emerald Origin
-      getTargetColor: [6, 182, 212, 255], // Cyan Electric Destination
-      getWidth: (d: any) => Math.max(2.5, Math.min(8, (d.recommended_tonnage / 600) * 5)),
-      getHeight: 0.6,
-      onHover: (info: any) => {
-        if (info.object) {
-          const d = info.object;
-          setTooltip({
-            x: info.x,
-            y: info.y,
-            type: "dispatch",
-            title: `Rute Distribusi: ${d.origin_region_name} → ${d.dest_region_name}`,
-            subtitle: `Moda: ${d.transport_mode} • Jarak: ${d.distance_km} Km`,
-            badge: "Rekomendasi Preskriptif",
-            badgeColor: "bg-cyan-950 text-cyan-300 border border-cyan-500",
-            details: [
-              { label: "Volume Mobilisasi", value: formatTonnage(d.recommended_tonnage) },
-              { label: "Subsidi Dialokasikan", value: formatRupiah(d.total_subsidy_allocated_rp, "") },
-              { label: "Subsidi Per Kg", value: formatRupiah(d.unit_subsidy_rp_per_kg) },
-              { label: "Estimasi Reduksi Disparitas", value: `-${d.expected_price_drop_pct.toFixed(1)}%` },
-            ],
-          });
-        } else if (!info.picked) {
-          setTooltip((prev) => (prev?.type === "dispatch" ? null : prev));
-        }
-      },
-    });
+    // Busur 2: Rute Operasi Pasar Preskriptif (HiGHS) - Emerald ke Sky Blue
+    if (arcFilter === "prescriptive" || arcFilter === "top8") {
+      const maxRoutes = arcFilter === "top8" ? 4 : 12;
+      const dispatchArcs = dispatchRoutes
+        .slice(0, maxRoutes)
+        .map((r) => {
+          const origin = metaMap.get(r.origin_region_id);
+          const dest = metaMap.get(r.dest_region_id);
+          return {
+            ...r,
+            originCoord: origin ? [origin.centroid_lon, origin.centroid_lat] : [0, 0],
+            destCoord: dest ? [dest.centroid_lon, dest.centroid_lat] : [0, 0],
+          };
+        })
+        .filter((r) => r.originCoord[0] !== 0 && r.destCoord[0] !== 0);
 
-    overlayRef.current.setProps({
-      layers: [choroplethLayer, aptArcLayer, dispatchArcLayer],
-    });
-  }, [geojsonData, stateMap, metaMap, selectedRegionId, anomalousCorridors, dispatchRoutes, colorMode, onSelectRegion]);
+      if (dispatchArcs.length > 0) {
+        layers.push(
+          new ArcLayer({
+            id: "prescriptive-dispatch-arc",
+            data: dispatchArcs,
+            pickable: true,
+            getSourcePosition: (d: any) => d.originCoord,
+            getTargetPosition: (d: any) => d.destCoord,
+            getSourceColor: [16, 185, 129, 210], // Institutional Emerald Origin
+            getTargetColor: [56, 189, 248, 240], // Muted Sky Blue Destination
+            getWidth: (d: any) => Math.max(1.8, Math.min(3.5, (d.recommended_tonnage / 400) * 3)),
+            getHeight: 0.55,
+            onHover: (info: any) => {
+              if (info.object) {
+                const d = info.object;
+                setTooltip({
+                  x: info.x,
+                  y: info.y,
+                  type: "dispatch",
+                  title: `Rute Fasilitasi: ${d.origin_region_name} → ${d.dest_region_name}`,
+                  subtitle: `Moda: ${d.transport_mode} • Jarak: ${d.distance_km} Km`,
+                  badge: "FDP Preskriptif",
+                  badgeColor: "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40",
+                  details: [
+                    { label: "Volume Mobilisasi", value: formatTonnage(d.recommended_tonnage) },
+                    { label: "Subsidi SOA", value: formatRupiah(d.total_subsidy_allocated_rp, "") },
+                    { label: "Subsidi Per Kg", value: formatRupiah(d.unit_subsidy_rp_per_kg) },
+                    { label: "Estimasi Reduksi Disparitas", value: `-${d.expected_price_drop_pct.toFixed(1)}%` },
+                  ],
+                });
+              } else if (!info.picked) {
+                setTooltip((prev) => (prev?.type === "dispatch" ? null : prev));
+              }
+            },
+          })
+        );
+      }
+    }
+
+    overlayRef.current.setProps({ layers });
+  }, [
+    geojsonData,
+    stateMap,
+    metaMap,
+    selectedRegionId,
+    anomalousCorridors,
+    dispatchRoutes,
+    colorMode,
+    arcFilter,
+    onSelectRegion,
+  ]);
 
   const handleResetCamera = () => {
     if (!mapRef.current) return;
     mapRef.current.flyTo({
-      center: [118.0, -2.5],
-      zoom: 4.6,
-      pitch: 35,
+      center: [118.0, -2.4],
+      zoom: 4.8,
+      pitch: 30,
       bearing: 0,
       duration: 1200,
       essential: true,
@@ -338,18 +375,58 @@ export default function TacticalMap({
       {/* Map Container */}
       <div ref={mapContainerRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Top Floating Tactical Controls */}
+      {/* Top Center Segmented Arc Filter (Issue 2) */}
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg p-1 shadow-2xl text-[11px]">
+        <div className="px-3 py-1 text-[10.5px] font-medium text-slate-400 flex items-center gap-1.5 border-r border-slate-800 pr-3 mr-1">
+          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Cakupan Nasional: 38 Prov & 24 Koridor</span>
+        </div>
+        <button
+          onClick={() => setArcFilter("top8")}
+          className={`px-3 py-1 rounded font-medium transition-all ${
+            arcFilter === "top8"
+              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+          title="Tampilkan koridor logistik perdagangan pangan prioritas"
+        >
+          Koridor Prioritas (Top 8)
+        </button>
+        <button
+          onClick={() => setArcFilter("apt")}
+          className={`px-3 py-1 rounded font-medium transition-all ${
+            arcFilter === "apt"
+              ? "bg-red-500/20 text-red-300 border border-red-500/40 shadow-sm"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+          title="Tampilkan jalur transmisi harga dengan asimetri monopolistik"
+        >
+          Busur Anomali Pasar (APT)
+        </button>
+        <button
+          onClick={() => setArcFilter("prescriptive")}
+          className={`px-3 py-1 rounded font-medium transition-all ${
+            arcFilter === "prescriptive"
+              ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+          title="Tampilkan rute intervensi Fasilitasi Distribusi Pangan hasil solver"
+        >
+          Rute Operasi Pasar (HiGHS)
+        </button>
+      </div>
+
+      {/* Top Right Controls (Island Group & Camera Reset) */}
       <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
-        {/* Toggle Mode Pewarnaan Wilayah */}
         <div className="flex items-center bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg p-1 shadow-2xl text-[11px]">
           <button
             onClick={() => setColorMode("risk")}
             className={`px-2.5 py-1 rounded font-medium transition-all ${
               colorMode === "risk"
-                ? "bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-sm"
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
             }`}
-            title="Warna peta berdasarkan rasio disparitas & HAP pangan"
+            title="Warna peta berdasarkan status risiko 3 kategori Bapanas"
           >
             Status Risiko
           </button>
@@ -366,38 +443,33 @@ export default function TacticalMap({
           </button>
         </div>
 
-        {/* Reset Camera Button */}
         <button
           onClick={handleResetCamera}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-950/85 hover:bg-slate-900 backdrop-blur-md border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-slate-100 rounded-lg shadow-2xl text-[11px] font-medium transition-all"
-          title="Kembalikan fokus kamera ke seluruh kepulauan Nusantara"
+          title="Kembalikan fokus kamera ke kepulauan Nusantara"
         >
-          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
           <span>Pusat Nusantara</span>
         </button>
       </div>
 
-      {/* Map Legend Overlay */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4 px-4 py-2 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[11px] text-slate-300">
+      {/* Map Legend Overlay: One Clean Horizontal Row (Issue 10) */}
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-5 whitespace-nowrap px-4 py-2 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg shadow-2xl text-[11px] text-slate-300">
         {colorMode === "risk" ? (
           <>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block shadow-sm"></span>
-              <span>Surplus Aman</span>
+              <span>Surplus Aman (13)</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block shadow-sm"></span>
-              <span>Waspada</span>
+              <span>Waspada Gejolak (14)</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block shadow-sm"></span>
-              <span>Defisit Kritis</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm bg-pink-500 inline-block shadow-sm"></span>
-              <span>Anomali Asimetri (APT)</span>
+              <span className="w-2.5 h-2.5 rounded-sm bg-red-500 inline-block shadow-sm"></span>
+              <span>Defisit Kritis (11)</span>
             </div>
           </>
         ) : (
@@ -428,14 +500,14 @@ export default function TacticalMap({
             </div>
           </>
         )}
-        <div className="h-3 w-px bg-slate-700"></div>
+        <div className="h-3.5 w-px bg-slate-700"></div>
         <div className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-rose-500 inline-block shadow-[0_0_6px_rgba(239,68,68,0.8)]"></span>
-          <span>Busur Anomali Pasar</span>
+          <span className="w-4 h-0.5 bg-red-500 inline-block shadow-[0_0_6px_rgba(239,68,68,0.8)]"></span>
+          <span>Busur Anomali Pasar (APT)</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-4 h-0.5 bg-cyan-400 inline-block shadow-[0_0_6px_rgba(6,182,212,0.8)]"></span>
-          <span>Busur Intervensi Preskriptif</span>
+          <span className="w-4 h-0.5 bg-emerald-400 inline-block shadow-[0_0_6px_rgba(16,185,129,0.8)]"></span>
+          <span>Rute Operasi Pasar (HiGHS)</span>
         </div>
       </div>
 
@@ -472,4 +544,3 @@ export default function TacticalMap({
     </div>
   );
 }
-
