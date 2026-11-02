@@ -366,7 +366,7 @@ backend/tests/test_medallion_pipeline.py::test_anti_data_leakage_integrity PASSE
 ### Langkah 1: Kloning & Persiapan Lingkungan
 ```bash
 # 1. Kloning repositori
-git clone https://github.com/your-username/nusa-pangan-intelligence.git
+git clone https://github.com/MAHEZANOVRAYUDA/nusa-pangan-intelligence.git
 cd nusa-pangan-intelligence
 
 # 2. Instalasi dependensi backend
