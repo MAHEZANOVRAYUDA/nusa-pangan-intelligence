@@ -4,32 +4,6 @@
   "graph": {},
   "nodes": [
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail",
-      "label": "FeatureImpactDetail",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "featureimpactdetail",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L25"
-    },
-    {
-      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer",
-      "label": "IndonesianShapExplainer",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "indonesianshapexplainer",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L37"
-    },
-    {
       "id": "backend_ml_engine_spatio_temporal_forecaster_hybridspatiotemporalforecaster",
       "label": "HybridSpatioTemporalForecaster",
       "_callable": true,
@@ -62,7 +36,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "aptanomalydetector",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -75,7 +49,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "corridoranomalyresult",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -88,35 +62,89 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "regionriskclassification",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
       "source_location": "L55"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail_to_dict",
-      "label": ".to_dict()",
+      "id": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail",
+      "label": "FeatureImpactDetail",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
-      "norm_label": ".to_dict()",
+      "norm_label": "featureimpactdetail",
       "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L33"
+      "source_location": "L25"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer_explain_region_prediction",
-      "label": ".explain_region_prediction()",
+      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer",
+      "label": "IndonesianShapExplainer",
       "_callable": true,
+      "_callable_class": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
-      "norm_label": ".explain_region_prediction()",
+      "norm_label": "indonesianshapexplainer",
       "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L54"
+      "source_location": "L37"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult",
+      "label": "DispatchRouteResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "dispatchrouteresult",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L51"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "label": "MarketOperationScenario",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "marketoperationscenario",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L37"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "label": "OptimizationResult",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "optimizationresult",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L72"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "label": "PrescriptiveLPSolver",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "prescriptivelpsolver",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L95"
     },
     {
       "id": "backend_tests_test_indonesian_formatter_test_format_percent",
@@ -407,18 +435,6 @@
       "source_location": "L39"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer_init",
-      "label": ".__init__()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": ".__init__()",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L44"
-    },
-    {
       "id": "backend_ml_engine_spatio_temporal_forecaster_calculate_pinball_loss",
       "label": "calculate_pinball_loss()",
       "_callable": true,
@@ -563,42 +579,6 @@
       "source_location": "L384"
     },
     {
-      "id": "backend_tests_test_apt_and_shap_sample_gold_df",
-      "label": "sample_gold_df()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "sample_gold_df()",
-      "source_file": "backend/tests/test_apt_and_shap.py",
-      "source_location": "L27"
-    },
-    {
-      "id": "backend_tests_test_apt_and_shap_test_shap_indonesia_explainer",
-      "label": "test_shap_indonesia_explainer()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "test_shap_indonesia_explainer()",
-      "source_file": "backend/tests/test_apt_and_shap.py",
-      "source_location": "L71"
-    },
-    {
-      "id": "backend_tests_test_apt_and_shap_trained_forecaster",
-      "label": "trained_forecaster()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "trained_forecaster()",
-      "source_file": "backend/tests/test_apt_and_shap.py",
-      "source_location": "L35"
-    },
-    {
       "id": "backend_tests_test_forecaster_sample_feature_df",
       "label": "sample_feature_df()",
       "_callable": true,
@@ -700,7 +680,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": ".detect_anomalies()",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -712,7 +692,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -724,7 +704,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": ".to_dict()",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -736,11 +716,59 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": ".to_dict()",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
       "source_location": "L67"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail_to_dict",
+      "label": ".to_dict()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": ".to_dict()",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L33"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer_explain_region_prediction",
+      "label": ".explain_region_prediction()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": ".explain_region_prediction()",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L54"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L44"
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap_sample_gold_df",
+      "label": "sample_gold_df()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "sample_gold_df()",
+      "source_file": "backend/tests/test_apt_and_shap.py",
+      "source_location": "L27"
     },
     {
       "id": "backend_tests_test_apt_and_shap_test_apt_anomaly_detection",
@@ -748,11 +776,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "test_apt_anomaly_detection()",
       "source_file": "backend/tests/test_apt_and_shap.py",
       "source_location": "L42"
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap_test_shap_indonesia_explainer",
+      "label": "test_shap_indonesia_explainer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "test_shap_indonesia_explainer()",
+      "source_file": "backend/tests/test_apt_and_shap.py",
+      "source_location": "L71"
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap_trained_forecaster",
+      "label": "trained_forecaster()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "trained_forecaster()",
+      "source_file": "backend/tests/test_apt_and_shap.py",
+      "source_location": "L35"
     },
     {
       "id": "backend_data_engine_indonesia_38_provinces_create_corridor",
@@ -863,37 +915,112 @@
       "source_location": "L56"
     },
     {
-      "id": "backend_ml_engine_apt_anomaly_detector",
-      "label": "apt_anomaly_detector.py",
+      "id": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult_to_dict",
+      "label": ".to_dict()",
+      "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
       "file_type": "code",
-      "norm_label": "apt_anomaly_detector.py",
-      "source_file": "backend/ml_engine/apt_anomaly_detector.py",
-      "source_location": "L1"
+      "norm_label": ".to_dict()",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L67"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_py_any",
-      "label": "Any",
+      "id": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario_to_dict",
+      "label": ".to_dict()",
+      "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
       "file_type": "code",
-      "norm_label": "any",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": ".to_dict()",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L46"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer_py_dataframe",
-      "label": "DataFrame",
+      "id": "backend_ml_engine_prescriptive_lp_solver_optimizationresult_to_dict",
+      "label": ".to_dict()",
+      "_callable": true,
       "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
       "file_type": "code",
-      "norm_label": "dataframe",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": ".to_dict()",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L89"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_init",
+      "label": ".__init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": ".__init__()",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L101"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "label": ".solve_market_operation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": ".solve_market_operation()",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L105"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_sample_gold_df",
+      "label": "sample_gold_df()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "sample_gold_df()",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L19"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_test_lp_solver_corridor_disruption",
+      "label": "test_lp_solver_corridor_disruption()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "test_lp_solver_corridor_disruption()",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L51"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_test_lp_solver_default_scenario",
+      "label": "test_lp_solver_default_scenario()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "test_lp_solver_default_scenario()",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L26"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_test_lp_solver_supply_shock",
+      "label": "test_lp_solver_supply_shock()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "test_lp_solver_supply_shock()",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L73"
     },
     {
       "id": "backend_tests_test_indonesian_formatter",
@@ -938,28 +1065,6 @@
       "norm_label": "datetime",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "backend_ml_engine_apt_anomaly_detector_rationale_1",
-      "label": "NUSA-PANGAN Asymmetric Price Transmission (APT) Anomaly Detector: Mendeteksi\u2026",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
-      "file_type": "rationale",
-      "norm_label": "nusa-pangan asymmetric price transmission (apt) anomaly detector: mendeteksi...",
-      "source_file": "backend/ml_engine/apt_anomaly_detector.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_57",
-      "label": "Menghasilkan rincian penjelasan SHAP dalam Bahasa Indonesia untuk satu baris\u2026",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "test_indonesian_formatter.py",
-      "file_type": "rationale",
-      "norm_label": "menghasilkan rincian penjelasan shap dalam bahasa indonesia untuk satu baris...",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L57"
     },
     {
       "id": "backend_utils_indonesian_formatter_rationale_1",
@@ -1357,17 +1462,6 @@
       "source_location": "L1"
     },
     {
-      "id": "backend_ml_engine_shap_indonesia_explainer",
-      "label": "shap_indonesia_explainer.py",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "shap_indonesia_explainer.py",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L1"
-    },
-    {
       "id": "backend_ml_engine_spatio_temporal_forecaster",
       "label": "spatio_temporal_forecaster.py",
       "_origin": "ast",
@@ -1386,28 +1480,6 @@
       "community_name": "HybridSpatioTemporalForecaster",
       "file_type": "code",
       "norm_label": "dataframe",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "backend_tests_test_apt_and_shap",
-      "label": "test_apt_and_shap.py",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "test_apt_and_shap.py",
-      "source_file": "backend/tests/test_apt_and_shap.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "backend_tests_test_apt_and_shap_py_fixture",
-      "label": "fixture",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "code",
-      "norm_label": "fixture",
       "source_file": "",
       "source_location": ""
     },
@@ -1443,28 +1515,6 @@
       "norm_label": "ndarray",
       "source_file": "",
       "source_location": ""
-    },
-    {
-      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_1",
-      "label": "NUSA-PANGAN Indonesian SHAP Explainability Engine: Menghitung kontribusi eksak\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "rationale",
-      "norm_label": "nusa-pangan indonesian shap explainability engine: menghitung kontribusi eksak...",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_38",
-      "label": "Penerjemah Explainable AI (XAI) untuk Dewan Juri dan Analis Kebijakan:\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "rationale",
-      "norm_label": "penerjemah explainable ai (xai) untuk dewan juri dan analis kebijakan:...",
-      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
-      "source_location": "L38"
     },
     {
       "id": "backend_ml_engine_spatio_temporal_forecaster_rationale_1",
@@ -1621,17 +1671,6 @@
       "source_location": "L97"
     },
     {
-      "id": "backend_tests_test_apt_and_shap_rationale_1",
-      "label": "Unit test for NUSA-PANGAN Asymmetric Price Transmission (APT) Detector and\u2026",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "HybridSpatioTemporalForecaster",
-      "file_type": "rationale",
-      "norm_label": "unit test for nusa-pangan asymmetric price transmission (apt) detector and...",
-      "source_file": "backend/tests/test_apt_and_shap.py",
-      "source_location": "L1"
-    },
-    {
       "id": "backend_tests_test_forecaster_rationale_1",
       "label": "Unit test for NUSA-PANGAN Hybrid Spatio-Temporal Forecasting Model (LightGBM\u2026",
       "_origin": "ast",
@@ -1687,11 +1726,22 @@
       "source_location": "L1"
     },
     {
+      "id": "backend_ml_engine_apt_anomaly_detector",
+      "label": "apt_anomaly_detector.py",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "apt_anomaly_detector.py",
+      "source_file": "backend/ml_engine/apt_anomaly_detector.py",
+      "source_location": "L1"
+    },
+    {
       "id": "backend_ml_engine_apt_anomaly_detector_py_any",
       "label": "Any",
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "any",
       "source_file": "",
@@ -1702,7 +1752,7 @@
       "label": "DataFrame",
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "dataframe",
       "source_file": "",
@@ -1713,18 +1763,84 @@
       "label": "date",
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "code",
       "norm_label": "date",
       "source_file": "",
       "source_location": ""
     },
     {
+      "id": "backend_ml_engine_shap_indonesia_explainer",
+      "label": "shap_indonesia_explainer.py",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "shap_indonesia_explainer.py",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_py_any",
+      "label": "Any",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap",
+      "label": "test_apt_and_shap.py",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "test_apt_and_shap.py",
+      "source_file": "backend/tests/test_apt_and_shap.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap_py_fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "code",
+      "norm_label": "fixture",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_ml_engine_apt_anomaly_detector_rationale_1",
+      "label": "NUSA-PANGAN Asymmetric Price Transmission (APT) Anomaly Detector: Mendeteksi\u2026",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "rationale",
+      "norm_label": "nusa-pangan asymmetric price transmission (apt) anomaly detector: mendeteksi...",
+      "source_file": "backend/ml_engine/apt_anomaly_detector.py",
+      "source_location": "L1"
+    },
+    {
       "id": "backend_ml_engine_apt_anomaly_detector_rationale_72",
       "label": "Detektor Asimetri Transmisi Harga Spasial antardaerah: Menghitung selisih\u2026",
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "rationale",
       "norm_label": "detektor asimetri transmisi harga spasial antardaerah: menghitung selisih...",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
@@ -1735,11 +1851,55 @@
       "label": "Menjalankan deteksi anomali transmisi pada seluruh koridor logistik perdagangan\u2026",
       "_origin": "ast",
       "community": 19,
-      "community_name": ".detect_anomalies",
+      "community_name": "test_apt_and_shap.py",
       "file_type": "rationale",
       "norm_label": "menjalankan deteksi anomali transmisi pada seluruh koridor logistik perdagangan...",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
       "source_location": "L93"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_1",
+      "label": "NUSA-PANGAN Indonesian SHAP Explainability Engine: Menghitung kontribusi eksak\u2026",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "rationale",
+      "norm_label": "nusa-pangan indonesian shap explainability engine: menghitung kontribusi eksak...",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_38",
+      "label": "Penerjemah Explainable AI (XAI) untuk Dewan Juri dan Analis Kebijakan:\u2026",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "rationale",
+      "norm_label": "penerjemah explainable ai (xai) untuk dewan juri dan analis kebijakan:...",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L38"
+    },
+    {
+      "id": "backend_ml_engine_shap_indonesia_explainer_rationale_57",
+      "label": "Menghasilkan rincian penjelasan SHAP dalam Bahasa Indonesia untuk satu baris\u2026",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "rationale",
+      "norm_label": "menghasilkan rincian penjelasan shap dalam bahasa indonesia untuk satu baris...",
+      "source_file": "backend/ml_engine/shap_indonesia_explainer.py",
+      "source_location": "L57"
+    },
+    {
+      "id": "backend_tests_test_apt_and_shap_rationale_1",
+      "label": "Unit test for NUSA-PANGAN Asymmetric Price Transmission (APT) Detector and\u2026",
+      "_origin": "ast",
+      "community": 19,
+      "community_name": "test_apt_and_shap.py",
+      "file_type": "rationale",
+      "norm_label": "unit test for nusa-pangan asymmetric price transmission (apt) detector and...",
+      "source_file": "backend/tests/test_apt_and_shap.py",
+      "source_location": "L1"
     },
     {
       "id": "backend_data_engine_indonesia_38_provinces",
@@ -1838,6 +1998,105 @@
       "file_type": "rationale",
       "norm_label": "unit test for nusa-pangan master data: 38 provinsi, 8 komoditas, & graf...",
       "source_file": "backend/tests/test_38_provinces.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver",
+      "label": "prescriptive_lp_solver.py",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "prescriptive_lp_solver.py",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_py_any",
+      "label": "Any",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "any",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_py_dataframe",
+      "label": "DataFrame",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "dataframe",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_tests_test_lp_solver",
+      "label": "test_lp_solver.py",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "test_lp_solver.py",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_py_fixture",
+      "label": "fixture",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "code",
+      "norm_label": "fixture",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_rationale_1",
+      "label": "NUSA-PANGAN Prescriptive Operations Research Engine: Minimum-Cost Network Flow\u2026",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "rationale",
+      "norm_label": "nusa-pangan prescriptive operations research engine: minimum-cost network flow...",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_rationale_110",
+      "label": "Menyelesaikan masalah alokasi distribusi pangan optimal berdasarkan skenario\u2026",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "rationale",
+      "norm_label": "menyelesaikan masalah alokasi distribusi pangan optimal berdasarkan skenario...",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L110"
+    },
+    {
+      "id": "backend_ml_engine_prescriptive_lp_solver_rationale_96",
+      "label": "Mesin Riset Operasi Preskriptif: Menyelesaikan Minimum-Cost Network Flow dengan\u2026",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "rationale",
+      "norm_label": "mesin riset operasi preskriptif: menyelesaikan minimum-cost network flow dengan...",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L96"
+    },
+    {
+      "id": "backend_tests_test_lp_solver_rationale_1",
+      "label": "Unit test for NUSA-PANGAN Prescriptive Operations Research Engine (HiGHS\u2026",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "prescriptive_lp_solver.py",
+      "file_type": "rationale",
+      "norm_label": "unit test for nusa-pangan prescriptive operations research engine (highs...",
+      "source_file": "backend/tests/test_lp_solver.py",
       "source_location": "L1"
     },
     {
@@ -3084,6 +3343,66 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L177",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L339",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_utils_indonesian_formatter_format_percent",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L400",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_utils_indonesian_formatter_format_rupiah",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L400",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_utils_indonesian_formatter_format_tonnage",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L402",
+      "weight": 1.0
+    },
+    {
       "source": "backend_ml_engine_shap_indonesia_explainer_indonesianshapexplainer_explain_region_prediction",
       "target": "backend_utils_indonesian_formatter_format_number_id",
       "relation": "calls",
@@ -3468,6 +3787,78 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_corridor_disruption",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L52",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_corridor_disruption",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_default_scenario",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_default_scenario",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_supply_shock",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L74",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_supply_shock",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L77",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline_test_anti_data_leakage_integrity",
       "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
       "relation": "calls",
@@ -3648,6 +4039,18 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_lp_solver_sample_gold_df",
+      "target": "backend_tests_test_lp_solver_py_fixture",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "decorator",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline_temp_output_dir",
       "target": "backend_tests_test_medallion_pipeline_py_fixture",
       "relation": "references",
@@ -3768,6 +4171,42 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult_to_dict",
+      "target": "backend_ml_engine_prescriptive_lp_solver_py_any",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario_to_dict",
+      "target": "backend_ml_engine_prescriptive_lp_solver_py_any",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_optimizationresult_to_dict",
+      "target": "backend_ml_engine_prescriptive_lp_solver_py_any",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
       "source": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail_to_dict",
       "target": "backend_ml_engine_shap_indonesia_explainer_py_any",
       "relation": "references",
@@ -3884,6 +4323,42 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_utils_indonesian_formatter_format_percent",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_utils_indonesian_formatter_format_rupiah",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_utils_indonesian_formatter_format_tonnage",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
       "source_location": "L29",
       "weight": 1.0
     },
@@ -4200,6 +4675,54 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline",
       "target": "backend_data_engine_medallion_pipeline_generate_synthetic_multimodal_data",
       "relation": "imports",
@@ -4328,6 +4851,42 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "datetime",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_data_engine_indonesia_38_provinces",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_utils_indonesian_formatter",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
       "source_location": "L29",
       "weight": 1.0
     },
@@ -4464,6 +5023,18 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline",
       "target": "backend_data_engine_medallion_pipeline",
       "relation": "imports_from",
@@ -4509,6 +5080,30 @@
       "context": "parameter_type",
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
       "source_location": "L87",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "target": "backend_ml_engine_prescriptive_lp_solver_py_dataframe",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L105",
       "weight": 1.0
     },
     {
@@ -4794,6 +5389,50 @@
       "confidence_score": 1.0,
       "source_file": "backend/ml_engine/apt_anomaly_detector.py",
       "source_location": "L71",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L37",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L72",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L95",
       "weight": 1.0
     },
     {
@@ -5102,6 +5741,50 @@
       "confidence_score": 1.0,
       "source_file": "backend/tests/test_indonesian_formatter.py",
       "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_tests_test_lp_solver_sample_gold_df",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_tests_test_lp_solver_test_lp_solver_default_scenario",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_tests_test_lp_solver_test_lp_solver_corridor_disruption",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L51",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_tests_test_lp_solver",
+      "target": "backend_tests_test_lp_solver_test_lp_solver_supply_shock",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -6128,6 +6811,61 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult",
+      "target": "backend_ml_engine_prescriptive_lp_solver_dispatchrouteresult_to_dict",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L67",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario",
+      "target": "backend_ml_engine_prescriptive_lp_solver_marketoperationscenario_to_dict",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L46",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "target": "backend_ml_engine_prescriptive_lp_solver_optimizationresult_to_dict",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_init",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L101",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L105",
+      "weight": 1.0
+    },
+    {
       "source": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail",
       "target": "backend_ml_engine_shap_indonesia_explainer_featureimpactdetail_to_dict",
       "relation": "method",
@@ -6447,6 +7185,39 @@
       "weight": 1.0
     },
     {
+      "source": "backend_ml_engine_prescriptive_lp_solver_rationale_1",
+      "target": "backend_ml_engine_prescriptive_lp_solver",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_rationale_110",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver_solve_market_operation",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "backend_ml_engine_prescriptive_lp_solver_rationale_96",
+      "target": "backend_ml_engine_prescriptive_lp_solver_prescriptivelpsolver",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/ml_engine/prescriptive_lp_solver.py",
+      "source_location": "L96",
+      "weight": 1.0
+    },
+    {
       "source": "backend_ml_engine_shap_indonesia_explainer_rationale_1",
       "target": "backend_ml_engine_shap_indonesia_explainer",
       "relation": "rationale_for",
@@ -6700,6 +7471,17 @@
       "weight": 1.0
     },
     {
+      "source": "backend_tests_test_lp_solver_rationale_1",
+      "target": "backend_tests_test_lp_solver",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
       "source": "backend_tests_test_medallion_pipeline_rationale_1",
       "target": "backend_tests_test_medallion_pipeline",
       "relation": "rationale_for",
@@ -6840,6 +7622,17 @@
       "confidence_score": 0.95,
       "source_file": "backend/tests/test_apt_and_shap.py",
       "source_location": "L37",
+      "weight": 0.8
+    },
+    {
+      "source": "backend_tests_test_lp_solver_test_lp_solver_default_scenario",
+      "target": "backend_ml_engine_prescriptive_lp_solver_optimizationresult",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_lp_solver.py",
+      "source_location": "L39",
       "weight": 0.8
     },
     {
@@ -7130,5 +7923,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "83c349863ed3e610e685aa159b50686a81286ebb"
+  "built_at_commit": "63128af09279dadc2b7740bfaae6dba2275bd49c"
 }

@@ -54,13 +54,13 @@ Membangun platform intelijen geospasial dan optimasi preskriptif **NUSA-PANGAN**
 - [x] Model terlatih, inferensi kuantil aktif, deteksi APT berjalan, dan solver LP menghasilkan rute pengiriman optimal < 20 ms.
 
 ### Phase 3: High-Performance FastAPI Backend
-- [ ] **Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints**
+- [x] **Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints**
   - Buat `backend/main.py` dan router API (`/metadata`, `/analytics/spatio-temporal-state`, `/explainability/region/{region_id}`, `/prescriptive/solve-market-operation`).
   - Terapkan skema Pydantic v2 ketat dan OpenAPI docs berbahasa Indonesia.
   - Buat integration test `backend/tests/test_api.py`.
 
 ### Checkpoint: Backend Service
-- [ ] Seluruh endpoint REST API merespons dengan format data valid dan latensi < 150 ms.
+- [x] Seluruh endpoint REST API merespons dengan format data valid dan latensi < 150 ms.
 
 ### Phase 4: Tactical WebGIS Command Center (Next.js 14 + MapLibre + Deck.gl)
 - [ ] **Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON**

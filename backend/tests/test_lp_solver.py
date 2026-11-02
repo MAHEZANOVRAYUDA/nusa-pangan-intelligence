@@ -85,3 +85,4 @@ def test_lp_solver_supply_shock(sample_gold_df):
     result = solver.solve_market_operation(sample_gold_df, scenario)
     assert result.solver_status == "OPTIMAL"
     assert result.total_tonnage_mobilized > 0
+

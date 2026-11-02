@@ -16,8 +16,8 @@
 - [x] Checkpoint: AI & Optimization Core Verification (eval metrics recorded, LP solves < 20ms)
 
 ## Phase 3: High-Performance FastAPI Backend
-- [ ] Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints
-- [ ] Checkpoint: Backend Service Verification (API responses valid, latency < 150ms)
+- [x] Task 7: FastAPI Core, Pydantic v2 Contracts, & REST Endpoints
+- [x] Checkpoint: Backend Service Verification (API responses valid, latency < 150ms)
 
 ## Phase 4: Tactical WebGIS Command Center (Next.js 14 + MapLibre + Deck.gl)
 - [ ] Task 8: Next.js 14 Scaffold, Design Tokens, & Indonesia 38 Provinces GeoJSON

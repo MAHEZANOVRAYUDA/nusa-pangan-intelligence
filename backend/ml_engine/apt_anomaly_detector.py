@@ -81,8 +81,9 @@ class APTAnomalyDetector:
         self.iso_forest = IsolationForest(
             contamination=self.isolation_contamination,
             random_state=42,
-            n_estimators=100
+            n_estimators=50
         )
+        self.is_fitted = False
 
     def detect_anomalies(
         self,
@@ -174,7 +175,9 @@ class APTAnomalyDetector:
         # Deteksi Anomali Multivariat menggunakan Isolation Forest
         if feature_matrix_for_iso:
             X_iso = np.array(feature_matrix_for_iso)
-            self.iso_forest.fit(X_iso)
+            if not self.is_fitted:
+                self.iso_forest.fit(X_iso)
+                self.is_fitted = True
             iso_scores = self.iso_forest.decision_function(X_iso)
             iso_preds = self.iso_forest.predict(X_iso)  # -1 for anomaly, 1 for normal
 
