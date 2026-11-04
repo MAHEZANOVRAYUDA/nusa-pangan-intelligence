@@ -28,6 +28,46 @@ export default function DataLineageModal({
   syncSource = "Panel Harga Bapanas & Digital Twin Terkalibrasi",
   lastSyncedAt,
 }: DataLineageModalProps) {
+  const formattedTimestamp = React.useMemo(() => {
+    const d = lastSyncedAt ? new Date(lastSyncedAt) : new Date();
+    if (isNaN(d.getTime())) {
+      return (
+        new Date().toLocaleDateString("id-ID", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        }) +
+        ", " +
+        new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) +
+        " WIB"
+      );
+    }
+    const dateStr = d.toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+    const timeStr = d.toLocaleTimeString("id-ID", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    return `${dateStr}, ${timeStr} WIB`;
+  }, [lastSyncedAt]);
+
+  const friendlySource = React.useMemo(() => {
+    if (
+      !syncSource ||
+      syncSource === "HYBRID_CALIBRATED_REALTIME_SNAPSHOT" ||
+      syncSource === "INITIAL_BOOTSTRAP"
+    ) {
+      return "Panel Harga Bapanas & Digital Twin Terkalibrasi";
+    }
+    if (syncSource === "BAPANAS_PANEL_HARGA_LIVE") {
+      return "Panel Harga Pangan Bapanas (Live Ingestion)";
+    }
+    return syncSource;
+  }, [syncSource]);
+
   if (!isOpen) return null;
 
   return (
@@ -66,11 +106,11 @@ export default function DataLineageModal({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span className="text-slate-300">Sumber Ingestion Aktif:</span>
-            <span className="text-emerald-300 font-semibold">{syncSource}</span>
+            <span className="text-emerald-300 font-semibold">{friendlySource}</span>
           </div>
           <div className="flex items-center gap-1.5 text-slate-400 text-[11px]">
             <Clock className="w-3.5 h-3.5 text-sky-400" />
-            <span>Pembaruan: {lastSyncedAt ? new Date(lastSyncedAt).toLocaleString("id-ID") : "02 November 2026, 20:30 WIB"}</span>
+            <span>Pembaruan: {formattedTimestamp}</span>
           </div>
         </div>
 

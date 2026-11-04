@@ -12,9 +12,11 @@ import {
   RegionDetailResponse,
   OptimizationResponse,
   DispatchRoute,
+  SyncStatusResponse,
   fetchMetadata,
   fetchSpatioTemporalState,
   fetchRegionExplainability,
+  fetchSyncStatus,
 } from "@/lib/api";
 import LeftMacroPanel from "@/components/hud/LeftMacroPanel";
 import RightPolicyPanel from "@/components/hud/RightPolicyPanel";
@@ -59,8 +61,9 @@ export default function NusaPanganDashboard() {
   const [isRightOpen, setIsRightOpen] = useState<boolean>(true);
   const [personaMode, setPersonaMode] = useState<"executive" | "analyst">("executive");
   const [isLineageModalOpen, setIsLineageModalOpen] = useState<boolean>(false);
+  const [syncStatus, setSyncStatus] = useState<SyncStatusResponse | null>(null);
 
-  // 1. Initial Load: Metadata
+  // 1. Initial Load: Metadata & Realtime Sync Status
   useEffect(() => {
     async function initMetadata() {
       try {
@@ -74,6 +77,10 @@ export default function NusaPanganDashboard() {
       }
     }
     initMetadata();
+
+    fetchSyncStatus()
+      .then(setSyncStatus)
+      .catch((err) => console.error("Gagal inisialisasi sync status:", err));
   }, []);
 
   // 2. Load Spatio-Temporal State when Commodity or Horizon changes
@@ -176,7 +183,10 @@ export default function NusaPanganDashboard() {
         selectedRegionId={selectedRegionId}
         onSelectRegion={(id) => setSelectedRegionId(id)}
         regionDetail={regionDetail}
-        onRefreshData={loadState}
+        onRefreshData={() => {
+          loadState();
+          fetchSyncStatus().then(setSyncStatus).catch(console.error);
+        }}
         isOpen={isLeftOpen}
         onToggleCollapse={() => setIsLeftOpen(false)}
         personaMode={personaMode}
@@ -214,6 +224,8 @@ export default function NusaPanganDashboard() {
       <DataLineageModal
         isOpen={isLineageModalOpen}
         onClose={() => setIsLineageModalOpen(false)}
+        syncSource={syncStatus?.sync_source}
+        lastSyncedAt={syncStatus?.last_sync_timestamp}
       />
     </main>
   );
