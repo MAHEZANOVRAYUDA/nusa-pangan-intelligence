@@ -263,9 +263,13 @@ export default function TacticalMap({
 
     // Busur 1: Anomali Pasar (APT) - Merah Koral dengan lebar 1.5 - 3.0px
     if (arcFilter === "all" || arcFilter === "top8") {
-      const maxApt = arcFilter === "top8" ? 4 : 30;
-      const aptArcs = anomalousCorridors
+      // Urutkan anomali berdasarkan magnitudo ekses margin terbesar agar Top 8 merefleksikan prioritas nasional sesungguhnya
+      const sortedAnomalies = [...anomalousCorridors]
         .filter((c) => c.is_anomaly)
+        .sort((a, b) => Math.abs(b.margin_excess_rp) - Math.abs(a.margin_excess_rp));
+
+      const maxApt = arcFilter === "top8" ? 8 : sortedAnomalies.length;
+      const aptArcs = sortedAnomalies
         .slice(0, maxApt)
         .map((c) => {
           const origin = metaMap.get(c.origin_region_id);
@@ -318,7 +322,7 @@ export default function TacticalMap({
 
     // Busur 2: Rute Operasi Pasar Preskriptif (HiGHS) - Emerald ke Sky Blue
     if (arcFilter === "all" || arcFilter === "prescriptive" || arcFilter === "top8") {
-      const maxRoutes = arcFilter === "top8" ? 4 : 24;
+      const maxRoutes = arcFilter === "top8" ? 8 : dispatchRoutes.length;
       const dispatchArcs = dispatchRoutes
         .slice(0, maxRoutes)
         .map((r) => {
@@ -410,7 +414,7 @@ export default function TacticalMap({
         <div className="pointer-events-auto flex items-center flex-wrap gap-1 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-lg p-1 shadow-2xl text-[11px]">
           <div className="hidden xl:flex px-2.5 py-1 text-[10.5px] font-medium text-slate-400 items-center gap-1.5 border-r border-slate-800/80 pr-2.5 mr-0.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>38 Prov & 24 Koridor</span>
+            <span>38 Provinsi • Rantai Pasok Nasional</span>
           </div>
 
           <button

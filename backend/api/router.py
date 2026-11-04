@@ -207,8 +207,8 @@ def get_spatio_temporal_state(
     hap_ref = COMMODITIES_MAP.get(commodity_id, {}).get("het_hap_reference", 50000.0)
     comm_name = COMMODITIES_MAP.get(commodity_id, {}).get("commodity_name", commodity_id)
 
-    # Koridor Anomali
-    anomalous_corridors = [
+    # Koridor Anomali (Diurutkan dari ekses margin monopolistik terbesar)
+    anomalous_corridors = sorted([
         CorridorAnomaly(
             corridor_id=c.corridor_id,
             origin_region_id=c.origin_region_id,
@@ -223,7 +223,7 @@ def get_spatio_temporal_state(
             anomaly_type=c.anomaly_type,
         )
         for c in corridor_res if c.is_anomaly
-    ]
+    ], key=lambda x: abs(x.margin_excess_rp), reverse=True)
 
     wmape_metric = forecaster.metrics_.get("wmape", 4.19)
 
